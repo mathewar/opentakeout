@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
     "Consumer Reports-style ratings evaluating real-world CCPA/CPRA data export ('takeout') experiences across the Top 200 US consumer apps and websites.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://opentakeout.org",
   githubRepoUrl:
-    process.env.NEXT_PUBLIC_GITHUB_REPO_URL || "https://github.com/opentakeout/opentakeout",
+    process.env.NEXT_PUBLIC_GITHUB_REPO_URL || "https://github.com/mathewar/opentakeout",
   enableUserReports: process.env.NEXT_PUBLIC_ENABLE_USER_REPORTS === "true",
 } as const;
 
