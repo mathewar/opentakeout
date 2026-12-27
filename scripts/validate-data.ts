@@ -1,0 +1,194 @@
+import fs from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+import {
+  ChangelogEntrySchema,
+  ServiceRecordSchema,
+  VerticalMetaSchema,
+  type ServiceRecord,
+  type VerticalSlug,
+} from "../src/schema/service";
+
+const ROOT = process.cwd();
+const SERVICES_DIR = path.join(ROOT, "data", "services");
+const VERTICALS_FILE = path.join(ROOT, "data", "verticals.json");
+const CHANGELOG_FILE = path.join(ROOT, "data", "changelog.json");
+
+function main() {
+  const errors: string[] = [];
+
+  if (!fs.existsSync(VERTICALS_FILE)) {
+    console.error("Missing data/verticals.json");
+    process.exit(1);
+  }
+
+  const rawVerticals = JSON.parse(fs.readFileSync(VERTICALS_FILE, "utf8"));
+  const verticalsResult = z.array(VerticalMetaSchema).length(10).safeParse(rawVerticals);
+  if (!verticalsResult.success) {
+    console.error("Invalid data/verticals.json:", verticalsResult.error.format());
+    process.exit(1);
+  }
+  const verticals = verticalsResult.data;
+  const expectedByVertical = new Map<VerticalSlug, number>(
+    verticals.map((v) => [v.slug, v.targetCount])
+  );
+
+  if (!fs.existsSync(SERVICES_DIR)) {
+    console.error("Missing data/services directory");
+    process.exit(1);
+  }
+
+  const files = fs
+    .readdirSync(SERVICES_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+
+  if (files.length !== 200) {
+    errors.push(`Expected exactly 200 service JSON files, found ${files.length}.`);
+  }
+
+  const seenSlugs = new Set<string>();
+  const seenDomains = new Set<string>();
+  const actualByVertical = new Map<VerticalSlug, number>();
+  const records: ServiceRecord[] = [];
+
+  for (const file of files) {
+    const filePath = path.join(SERVICES_DIR, file);
+    const expectedSlug = file.replace(/\.json$/, "");
+
+    let parsedJson: unknown;
+    try {
+      parsedJson = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    } catch (err) {
+      errors.push(`${file}: invalid JSON (${String(err)})`);
+      continue;
+    }
+
+    const result = ServiceRecordSchema.safeParse(parsedJson);
+    if (!result.success) {
+      const issueSummary = result.error.issues
+        .map((i) => `${i.path.join(".")}: ${i.message}`)
+        .join("; ");
+      errors.push(`${file}: schema validation failed -> ${issueSummary}`);
+      continue;
+    }
+
+    const record = result.data;
+    records.push(record);
+
+    if (record.slug !== expectedSlug) {
+      errors.push(`${file}: slug "${record.slug}" does not match filename "${expectedSlug}"`);
+    }
+
+    if (seenSlugs.has(record.slug)) {
+      errors.push(`${file}: duplicate slug "${record.slug}"`);
+    }
+    seenSlugs.add(record.slug);
+
+    const normalizedDomain = record.primary_domain.toLowerCase().trim();
+    if (seenDomains.has(normalizedDomain)) {
+      errors.push(`${file}: duplicate primary_domain "${normalizedDomain}"`);
+    }
+    seenDomains.add(normalizedDomain);
+
+    if (record.delivery_sla.typical_hours_min > record.delivery_sla.typical_hours_max) {
+      errors.push(`${file}: typical_hours_min exceeds typical_hours_max`);
+    }
+
+    // Consistency guardrails between structured attributes and friction flags
+    if (
+      record.request_flow.requires_secondary_email_confirmation &&
+      !record.friction_flags.includes("CONFIRMATION_EMAIL_TRAP")
+    ) {
+      errors.push(
+        `${file}: requires_secondary_email_confirmation is true but missing CONFIRMATION_EMAIL_TRAP flag`
+      );
+    }
+    if (
+      record.export_format.primary_tier === "pdf_only" &&
+      !record.friction_flags.includes("PDF_FLAT_DUMP")
+    ) {
+      errors.push(`${file}: primary_tier is pdf_only but missing PDF_FLAT_DUMP flag`);
+    }
+    if (
+      record.governance.geographic_parity === "state_gated_only" &&
+      !record.friction_flags.includes("CA_RESIDENTS_ONLY")
+    ) {
+      errors.push(
+        `${file}: geographic_parity is state_gated_only but missing CA_RESIDENTS_ONLY flag`
+      );
+    }
+    if (
+      record.request_flow.verification_method === "gov_id_required" &&
+      !record.friction_flags.includes("GOV_ID_REQUIRED")
+    ) {
+      errors.push(
+        `${file}: verification_method is gov_id_required but missing GOV_ID_REQUIRED flag`
+      );
+    }
+
+    // Honesty rule: pending_deep_audit records must not invent example_filenames
+    if (record.audit_metadata.verification_level === "pending_deep_audit") {
+      for (const ds of record.completeness.datasets) {
+        if (ds.example_filenames && ds.example_filenames.length > 0) {
+          errors.push(
+            `${file}: pending_deep_audit record must not contain example_filenames in "${ds.category_name}"`
+          );
+        }
+      }
+    }
+
+    actualByVertical.set(
+      record.vertical,
+      (actualByVertical.get(record.vertical) ?? 0) + 1
+    );
+  }
+
+  // Verify exact vertical counts
+  for (const [slug, expected] of expectedByVertical.entries()) {
+    const actual = actualByVertical.get(slug) ?? 0;
+    if (actual !== expected) {
+      errors.push(
+        `Vertical "${slug}" expected ${expected} services, found ${actual}.`
+      );
+    }
+  }
+
+  // Validate changelog
+  if (!fs.existsSync(CHANGELOG_FILE)) {
+    errors.push("Missing data/changelog.json");
+  } else {
+    const rawChangelog = JSON.parse(fs.readFileSync(CHANGELOG_FILE, "utf8"));
+    const changelogRes = z.array(ChangelogEntrySchema).safeParse(rawChangelog);
+    if (!changelogRes.success) {
+      errors.push(`Invalid data/changelog.json: ${changelogRes.error.message}`);
+    } else {
+      for (const entry of changelogRes.data) {
+        if (!seenSlugs.has(entry.service_slug)) {
+          errors.push(
+            `data/changelog.json references unknown service_slug "${entry.service_slug}"`
+          );
+        }
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error(`\n❌ Data validation failed with ${errors.length} error(s):\n`);
+    for (const err of errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+
+  const verifiedCount = records.filter(
+    (r) => r.audit_metadata.verification_level !== "pending_deep_audit"
+  ).length;
+  console.log(
+    `✅ Validated ${records.length} services across 10 verticals (${verifiedCount} verified deep audits, ${
+      records.length - verifiedCount
+    } baseline audits) with 0 errors.`
+  );
+}
+
+main();

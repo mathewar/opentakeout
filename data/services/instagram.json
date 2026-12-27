@@ -1,0 +1,121 @@
+{
+  "slug": "instagram",
+  "name": "Instagram",
+  "parent_company": "Meta Platforms, Inc.",
+  "primary_domain": "instagram.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://privacycenter.instagram.com/policy",
+    "dsar_portal_url": "https://accountscenter.instagram.com/info_and_permissions/dyi/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Settings",
+      "Accounts Center",
+      "Your Information and Permissions",
+      "Download Your Information"
+    ],
+    "steps_markdown": [
+      "Open **Meta Accounts Center -> Your Information and Permissions -> Download Your Information**.",
+      "Select your Instagram profile and choose **Some of your information** (granular) or **All available information**.",
+      "Important: Switch format from the default **HTML** to **JSON**, and select **High** media quality.",
+      "Download the archive from Accounts Center within **4 days (96 hours)** once ready."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 96
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://accountscenter.instagram.com/info_and_permissions/tyi/"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Posts, Reels, Stories & Direct Messages",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML",
+          "MEDIA_ORIGINAL"
+        ],
+        "example_filenames": [
+          "posts_1.json",
+          "messages/inbox/message_1.json"
+        ],
+        "lookback_limit": null,
+        "notes": "JSON strings use non-standard Latin-1 escaped UTF-8 encoding requiring post-processing."
+      },
+      {
+        "category_name": "Followers, Following & Close Friends Graph",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "followers_1.json",
+          "following.json"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Ad Topics & Off-Meta Activity",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "ads_information/instagram_ads_and_businesses/advertisers_using_your_activity.json"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Instagram Download Your Information Help",
+        "url": "https://help.instagram.com/181231772500920"
+      },
+      {
+        "title": "Meta Privacy Center",
+        "url": "https://privacycenter.instagram.com/policy"
+      }
+    ]
+  }
+}

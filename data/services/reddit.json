@@ -1,0 +1,114 @@
+{
+  "slug": "reddit",
+  "name": "Reddit",
+  "parent_company": "Reddit, Inc.",
+  "primary_domain": "reddit.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.reddit.com/policies/privacy-policy",
+    "dsar_portal_url": "https://www.reddit.com/settings/data-request"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "User Settings",
+      "Privacy",
+      "Data Request Form"
+    ],
+    "steps_markdown": [
+      "Visit **reddit.com/settings/data-request** while logged into your account.",
+      "Choose **CCPA** or **Other** (available to all US users) and pick a date range (**Full history** or **Custom**).",
+      "Submit and watch your Reddit inbox for a private message from `u/reddit` containing the download link."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Posts, Comments, Saved Items & Votes",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "posts.csv",
+          "comments.csv",
+          "post_votes.csv",
+          "saved_posts.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Messages, Chat History & Subscriptions",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "messages.csv",
+          "chat_history.csv",
+          "subscribed_subreddits.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "IP Logs & Account Statistics",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "ip_logs.csv",
+          "statistics.csv"
+        ],
+        "lookback_limit": "Last 100 days for IP logs"
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Reddit Help — How Do I Request a Copy of My Reddit Data?",
+        "url": "https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information"
+      }
+    ]
+  }
+}

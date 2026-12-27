@@ -1,0 +1,111 @@
+{
+  "slug": "whoop",
+  "name": "WHOOP",
+  "parent_company": "WHOOP, Inc.",
+  "primary_domain": "whoop.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.whoop.com/us/en/full-privacy-policy/",
+    "dsar_portal_url": "https://privacy.whoop.com/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "privacy.whoop.com",
+      "Create Data Export"
+    ],
+    "steps_markdown": [
+      "Sign in at **privacy.whoop.com** with your WHOOP credentials.",
+      "Click **Create Export** to package your physiological cycles, sleep, workouts, and journal entries.",
+      "Download the ZIP archive from the portal or email link once ready."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.5,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developer.whoop.com/"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Physiological Cycles, Recovery & Sleep",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "physiological_cycles.csv",
+          "sleeps.csv",
+          "workouts.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Daily Journal Responses",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "journal_entries.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Raw Beat-to-Beat PPG / HR Sensor Stream",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Only aggregated cycle/sleep/workout summaries are included in CSV export."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "WHOOP Privacy Portal",
+        "url": "https://privacy.whoop.com/"
+      },
+      {
+        "title": "WHOOP Developer API",
+        "url": "https://developer.whoop.com/"
+      }
+    ]
+  }
+}

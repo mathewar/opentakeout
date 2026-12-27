@@ -1,0 +1,96 @@
+{
+  "slug": "peloton",
+  "name": "Peloton",
+  "parent_company": "Peloton Interactive, Inc.",
+  "primary_domain": "onepeloton.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.onepeloton.com/privacy-policy",
+    "dsar_portal_url": "https://members.onepeloton.com/profile/workouts"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Profile",
+      "Workouts",
+      "Download Workouts (CSV)"
+    ],
+    "steps_markdown": [
+      "Sign in at **members.onepeloton.com** and open **Profile -> Workouts**.",
+      "Click **Download Workouts** for an instant CSV summary of all completed classes.",
+      "For full CCPA account profile and billing records, submit a privacy access request via Peloton's privacy portal."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "DIRECT_FILE",
+    "file_formats": [
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Workout Summary Ledger",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "workouts.csv"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes aggregate metrics per class (output, cadence, resistance, avg HR), but omits second-by-second time-series streams."
+      },
+      {
+        "category_name": "Second-by-Second Biometric Time-Series",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Peloton Privacy Policy",
+        "url": "https://www.onepeloton.com/privacy-policy"
+      }
+    ]
+  }
+}

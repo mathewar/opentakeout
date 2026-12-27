@@ -1,0 +1,110 @@
+{
+  "slug": "strava",
+  "name": "Strava",
+  "parent_company": "Strava, Inc.",
+  "primary_domain": "strava.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.strava.com/legal/privacy",
+    "dsar_portal_url": "https://www.strava.com/athlete/delete_your_account"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Settings",
+      "My Account",
+      "Download or Delete Your Account",
+      "Request Your Archive"
+    ],
+    "steps_markdown": [
+      "Sign in on the Strava web app and navigate to **Settings -> My Account -> Get Started** under **Download or Delete Your Account**.",
+      "Click **Request Your Archive** (Step 2) without clicking account deletion.",
+      "Download the ZIP archive from the email link once ready (typically under 1 hour)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 4,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "GPX",
+      "FIT",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.strava.com/"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Original GPS & Biometric Workout Tracks",
+        "status": "included",
+        "file_formats": [
+          "FIT",
+          "GPX",
+          "CSV"
+        ],
+        "example_filenames": [
+          "activities.csv",
+          "activities/123456789.fit.gz"
+        ],
+        "lookback_limit": null,
+        "notes": "Preserves original uploaded FIT/GPX/TCX files plus master activities.csv ledger."
+      },
+      {
+        "category_name": "Profile, Followers, Clubs & Routes",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "GPX"
+        ],
+        "example_filenames": [
+          "profile.csv",
+          "followers.csv",
+          "routes/"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Strava Support — Exporting Your Data and Bulk Export",
+        "url": "https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export"
+      }
+    ]
+  }
+}

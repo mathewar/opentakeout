@@ -1,0 +1,95 @@
+{
+  "slug": "at-and-t",
+  "name": "AT&T",
+  "parent_company": "AT&T Inc.",
+  "primary_domain": "att.com",
+  "vertical": "telecom-utilities",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://about.att.com/privacy/privacy-notice.html",
+    "dsar_portal_url": "https://www.att.com/acctmgmt/privacychoices"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Footer: Your Privacy Choices",
+      "Data Request Center",
+      "Download My Data"
+    ],
+    "steps_markdown": [
+      "Visit **att.com/acctmgmt/privacychoices** and sign in with your AT&T User ID.",
+      "Request an access report and confirm via email/SMS passcode.",
+      "Download the report from AT&T's privacy portal once ready."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Account Profile, Billing & Usage Records",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "Last 12 months"
+      },
+      {
+        "category_name": "Network & Advertising Audience Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "PDF_FLAT_DUMP",
+    "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "AT&T Privacy Notice",
+        "url": "https://about.att.com/privacy/privacy-notice.html"
+      }
+    ]
+  }
+}

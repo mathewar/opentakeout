@@ -1,0 +1,99 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "parent_company": "Notion Labs, Inc.",
+  "primary_domain": "notion.so",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.notion.so/Privacy-Policy-3468d120cf614d4c9014c09f6adc9091",
+    "dsar_portal_url": "https://www.notion.so/my-account"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Settings",
+      "General",
+      "Export All Workspace Content"
+    ],
+    "steps_markdown": [
+      "Open **Settings -> General** in your Notion workspace.",
+      "Click **Export all workspace content** and choose **Markdown & CSV** (or HTML).",
+      "Download the ZIP directly when the export completes and email notification arrives."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.5,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.notion.com/"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Pages, Databases & Embedded Files",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "HTML",
+          "MEDIA_ORIGINAL"
+        ],
+        "example_filenames": [
+          "Export-Workspace.zip"
+        ],
+        "lookback_limit": null,
+        "notes": "Markdown + CSV export preserves tables and nested pages cleanly."
+      },
+      {
+        "category_name": "Notion AI Prompt History & Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Notion Help — Back Up Your Data",
+        "url": "https://www.notion.so/help/back-up-your-data"
+      }
+    ]
+  }
+}

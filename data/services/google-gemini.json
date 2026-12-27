@@ -1,0 +1,100 @@
+{
+  "slug": "google-gemini",
+  "name": "Google Gemini",
+  "parent_company": "Alphabet Inc.",
+  "primary_domain": "gemini.google.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://policies.google.com/privacy",
+    "dsar_portal_url": "https://takeout.google.com/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Google Takeout",
+      "My Activity",
+      "Gemini Apps"
+    ],
+    "steps_markdown": [
+      "Open **takeout.google.com** while signed into your Google Account.",
+      "Click **Deselect all**, then select **My Activity -> Gemini Apps** and **Gemini Gems**.",
+      "Switch My Activity export format to **JSON** and start the export."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 6,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.google.com/data-portability"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Gemini Prompts & Activity Logs",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "example_filenames": [
+          "Takeout/My Activity/Gemini Apps/MyActivity.json"
+        ],
+        "lookback_limit": "Respects user's auto-delete window (default 18 months unless disabled)"
+      },
+      {
+        "category_name": "Saved Info & Custom Gems",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Google Gemini Apps Privacy Hub",
+        "url": "https://support.google.com/gemini/answer/13594961"
+      },
+      {
+        "title": "Google Takeout",
+        "url": "https://takeout.google.com/"
+      }
+    ]
+  }
+}

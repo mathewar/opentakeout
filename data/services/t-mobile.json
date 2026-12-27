@@ -1,0 +1,96 @@
+{
+  "slug": "t-mobile",
+  "name": "T-Mobile",
+  "parent_company": "T-Mobile US, Inc.",
+  "primary_domain": "t-mobile.com",
+  "vertical": "telecom-utilities",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.t-mobile.com/privacy-center/privacy-notices/t-mobile-privacy-notice",
+    "dsar_portal_url": "https://www.t-mobile.com/privacy-center/take-control-of-your-data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Privacy Center",
+      "Take Control of Your Data",
+      "Download Your Data"
+    ],
+    "steps_markdown": [
+      "Open **t-mobile.com/privacy-center/take-control-of-your-data** and sign in with your T-Mobile ID.",
+      "Submit a **Download My Data** request and complete SMS 2FA.",
+      "Download your archive from the T-Mobile Privacy Dashboard when notified."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 600,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Account Profile, Billing & Usage History",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": "Last 12 months"
+      },
+      {
+        "category_name": "App Insights & Ad Marketing Segments",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "Last 12 months"
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "T-Mobile Privacy Center",
+        "url": "https://www.t-mobile.com/privacy-center/privacy-notices/t-mobile-privacy-notice"
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "airbnb",
+  "name": "Airbnb",
+  "parent_company": "Airbnb, Inc.",
+  "primary_domain": "airbnb.com",
+  "vertical": "travel-mobility",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.airbnb.com/help/article/2855",
+    "dsar_portal_url": "https://www.airbnb.com/account-settings/privacy-and-sharing"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account",
+      "Privacy & Sharing",
+      "Request Your Personal Data"
+    ],
+    "steps_markdown": [
+      "Sign in to Airbnb and open **Account -> Privacy & Sharing -> Request Your Personal Data**.",
+      "Select your country/state, choose **JSON** or **HTML** format, and submit.",
+      "Download the archive from your Airbnb privacy dashboard when notified."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Reservations, Reviews & Host/Guest Messages",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "example_filenames": [
+          "reservations.json",
+          "messages.json",
+          "reviews.json"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Trust & Safety / Risk Scoring Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Airbnb Help — Exercising Your Data Subject Rights",
+        "url": "https://www.airbnb.com/help/article/2864"
+      }
+    ]
+  }
+}

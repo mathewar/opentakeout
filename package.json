@@ -1,26 +1,44 @@
 {
   "name": "opentakeout",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "US Data Portability Index — Consumer Reports-style ratings evaluating CCPA/CPRA data export experiences across the Top 200 US consumer services.",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run validate:data && npm run compile:index",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "tsc --noEmit && eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "compile:index": "tsx scripts/compile-index.ts",
+    "seed:data": "tsx scripts/seed-top-200.ts",
+    "audit:status": "tsx scripts/audit-status.ts"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.577.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.5.0",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

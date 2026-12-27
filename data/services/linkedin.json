@@ -1,0 +1,115 @@
+{
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "parent_company": "Microsoft Corporation",
+  "primary_domain": "linkedin.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.linkedin.com/legal/privacy-policy",
+    "dsar_portal_url": "https://www.linkedin.com/mypreferences/d/download-my-data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Me",
+      "Settings & Privacy",
+      "Data Privacy",
+      "Get a Copy of Your Data"
+    ],
+    "steps_markdown": [
+      "Open **Settings & Privacy -> Data Privacy -> Get a Copy of Your Data**.",
+      "Pick either the **full archive** or check specific categories (Connections, Messages, Invitations, Job Applications).",
+      "Click **Request Archive** and re-enter your LinkedIn password.",
+      "First installment arrives within ~10 minutes; full archive arrives within ~24 hours."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 72
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://learn.microsoft.com/en-us/linkedin/dma/member-data-portability/"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "full",
+    "datasets": [
+      {
+        "category_name": "Profile, Positions, Education & Skills",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "Profile.csv",
+          "Positions.csv",
+          "Education.csv",
+          "Skills.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Connections & Direct Messages",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "Connections.csv",
+          "messages.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Inferences & Ad Targeting",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "Inferences_about_you.csv",
+          "Ad_Targeting.csv"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "LinkedIn Help — Downloading Your Account Data",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a1339364"
+      }
+    ]
+  }
+}

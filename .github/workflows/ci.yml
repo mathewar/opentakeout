@@ -1,0 +1,38 @@
+name: OpenTakeout CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Top 200 service records
+        run: npm run validate:data
+
+      - name: Compile index & open dataset
+        run: npm run compile:index
+
+      - name: Run deterministic scoring & CSV unit tests
+        run: npm test
+
+      - name: Run TypeScript typecheck & ESLint
+        run: npm run lint
+
+      - name: Build full static Next.js production bundle
+        run: npm run build

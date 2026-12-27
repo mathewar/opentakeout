@@ -1,0 +1,107 @@
+{
+  "slug": "23andme",
+  "name": "23andMe",
+  "parent_company": "23andMe Holding Co.",
+  "primary_domain": "23andme.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.23andme.com/legal/privacy/",
+    "dsar_portal_url": "https://you.23andme.com/tools/data/download/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Privacy Center",
+      "Data Access Request",
+      "Identity Document Verification"
+    ],
+    "steps_markdown": [
+      "Submit a data access request through 23andMe's privacy portal.",
+      "Complete third-party identity verification (government photo ID upload requested for account verification)."
+    ],
+    "verification_method": "gov_id_required",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 72,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 600,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 72
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Raw Genotype File, Ancestry Composition & Survey Data",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+      },
+      {
+        "category_name": "Account Profile & Identifiers",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+      },
+      {
+        "category_name": "Inferred Preferences & Advertising Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "GOV_ID_REQUIRED",
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "pending_deep_audit",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "23andMe Privacy Policy & Rights Disclosure",
+        "url": "https://www.23andme.com/legal/privacy/"
+      }
+    ]
+  }
+}

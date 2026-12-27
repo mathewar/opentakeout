@@ -1,0 +1,106 @@
+{
+  "slug": "paypal",
+  "name": "PayPal",
+  "parent_company": "PayPal Holdings, Inc.",
+  "primary_domain": "paypal.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.paypal.com/us/legalhub/privacy-full",
+    "dsar_portal_url": "https://www.paypal.com/myaccount/privacy/data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Settings",
+      "Data & Privacy",
+      "Download Your Data"
+    ],
+    "steps_markdown": [
+      "Sign in to PayPal and open **Settings -> Data & Privacy -> Download Your Data**.",
+      "Select specific categories (Account, Activity, Financial Info) and submit.",
+      "Download the compiled report from your PayPal privacy center once notified."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Transaction Ledger & Activity Statements",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "example_filenames": [
+          "Download.CSV"
+        ],
+        "lookback_limit": "Up to 7 years via Activity Reports"
+      },
+      {
+        "category_name": "Account Profile, Linked Banks & Disputes",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Risk & Commercial Ad Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "PayPal Privacy Statement",
+        "url": "https://www.paypal.com/us/legalhub/privacy-full"
+      }
+    ]
+  }
+}

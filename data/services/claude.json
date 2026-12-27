@@ -1,0 +1,109 @@
+{
+  "slug": "claude",
+  "name": "Claude (Anthropic)",
+  "parent_company": "Anthropic, PBC",
+  "primary_domain": "claude.ai",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.anthropic.com/legal/privacy",
+    "dsar_portal_url": "https://claude.ai/settings/privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Settings",
+      "Privacy",
+      "Export Data"
+    ],
+    "steps_markdown": [
+      "Sign in to Claude.ai and open **Settings -> Privacy**.",
+      "Click **Export Data** to trigger an asynchronous ZIP archive.",
+      "Follow the download link emailed to your account address within **24 hours**."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.25,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 24
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Conversations & Prompt History",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "conversations.json"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Projects & User Account Profile",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "projects.json",
+          "users.json"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Saved Preferences & AI Memory",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "SHORT_LINK_EXPIRY",
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Anthropic Support — How Can I Export My Claude Data?",
+        "url": "https://support.anthropic.com/en/articles/9450526-how-can-i-export-my-claude-data"
+      }
+    ]
+  }
+}

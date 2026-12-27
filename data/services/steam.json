@@ -1,0 +1,102 @@
+{
+  "slug": "steam",
+  "name": "Steam",
+  "parent_company": "Valve Corporation",
+  "primary_domain": "steampowered.com",
+  "vertical": "gaming",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://store.steampowered.com/privacy_agreement/",
+    "dsar_portal_url": "https://help.steampowered.com/en/accountdata"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Steam Support",
+      "My Account",
+      "Data Related to Your Steam Account"
+    ],
+    "steps_markdown": [
+      "Sign in and open **help.steampowered.com/en/accountdata**.",
+      "Browse granular categories live (Purchases, Playtime, Cloud Saves, Friend History, Login History) with immediate inspection and downloadable Steam Cloud files."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.01,
+    "typical_hours_max": 0.05,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "DIRECT_FILE",
+    "file_formats": [
+      "HTML",
+      "JSON",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://steamcommunity.com/dev"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Game Licenses, Purchase History & Playtime",
+        "status": "included",
+        "file_formats": [
+          "HTML",
+          "JSON"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Steam Cloud Save Files & Screenshots",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Individual save files can be downloaded directly via Steam Remote Storage portal."
+      },
+      {
+        "category_name": "Login History, Friends & Chat Logs",
+        "status": "included",
+        "file_formats": [
+          "HTML"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Steam Support — Personal Account Data Dashboard",
+        "url": "https://help.steampowered.com/en/accountdata"
+      }
+    ]
+  }
+}

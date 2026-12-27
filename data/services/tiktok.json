@@ -1,0 +1,109 @@
+{
+  "slug": "tiktok",
+  "name": "TikTok",
+  "parent_company": "ByteDance Ltd. / TikTok Inc.",
+  "primary_domain": "tiktok.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.tiktok.com/legal/page/us/privacy-policy/en",
+    "dsar_portal_url": "https://www.tiktok.com/setting/download-your-data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Profile",
+      "Settings and Privacy",
+      "Account",
+      "Download Your Data"
+    ],
+    "steps_markdown": [
+      "Open **Settings and Privacy -> Account -> Download Your Data**.",
+      "Select **JSON (Machine-readable)** instead of the default **TXT** format.",
+      "Pick either **All Data** or specific data categories and tap **Request Data**.",
+      "Return to the **Download Data** tab within **4 days** once TikTok finishes compiling the file."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 96,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 96
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Uploaded Videos (URL Links Only)",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "user_data_tiktok.json"
+        ],
+        "lookback_limit": null,
+        "notes": "Export contains temporary signed video URLs rather than bundled MP4 files."
+      },
+      {
+        "category_name": "Watch History, Likes, Comments & Searches",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "example_filenames": [
+          "user_data_tiktok.json"
+        ],
+        "lookback_limit": "Rolling 180-day watch history in standard archive"
+      },
+      {
+        "category_name": "For You Page Interest Graph & Ad Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "TRUNCATED_HISTORY",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "TikTok Help Center — Requesting Your Data",
+        "url": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data"
+      }
+    ]
+  }
+}

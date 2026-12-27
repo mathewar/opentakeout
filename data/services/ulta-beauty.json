@@ -1,0 +1,105 @@
+{
+  "slug": "ulta-beauty",
+  "name": "Ulta Beauty",
+  "parent_company": "Ulta Beauty, Inc.",
+  "primary_domain": "ulta.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.ulta.com/company/privacy",
+    "dsar_portal_url": "https://www.ulta.com/company/privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Footer: Privacy Policy",
+      "Privacy Rights Webform",
+      "Request Categories / Specific Pieces"
+    ],
+    "steps_markdown": [
+      "Open the Ulta Beauty Privacy Policy and follow the external privacy rights webform link.",
+      "Verify your email address and download the compiled PDF summary when delivered."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Ulta Rewards Transactions & Salon Appointments",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
+        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+      },
+      {
+        "category_name": "Account Profile & Identifiers",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+      },
+      {
+        "category_name": "Inferred Preferences & Advertising Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "PDF_FLAT_DUMP",
+    "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "pending_deep_audit",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Ulta Beauty Privacy Policy & Rights Disclosure",
+        "url": "https://www.ulta.com/company/privacy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "ecommerce-retail",
+    "name": "E-Commerce & Marketplaces",
+    "shortName": "E-Commerce",
+    "targetCount": 25,
+    "description": "Online retailers, big-box chains, grocery delivery, and peer-to-peer marketplaces holding multi-year purchase, return, and household spend ledgers.",
+    "lockInProfile": "High transactional history value: order itemization, warranties, digital libraries, and recurring delivery profiles."
+  },
+  {
+    "slug": "social-messaging",
+    "name": "Social Networks & Messaging",
+    "shortName": "Social & Chat",
+    "targetCount": 20,
+    "description": "Social platforms, forums, messaging apps, and creator networks storing authored posts, media, direct messages, and social graphs.",
+    "lockInProfile": "Very high network lock-in: follower graphs, DM history, archived photos/videos, and behavioral ad targeting profiles."
+  },
+  {
+    "slug": "ai-productivity",
+    "name": "AI Assistants & Productivity",
+    "shortName": "AI & Work",
+    "targetCount": 20,
+    "description": "Consumer AI assistants, knowledge bases, workspace collaboration suites, and note-taking tools storing prompts, documents, and saved AI memory.",
+    "lockInProfile": "Rapidly rising lock-in: multi-year conversation threads, custom instructions, saved AI memory layers, and structured workspaces."
+  },
+  {
+    "slug": "streaming-media",
+    "name": "Streaming, Music & Media",
+    "shortName": "Streaming",
+    "targetCount": 20,
+    "description": "Video streaming, music services, podcasts, audiobooks, and news platforms tracking watch/listen histories, playlists, and library curation.",
+    "lockInProfile": "Moderate-to-high curation lock-in: playlists, watchlists, taste profiles, ratings, and DRM-bound digital libraries."
+  },
+  {
+    "slug": "cloud-photos",
+    "name": "Cloud Storage, Docs & Photos",
+    "shortName": "Cloud & Photos",
+    "targetCount": 15,
+    "description": "Personal cloud drives, photo libraries, email providers, and calendar suites acting as consumers' primary digital archive.",
+    "lockInProfile": "Critical storage lock-in: multi-gigabyte original photos/videos, album metadata, EXIF preservation, and folder hierarchies."
+  },
+  {
+    "slug": "health-fitness",
+    "name": "Fitness, Wearables & Consumer Health",
+    "shortName": "Health & Fitness",
+    "targetCount": 20,
+    "description": "Wearable trackers, workout apps, nutrition logs, and wellness platforms storing longitudinal biometric and activity telemetry.",
+    "lockInProfile": "High longitudinal lock-in: GPS workout tracks (GPX/FIT), heart-rate/sleep time-series, and nutrition logs."
+  },
+  {
+    "slug": "fintech-finance",
+    "name": "Banking, Payments & Personal Finance",
+    "shortName": "Fintech",
+    "targetCount": 25,
+    "description": "Digital wallets, retail brokerages, crypto exchanges, consumer banks, and credit monitoring services holding financial records.",
+    "lockInProfile": "High switching friction: multi-year transaction ledgers, cost-basis tax lots, P2P payment notes, and account statements."
+  },
+  {
+    "slug": "travel-mobility",
+    "name": "Travel, Hospitality & Mobility",
+    "shortName": "Travel",
+    "targetCount": 20,
+    "description": "Rideshare apps, home-sharing platforms, airlines, hotel loyalty chains, and travel booking aggregators.",
+    "lockInProfile": "Moderate lock-in: trip itineraries, receipt archives, location pick-up histories, and loyalty point ledgers."
+  },
+  {
+    "slug": "gaming",
+    "name": "Gaming Platforms & Ecosystems",
+    "shortName": "Gaming",
+    "targetCount": 15,
+    "description": "PC storefronts, console networks, cloud gaming platforms, and major publisher accounts tracking libraries, achievements, and play telemetry.",
+    "lockInProfile": "High ecosystem lock-in: digital game entitlements, cloud saves, friend lists, and in-game purchase histories."
+  },
+  {
+    "slug": "telecom-utilities",
+    "name": "Telecom, ISPs & Smart Home",
+    "shortName": "Telecom & IoT",
+    "targetCount": 20,
+    "description": "Wireless carriers, broadband ISPs, connected cameras, smart speakers, and home automation ecosystems.",
+    "lockInProfile": "High hardware/account lock-in: call/data usage logs, smart home event clips, device telemetry, and broadband billing records."
+  }
+]

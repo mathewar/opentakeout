@@ -1,0 +1,112 @@
+{
+  "slug": "walmart",
+  "name": "Walmart",
+  "parent_company": "Walmart Inc.",
+  "primary_domain": "walmart.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://corporate.walmart.com/privacy-security/walmart-privacy-notice",
+    "dsar_portal_url": "https://cpa-ui.walmart.com/affirmation?native=false&app=gm&type=access"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Footer: Your Privacy Choices",
+      "Request My Personal Information",
+      "State Selection & Identity Verification"
+    ],
+    "steps_markdown": [
+      "Open **Your Privacy Choices** in the Walmart footer and select **Request My Personal Information**.",
+      "Select your state of residence and authenticate with your Walmart account or email verification code.",
+      "Confirm the email verification link sent by Walmart Privacy to enqueue report compilation."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 72,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 600,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "ZIP",
+    "file_formats": [
+      "PDF",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Online & In-Store Linked Purchase Summaries",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "example_filenames": [
+          "Walmart_Personal_Information_Report.pdf"
+        ],
+        "lookback_limit": "Last 12 months",
+        "notes": "Tabular order summaries are often delivered inside non-parseable PDF reports."
+      },
+      {
+        "category_name": "Account Profile & Saved Addresses",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Retail Media / Walmart Connect Ad Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "PDF_FLAT_DUMP",
+    "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Walmart Privacy Notice",
+        "url": "https://corporate.walmart.com/privacy-security/walmart-privacy-notice"
+      },
+      {
+        "title": "Walmart Consumer Privacy Request Portal",
+        "url": "https://cpa-ui.walmart.com/affirmation?native=false&app=gm&type=access"
+      }
+    ]
+  }
+}

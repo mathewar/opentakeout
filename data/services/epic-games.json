@@ -1,0 +1,97 @@
+{
+  "slug": "epic-games",
+  "name": "Epic Games",
+  "parent_company": "Epic Games, Inc.",
+  "primary_domain": "epicgames.com",
+  "vertical": "gaming",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.epicgames.com/site/en-US/privacypolicy",
+    "dsar_portal_url": "https://www.epicgames.com/account/personal"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account Settings",
+      "Account Information",
+      "Download Account Information"
+    ],
+    "steps_markdown": [
+      "Sign in at **epicgames.com/account/personal**.",
+      "Scroll to **Download Account Information** and click **Request Download**.",
+      "Open the ready email and use the separate password sent via email/SMS to unlock the encrypted PDF."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 4,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Account Profile, Linked Platforms & Purchase Ledger",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "example_filenames": [
+          "EpicGamesAccountData.pdf"
+        ],
+        "lookback_limit": null,
+        "notes": "Password-protected PDF dump makes programmatic parsing difficult."
+      },
+      {
+        "category_name": "Fortnite / In-Game Telemetry & Recommendations",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "PDF_FLAT_DUMP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Epic Games Support — How Do I Download My Account Data?",
+        "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity/how-do-i-download-my-epic-games-account-data-a000084824"
+      }
+    ]
+  }
+}

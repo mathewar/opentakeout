@@ -1,0 +1,105 @@
+{
+  "slug": "doordash",
+  "name": "DoorDash",
+  "parent_company": "DoorDash, Inc.",
+  "primary_domain": "doordash.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://help.doordash.com/legal/document?type=cx-privacy-policy&region=US&locale=en-US",
+    "dsar_portal_url": "https://www.doordash.com/consumer/privacy/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account",
+      "Manage Account",
+      "Privacy",
+      "Request Archive of Data"
+    ],
+    "steps_markdown": [
+      "Sign in to DoorDash and go to **Account -> Manage Account -> Request Archive of Data**.",
+      "Complete the 2FA verification prompt to submit your archive request.",
+      "Wait for email notification with a link to download your account ZIP file."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 48,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Delivery Orders & Itemized Receipts",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "consumer_order_carts.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Saved Addresses & Profile",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Recommendation & Ad Targeting Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "DoorDash Consumer Privacy Policy",
+        "url": "https://help.doordash.com/legal/document?type=cx-privacy-policy&region=US&locale=en-US"
+      }
+    ]
+  }
+}

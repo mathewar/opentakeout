@@ -1,0 +1,106 @@
+{
+  "slug": "robinhood",
+  "name": "Robinhood",
+  "parent_company": "Robinhood Markets, Inc.",
+  "primary_domain": "robinhood.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://robinhood.com/us/en/about/legal/",
+    "dsar_portal_url": "https://robinhood.com/account/settings"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account",
+      "Settings",
+      "Security and Privacy",
+      "Data Sharing & Privacy"
+    ],
+    "steps_markdown": [
+      "Open **Account -> Settings -> Security and Privacy -> Privacy**.",
+      "Select **Download Personal Data** (or **Reports and Statements -> Generate Report** for CSV transaction activity).",
+      "Authenticate with 2FA and download from the in-app document center."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Trade Confirmations & Account Activity",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "example_filenames": [
+          "account-activity.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Monthly Statements & Tax Forms (1099)",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "GLBA-Exempt Financial Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Note: Many brokerage records are governed by GLBA rather than CCPA."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Robinhood Privacy Policy",
+        "url": "https://robinhood.com/us/en/about/legal/"
+      }
+    ]
+  }
+}

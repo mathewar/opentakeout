@@ -1,0 +1,116 @@
+{
+  "slug": "chatgpt",
+  "name": "ChatGPT (OpenAI)",
+  "parent_company": "OpenAI, Inc.",
+  "primary_domain": "chatgpt.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://openai.com/policies/row-privacy-policy/",
+    "dsar_portal_url": "https://chatgpt.com/#settings/DataControls"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Profile Menu",
+      "Settings",
+      "Data Controls",
+      "Export Data"
+    ],
+    "steps_markdown": [
+      "Sign in to ChatGPT and open **Settings -> Data Controls**.",
+      "Click **Export** next to **Export Data**, then confirm in the dialog.",
+      "Open the download email from OpenAI within **24 hours** before the signed link expires."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.25,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 24
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Conversation Trees & Prompts",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "example_filenames": [
+          "conversations.json",
+          "chat.html"
+        ],
+        "lookback_limit": null,
+        "notes": "Full branching message graph in conversations.json plus rendered chat.html."
+      },
+      {
+        "category_name": "Uploaded Files & Generated Images",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "example_filenames": [
+          "user.json",
+          "dalle-generations/"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Saved AI Memory & Custom Instructions",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Saved memories are viewable in Settings UI; export completeness varies across memory updates."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "SHORT_LINK_EXPIRY",
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "OpenAI Help — How Do I Export My ChatGPT History and Data?",
+        "url": "https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data"
+      }
+    ]
+  }
+}

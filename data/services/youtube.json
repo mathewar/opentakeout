@@ -1,0 +1,112 @@
+{
+  "slug": "youtube",
+  "name": "YouTube",
+  "parent_company": "Alphabet Inc.",
+  "primary_domain": "youtube.com",
+  "vertical": "streaming-media",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://policies.google.com/privacy",
+    "dsar_portal_url": "https://takeout.google.com/takeout/custom/youtube"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Google Takeout",
+      "YouTube and YouTube Music",
+      "All YouTube Data Included"
+    ],
+    "steps_markdown": [
+      "Open the direct YouTube Takeout link (**takeout.google.com/takeout/custom/youtube**).",
+      "Click **All YouTube data included** to select specific items (subscriptions, playlists, history, uploaded videos).",
+      "Under **Multiple formats**, switch watch/search history from HTML to **JSON**.",
+      "Choose ZIP delivery and download within 7 days."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 6,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.google.com/data-portability"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Subscriptions, Playlists & Comments",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "subscriptions/subscriptions.csv",
+          "playlists/Watch later-videos.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Watch History & Search History",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "example_filenames": [
+          "history/watch-history.json",
+          "history/search-history.json"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Uploaded Videos (Original Files)",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Google Takeout — YouTube Export",
+        "url": "https://takeout.google.com/takeout/custom/youtube"
+      }
+    ]
+  }
+}

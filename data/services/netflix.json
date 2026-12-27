@@ -1,0 +1,114 @@
+{
+  "slug": "netflix",
+  "name": "Netflix",
+  "parent_company": "Netflix, Inc.",
+  "primary_domain": "netflix.com",
+  "vertical": "streaming-media",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://help.netflix.com/legal/privacy",
+    "dsar_portal_url": "https://www.netflix.com/account/getmyinfo"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account",
+      "Security / Privacy",
+      "Download Your Personal Information"
+    ],
+    "steps_markdown": [
+      "Sign in to Netflix on the web and navigate to **netflix.com/account/getmyinfo**.",
+      "Click **Submit a Request**.",
+      "Open the verification email from Netflix and click the confirmation link within 7 days to begin compilation."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Viewing Activity, Ratings & My List",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "CONTENT_INTERACTION/ViewingActivity.csv",
+          "CONTENT_INTERACTION/Ratings.csv",
+          "CONTENT_INTERACTION/MyList.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Billing, Devices & Clickstream",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "example_filenames": [
+          "PAYMENT_AND_BILLING/BillingHistory.csv",
+          "DEVICES/Devices.csv",
+          "CoverLetter.pdf"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Recommendation Taste Clusters",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Netflix Help — How to Download Your Personal Information",
+        "url": "https://help.netflix.com/en/node/100624"
+      }
+    ]
+  }
+}

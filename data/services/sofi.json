@@ -1,0 +1,107 @@
+{
+  "slug": "sofi",
+  "name": "SoFi",
+  "parent_company": "SoFi Technologies, Inc.",
+  "primary_domain": "sofi.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.sofi.com/privacy-policy/",
+    "dsar_portal_url": "https://www.sofi.com/privacy-policy/"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Footer: Your Privacy Choices",
+      "Privacy Request Form",
+      "Access My Data"
+    ],
+    "steps_markdown": [
+      "Locate **Your Privacy Choices** in the SoFi footer and open the DSAR request form.",
+      "Complete email verification and wait for privacy portal fulfillment."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 504,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Banking, Invest & Loan Account Activity",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
+        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+      },
+      {
+        "category_name": "Account Profile & Identifiers",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+      },
+      {
+        "category_name": "Inferred Preferences & Advertising Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "pending_deep_audit",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "SoFi Privacy Policy & Rights Disclosure",
+        "url": "https://www.sofi.com/privacy-policy/"
+      }
+    ]
+  }
+}

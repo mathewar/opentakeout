@@ -1,0 +1,105 @@
+{
+  "slug": "ynab",
+  "name": "YNAB (You Need A Budget)",
+  "parent_company": "You Need A Budget LLC",
+  "primary_domain": "ynab.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.ynab.com/privacy-policy",
+    "dsar_portal_url": "https://support.ynab.com/en_us/how-to-export-budget-data-Sy_Cou9C9"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account Settings",
+      "Privacy & Data",
+      "Export Your Data"
+    ],
+    "steps_markdown": [
+      "Sign in to your YNAB (You Need A Budget) account and open **Account Settings -> Data Export**.",
+      "Choose structured JSON/CSV or domain-native export format and initiate download."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.25,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Complete Budget & Transaction Registers (CSV + OAuth API)",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+      },
+      {
+        "category_name": "Account Profile & Identifiers",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+      },
+      {
+        "category_name": "Inferred Preferences & Advertising Segments",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "pending_deep_audit",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "YNAB (You Need A Budget) Privacy Policy & Rights Disclosure",
+        "url": "https://www.ynab.com/privacy-policy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "amazon",
+  "name": "Amazon",
+  "parent_company": "Amazon.com, Inc.",
+  "primary_domain": "amazon.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+    "dsar_portal_url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Account & Lists",
+      "Your Account",
+      "Data and Privacy",
+      "Request Your Information"
+    ],
+    "steps_markdown": [
+      "Sign in to your Amazon account and open **Privacy Central -> Request Your Information**.",
+      "Choose either a specific category (such as **Your Orders**) or **Request All Your Data**.",
+      "Submit the request and immediately watch your inbox for Amazon's verification email.",
+      "Click the confirmation link inside that email within **5 days (120 hours)** — the export job does not begin until you confirm."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 2,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Order & Item History",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "Retail.OrderHistory.1.csv",
+          "Order History.csv",
+          "Refund Details.csv",
+          "Cart History.csv"
+        ],
+        "lookback_limit": null,
+        "notes": "Selective 'Your Orders' requests deliver itemized CSV ledgers quickly."
+      },
+      {
+        "category_name": "Digital Content & Kindle Orders",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "Digital Content Orders.csv"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Alexa Voice & Device Logs",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "MEDIA_ORIGINAL"
+        ],
+        "example_filenames": [
+          "Alexa.Audio.zip",
+          "DeviceLogs.csv"
+        ],
+        "lookback_limit": null,
+        "notes": "Full cross-product archives spanning Alexa and Kindle can take up to 30 days."
+      },
+      {
+        "category_name": "Advertising Segments & Inferred Profile",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Algorithmic interest cohorts and internal ad scoring segments are omitted from CSV exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Amazon Privacy Central — Request Your Data",
+        "url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html"
+      },
+      {
+        "title": "Amazon Privacy Notice",
+        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+    ]
+  }
+}

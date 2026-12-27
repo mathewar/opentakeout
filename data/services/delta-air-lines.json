@@ -1,0 +1,96 @@
+{
+  "slug": "delta-air-lines",
+  "name": "Delta Air Lines",
+  "parent_company": "Delta Air Lines, Inc.",
+  "primary_domain": "delta.com",
+  "vertical": "travel-mobility",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.delta.com/us/en/legal/privacy-and-security",
+    "dsar_portal_url": "https://www.delta.com/us/en/legal/privacy-and-security/privacy-rights"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Footer: Privacy & Security",
+      "Privacy Rights Portal",
+      "Request Access to Personal Data"
+    ],
+    "steps_markdown": [
+      "Open Delta's **Privacy Rights Portal** linked from the site footer.",
+      "Enter your SkyMiles number, full name, and state of residence.",
+      "Confirm the email verification link sent by Delta's privacy request processor."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "SkyMiles Profile & Recent Flight Itineraries",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "Last 12–24 months"
+      },
+      {
+        "category_name": "Pricing & Loyalty Segmentation Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
+    "PDF_FLAT_DUMP",
+    "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Delta Air Lines Privacy & Security Policy",
+        "url": "https://www.delta.com/us/en/legal/privacy-and-security"
+      }
+    ]
+  }
+}

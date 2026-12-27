@@ -1,0 +1,104 @@
+{
+  "slug": "temu",
+  "name": "Temu",
+  "parent_company": "Whaleco Inc. (PDD Holdings)",
+  "primary_domain": "temu.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.temu.com/privacy-and-cookie-policy.html",
+    "dsar_portal_url": "https://www.temu.com/privacy-and-cookie-policy.html"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "Privacy Policy",
+      "Contact Privacy Team / Web Ticket"
+    ],
+    "steps_markdown": [
+      "Submit a manual CCPA Right to Know request via Temu's privacy contact form or privacy email.",
+      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 744,
+    "typical_hours_max": 1080,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 72
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Orders, Shipping Addresses & Account Activity",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+      },
+      {
+        "category_name": "Account Profile & Identifiers",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+      },
+      {
+        "category_name": "Inferred Preferences & Advertising Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": false,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
+    "PDF_FLAT_DUMP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "pending_deep_audit",
+    "last_verified_date": "2026-12-15",
+    "sources": [
+      {
+        "title": "Temu Privacy Policy & Rights Disclosure",
+        "url": "https://www.temu.com/privacy-and-cookie-policy.html"
+      }
+    ]
+  }
+}

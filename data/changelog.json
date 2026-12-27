@@ -1,0 +1,110 @@
+[
+  {
+    "id": "2026-12-opentakeout-baseline",
+    "date": "2026-12-15",
+    "service_slug": "google-takeout",
+    "service_name": "Google Takeout (Drive, Photos, Gmail)",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "A",
+    "summary": "Initial Top 200 baseline audit: Google Takeout combines granular product selection, scheduled exports, open formats (MBOX/JSON/CSV/original media), and OAuth Data Portability API support.",
+    "impact_points": null,
+    "source_url": "https://takeout.google.com/"
+  },
+  {
+    "id": "2026-12-apple-dti-transfer",
+    "date": "2026-12-10",
+    "service_slug": "apple-icloud",
+    "service_name": "Apple iCloud & Data and Privacy",
+    "change_type": "upgrade",
+    "previous_grade": "B",
+    "new_grade": "A",
+    "summary": "Expanded Data Transfer Initiative (DTI) direct service-to-service transfer support for iCloud Photos and Apple Music playlists alongside structured ZIP archives.",
+    "impact_points": 3,
+    "source_url": "https://privacy.apple.com/"
+  },
+  {
+    "id": "2026-11-amazon-confirm-trap",
+    "date": "2026-11-18",
+    "service_slug": "amazon",
+    "service_name": "Amazon",
+    "change_type": "policy_clarification",
+    "previous_grade": "B",
+    "new_grade": "B",
+    "summary": "Documented Amazon Privacy Central selective CSV exports (Order History.csv, Refund Details.csv) alongside the 5-day secondary email confirmation gate that stalls unconfirmed requests.",
+    "impact_points": 0,
+    "source_url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html"
+  },
+  {
+    "id": "2026-11-chatgpt-json-export",
+    "date": "2026-11-05",
+    "service_slug": "chatgpt",
+    "service_name": "ChatGPT (OpenAI)",
+    "change_type": "policy_clarification",
+    "previous_grade": "B",
+    "new_grade": "B",
+    "summary": "Verified self-service ZIP export containing conversations.json and chat.html, while flagging 24-hour download link expiration and lack of selective date-range filtering.",
+    "impact_points": 0,
+    "source_url": "https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data"
+  },
+  {
+    "id": "2026-10-claude-data-export",
+    "date": "2026-10-22",
+    "service_slug": "claude",
+    "service_name": "Claude (Anthropic)",
+    "change_type": "policy_clarification",
+    "previous_grade": "B",
+    "new_grade": "B",
+    "summary": "Verified self-service Privacy Settings export delivering structured JSON archives (conversations.json, projects.json, users.json) within hours for standard accounts.",
+    "impact_points": 0,
+    "source_url": "https://support.anthropic.com/en/articles/9450526-how-can-i-export-my-claude-data"
+  },
+  {
+    "id": "2026-10-strava-bulk-export",
+    "date": "2026-10-08",
+    "service_slug": "strava",
+    "service_name": "Strava",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "A",
+    "summary": "Verified self-service bulk archive containing original FIT/GPX/TCX activity files plus CSV summary tables and official developer API access.",
+    "impact_points": null,
+    "source_url": "https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export"
+  },
+  {
+    "id": "2026-09-spotify-extended-history",
+    "date": "2026-09-29",
+    "service_slug": "spotify",
+    "service_name": "Spotify",
+    "change_type": "policy_clarification",
+    "previous_grade": "B",
+    "new_grade": "B",
+    "summary": "Confirmed granular choice between Account Data (up to 5 days) and lifetime Extended Streaming History JSON archives (up to 30 days), noting mandatory confirmation email step.",
+    "impact_points": 0,
+    "source_url": "https://support.spotify.com/us/article/data-rights-and-privacy-settings/"
+  },
+  {
+    "id": "2026-09-discord-30-day-window",
+    "date": "2026-09-14",
+    "service_slug": "discord",
+    "service_name": "Discord",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "B",
+    "summary": "Audited Discord Request All of My Data ZIP package: well-structured JSON/CSV folders with README documentation, moderated by multi-day turnaround and lack of category selection.",
+    "impact_points": null,
+    "source_url": "https://support.discord.com/hc/en-us/articles/360004027692-Requesting-a-Copy-of-your-Data"
+  },
+  {
+    "id": "2026-08-telecom-state-gates",
+    "date": "2026-08-30",
+    "service_slug": "verizon",
+    "service_name": "Verizon",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "C",
+    "summary": "Baseline telecom audit flagged multi-week processing windows and limited machine-readable export options compared to digital-native platforms.",
+    "impact_points": null,
+    "source_url": "https://www.verizon.com/about/privacy/your-privacy-choices"
+  }
+]
