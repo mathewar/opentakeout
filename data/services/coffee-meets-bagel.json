@@ -1,0 +1,111 @@
+{
+  "slug": "coffee-meets-bagel",
+  "name": "Coffee Meets Bagel",
+  "parent_company": "Coffee Meets Bagel, Inc.",
+  "primary_domain": "coffeemeetsbagel.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.coffeemeetsbagel.com/privacy",
+    "dsar_portal_url": "https://www.coffeemeetsbagel.com/privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "coffeemeetsbagel.com/privacy",
+      "Your Privacy Rights -> Data Access / Portability",
+      "Email privacy@coffeemeetsbagel.com"
+    ],
+    "steps_markdown": [
+      "Coffee Meets Bagel does not provide a self-service one-click export button inside the mobile app.",
+      "Submit an access and data-portability request via email to **privacy@coffeemeetsbagel.com** or CMB Support per `coffeemeetsbagel.com/privacy`.",
+      "Complete account verification and wait up to 30–45 days for an electronic copy of your account and profile records."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Information, Prompts, Photos & Chats",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Electronic copy of user-provided profile fields, photos, and retained conversation records."
+      },
+      {
+        "category_name": "Beans Purchases & Subscription History",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Core purchase and membership history held directly by CMB (App Store / Play billing receipts remain with Apple/Google)."
+      },
+      {
+        "category_name": "Curated Daily Match Ranking & Biometric Verification Vectors",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Matching scores and biometric selfie-verification templates are excluded from standard consumer exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Coffee Meets Bagel Privacy Policy",
+        "url": "https://www.coffeemeetsbagel.com/privacy"
+      },
+      {
+        "title": "Coffee Meets Bagel Terms of Service",
+        "url": "https://www.coffeemeetsbagel.com/tos"
+      }
+    ]
+  }
+}

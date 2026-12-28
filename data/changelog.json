@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-28-dating-apps-expansion",
+    "date": "2026-12-28",
+    "service_slug": "hinge",
+    "service_name": "Hinge",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "B",
+    "summary": "Expanded everyday US coverage beyond the initial 200-cap with 7 major US dating platforms (Hinge, OkCupid, Match.com, Plenty of Fish, Grindr, Coffee Meets Bagel, and Feeld), surfacing a 5-product Match Group portfolio gap between self-service portals (Hinge/Tinder) and manual support tickets (OkCupid/Match.com/POF).",
+    "impact_points": null,
+    "source_url": "https://help.hinge.co/hc/en-us/articles/360011235813-How-do-I-request-a-copy-of-my-personal-data"
+  },
+  {
     "id": "2026-12-28-product-unbundling-outlook",
     "date": "2026-12-28",
     "service_slug": "gmail",

@@ -75,6 +75,16 @@ describe("Company Rollup & Unbundling Integrity", () => {
       "proton-drive",
       "proton-mail",
     ]);
+
+    const matchGroup = rollups.find((c) => c.slug === "match-group");
+    expect(matchGroup).toBeDefined();
+    expect(matchGroup!.products.map((p) => p.record.slug).sort()).toEqual([
+      "hinge",
+      "match-com",
+      "okcupid",
+      "plenty-of-fish",
+      "tinder",
+    ]);
   });
 
   it("computes exact grade distributions and score bounds without synthetic grades", () => {

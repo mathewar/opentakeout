@@ -33,18 +33,18 @@ export default function NominatePage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 border-b border-[#dfdbd2] pb-6">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0f4c5c]">
-          Community Expansion Intake · Living Index ({existingProducts.length}+ Products)
+          Beyond 200 · Living Index ({existingProducts.length} Everyday US Products &amp; Growing)
         </p>
         <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#141413] sm:text-4xl">
           Nominate a Product for Audit
         </h1>
         <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#4a4843]">
-          Help expand OpenTakeout beyond our initial consumer baseline into{" "}
+          OpenTakeout aims to cover the{" "}
           <strong className="text-[#141413]">
-            rising consumer apps, B2B SaaS, regional banks, and healthcare portals
+            everyday apps and services used by 95% of the US population
           </strong>
-          . Every nomination is tracked publicly in GitHub Issues with deterministic,
-          source-backed scoring.
+          —not an arbitrary fixed list. Nominate any widely used consumer app, dating
+          platform, healthcare portal, regional bank, or B2B tool missing from the index.
         </p>
       </div>
 

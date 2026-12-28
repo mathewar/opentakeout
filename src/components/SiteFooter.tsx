@@ -15,10 +15,10 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#57534e]">
-            Independent, deterministic accountability ratings evaluating how 200+ major US
-            consumer products fulfill CCPA/CPRA Right to Know and data portability requests.
-            Zero hand-assigned grades: every letter grade is computed transparently from
-            observable facts in Git.
+            Independent, deterministic accountability ratings covering the everyday consumer
+            products used by 95% of the US population—evaluating how they fulfill CCPA/CPRA
+            Right to Know and data portability requests. Zero hand-assigned grades: every
+            letter grade is computed transparently from observable facts in Git.
           </p>
           <p className="mt-3 text-xs text-[#6e6a62]">
             Informational resource only — not legal advice. Code licensed under{" "}

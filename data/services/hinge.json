@@ -1,0 +1,113 @@
+{
+  "slug": "hinge",
+  "name": "Hinge",
+  "parent_company": "Match Group, Inc.",
+  "primary_domain": "hinge.co",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://hinge.co/privacy",
+    "dsar_portal_url": "https://help.hinge.co/hc/en-us/articles/360011235813-How-do-I-request-a-copy-of-my-personal-data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Hinge App -> Profile Icon",
+      "Settings -> Account",
+      "Download My Data"
+    ],
+    "steps_markdown": [
+      "Open the **Hinge** app, tap your **Photo Icon**, go to **Settings -> Account**, and tap **Download My Data** (also available in-app to banned accounts).",
+      "Select your country and confirm the request; closed accounts can still request data via Hinge's **Privacy Request** support form.",
+      "Download the resulting ZIP archive once notified (typically 24–72 hours) containing JSON files of matches, likes, prompts, chat messages, and uploaded media."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 72,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Prompts, Photos, Matches, Likes & Chat Messages",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports structured JSON files covering profile details, prompts, outgoing likes/comments, match timestamps, and sent messages alongside uploaded photos."
+      },
+      {
+        "category_name": "Subscription Purchases & Boost Transactions",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes subscription tiers and transaction metadata held by Hinge."
+      },
+      {
+        "category_name": "Most Compatible Algorithmic Ranking & Cross-Brand Safety Flags",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Proprietary compatibility/ranking models and Match Group cross-brand trust/safety scores are excluded from the consumer download."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Hinge Help Center: How do I request a copy of my personal data?",
+        "url": "https://help.hinge.co/hc/en-us/articles/360011235813-How-do-I-request-a-copy-of-my-personal-data"
+      },
+      {
+        "title": "Hinge Privacy Policy",
+        "url": "https://hinge.co/privacy"
+      },
+      {
+        "title": "Hinge CCPA Notice for California Consumers",
+        "url": "https://hinge.co/ccpa"
+      }
+    ]
+  }
+}
