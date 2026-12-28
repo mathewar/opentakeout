@@ -1,0 +1,120 @@
+{
+  "slug": "google-drive",
+  "name": "Google Drive",
+  "parent_company": "Alphabet Inc.",
+  "primary_domain": "drive.google.com",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://policies.google.com/privacy",
+    "dsar_portal_url": "https://takeout.google.com/",
+    "export_portal_name": "Google Takeout"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Google Account",
+      "Data & Privacy",
+      "Download Your Data (Google Takeout)",
+      "Drive"
+    ],
+    "steps_markdown": [
+      "Sign in at **takeout.google.com** (Google's shared export portal), click **Deselect all**, and select **Drive**.",
+      "Optionally click **All Drive data included** to select individual folders and **Multiple formats** to choose export formats for Google Docs, Sheets, and Slides (DOCX, ODT, XLSX, CSV, PDF).",
+      "Choose ZIP/TGZ delivery (up to 50 GB splits), direct cloud-to-cloud transfer (Dropbox, OneDrive, Box), or programmatic export via the **Google Drive REST API**."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 12,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "MEDIA_ORIGINAL",
+      "CSV",
+      "JSON",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.google.com/drive/api/guides/about-sdk"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "full",
+    "datasets": [
+      {
+        "category_name": "Uploaded Files & Converted Google Docs, Sheets, and Slides",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL",
+          "CSV",
+          "PDF"
+        ],
+        "example_filenames": [
+          "Drive/archive_browser.html"
+        ],
+        "lookback_limit": null,
+        "notes": "Preserves folder tree; native Google Docs/Sheets/Slides convert cleanly into user-selectable open formats (ODT, DOCX, XLSX, CSV, PDF, HTML)."
+      },
+      {
+        "category_name": "Drive Activity, Sharing & Comments Metadata",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Optional advanced settings in Takeout include sharing permissions, comment threads, and document revision metadata."
+      },
+      {
+        "category_name": "Search & Workspace Personalization History",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Exportable via Google Takeout's My Activity and Access Log Activity modules."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Google Help: How to download your Google data (Takeout)",
+        "url": "https://support.google.com/accounts/answer/3024190"
+      },
+      {
+        "title": "Google Developers: Google Drive REST API Overview",
+        "url": "https://developers.google.com/drive/api/guides/about-sdk"
+      },
+      {
+        "title": "Google Privacy Policy",
+        "url": "https://policies.google.com/privacy"
+      }
+    ]
+  }
+}

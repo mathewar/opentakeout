@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Public Grade & Policy Changelog",
   description:
-    "Git-tracked historical timeline recording whenever Top 200 US services improve, clarify, or degrade their CCPA/CPRA data export flows.",
+    "Git-tracked historical timeline recording whenever major US consumer products improve, clarify, or degrade their CCPA/CPRA data export flows.",
 };
 
 export default function ChangelogPage() {

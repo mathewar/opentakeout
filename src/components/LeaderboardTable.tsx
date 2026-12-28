@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink } from "lucide-react";
 import type { CompiledServiceEntry } from "@/schema/score";
 import type { VerticalMeta, VerticalSlug } from "@/schema/service";
 import { formatSpeedBucket } from "@/engine/scorer";
+import { getCompanyDisplayMeta } from "@/lib/companies";
 import { cn } from "@/lib/cn";
 import { GradeBadge, ServiceMonogram } from "./GradeBadge";
 import { DimensionRatingCell } from "./RatingCircles";
@@ -205,7 +206,14 @@ export function LeaderboardTable({
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#6e6a62]">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[#6e6a62]">
+                          <Link
+                            href={`/company/${getCompanyDisplayMeta(record.parent_company).slug}`}
+                            className="font-medium text-[#4a4843] hover:text-[#0f4c5c] hover:underline"
+                          >
+                            {getCompanyDisplayMeta(record.parent_company).shortName}
+                          </Link>
+                          <span>·</span>
                           <span>{vertical?.shortName ?? record.vertical}</span>
                           <span>·</span>
                           <span className="font-mono">{record.primary_domain}</span>

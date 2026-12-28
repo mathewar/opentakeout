@@ -1,6 +1,7 @@
 import type { ServiceRecord, VerticalSlug } from "./service";
 
 export type Grade = "A" | "B" | "C" | "D" | "F";
+export type LetterGrade = Grade;
 
 export type CRRatingTier = 1 | 2 | 3 | 4 | 5;
 

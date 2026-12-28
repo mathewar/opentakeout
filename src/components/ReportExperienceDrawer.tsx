@@ -195,17 +195,28 @@ export function ReportExperienceDrawer({
                 </div>
               </div>
 
-              {/* Zero-PII Client-Side ZIP Manifest Inspector Slot */}
-              <div className="rounded-sm border border-dashed border-[#c5bfb3] bg-[#faf9f6] p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#141413]">
-                  <FileArchive className="h-4 w-4 text-[#0f4c5c]" />
-                  <span>Zero-PII Browser-Only ZIP Manifest Inspector (Planned)</span>
+              {/* Live Zero-PII Client-Side ZIP Manifest Inspector */}
+              <div className="rounded-sm border border-[#0f4c5c]/30 bg-[#f4f9fa] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#141413]">
+                    <FileArchive className="h-4 w-4 text-[#0f4c5c]" />
+                    <span>Zero-PII Browser-Only ZIP Inspector</span>
+                  </div>
+                  <span className="rounded-sm bg-[#e7f4ed] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0f5132]">
+                    LIVE
+                  </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#57534e]">
-                  In Phase 2, dropping a downloaded takeout <code>.zip</code> here inspects
-                  only file extensions and directory structure locally in your browser via
-                  WebAssembly — zero bytes of personal data are ever uploaded.
+                  Already downloaded your {serviceName} takeout <code>.zip</code>? Inspect
+                  file extensions and directory headers locally in your browser—zero bytes
+                  are ever uploaded—and generate a verified GitHub evidence report.
                 </p>
+                <a
+                  href={`/inspect?service=${serviceSlug}`}
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-sm bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0a3844] transition-colors"
+                >
+                  <span>Inspect {serviceName} ZIP Locally →</span>
+                </a>
               </div>
 
               <div>

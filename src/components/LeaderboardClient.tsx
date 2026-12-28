@@ -311,16 +311,22 @@ export function LeaderboardClient({
               Independent CCPA / CPRA Portability Ratings
             </p>
             <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#141413] sm:text-4xl">
-              How easily can you take your data out of the Top 200 US apps?
+              How easily can you take your data out of {summary.totalServices} major US apps?
             </h1>
             <p className="mt-2.5 text-base leading-relaxed text-[#4a4843]">
               Every company subject to California&apos;s data portability law must provide
-              your data in a &ldquo;readily usable format.&rdquo; OpenTakeout grades real-world
-              takeout flows deterministically from observable facts—exposing confirmation
+              your data in a &ldquo;readily usable format.&rdquo; OpenTakeout grades individual
+              consumer products deterministically from observable facts—exposing confirmation
               traps, PDF dumps, and 45-day clock riders.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/inspect"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#0f4c5c] bg-white px-3 py-2 text-xs font-semibold text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white transition-colors"
+            >
+              <span>Inspect a Takeout ZIP</span>
+            </Link>
             <a
               href="/api/v1/index.csv"
               className="inline-flex items-center gap-1.5 rounded-sm border border-[#141413] bg-white px-3 py-2 text-xs font-semibold text-[#141413] hover:bg-[#141413] hover:text-white transition-colors"

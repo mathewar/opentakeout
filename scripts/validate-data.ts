@@ -43,8 +43,8 @@ function main() {
     .filter((f) => f.endsWith(".json"))
     .sort();
 
-  if (files.length !== 200) {
-    errors.push(`Expected exactly 200 service JSON files, found ${files.length}.`);
+  if (files.length < 200) {
+    errors.push(`Expected at least 200 service JSON files, found ${files.length}.`);
   }
 
   const seenSlugs = new Set<string>();
@@ -219,12 +219,12 @@ function main() {
     );
   }
 
-  // Verify exact vertical counts
+  // Verify vertical minimum baseline counts (living 200+ index)
   for (const [slug, expected] of expectedByVertical.entries()) {
     const actual = actualByVertical.get(slug) ?? 0;
-    if (actual !== expected) {
+    if (actual < expected) {
       errors.push(
-        `Vertical "${slug}" expected ${expected} services, found ${actual}.`
+        `Vertical "${slug}" expected at least ${expected} services, found ${actual}.`
       );
     }
   }

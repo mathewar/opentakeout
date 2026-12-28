@@ -81,6 +81,7 @@ export const ServiceRecordSchema = z.object({
       .min(1),
     privacy_policy_url: z.string().url(),
     dsar_portal_url: z.string().url().nullable(),
+    export_portal_name: z.string().min(1).optional(),
   }),
   request_flow: z.object({
     intake_mechanism: z.enum([

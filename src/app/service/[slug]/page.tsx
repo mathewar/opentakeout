@@ -15,7 +15,12 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { serviceRepository } from "@/lib/repository";
-import { getServiceEditPrUrl } from "@/lib/config";
+import {
+  getServiceCanonicalUrl,
+  getServiceEditPrUrl,
+  SITE_CONFIG,
+} from "@/lib/config";
+import { getCompanyDisplayMeta } from "@/lib/companies";
 import {
   formatExpiryWindow,
   formatSpeedBucket,
@@ -103,7 +108,10 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
   if (!entry) notFound();
 
   const { record, score } = entry;
+  const totalServices = serviceRepository.getAllServices().length;
   const vertical = serviceRepository.getVerticalBySlug(record.vertical);
+  const companyMeta = getCompanyDisplayMeta(record.parent_company);
+  const companyRollup = serviceRepository.getCompanyBySlug(companyMeta.slug);
   const peers = serviceRepository
     .getServicesByVertical(record.vertical)
     .filter((p) => p.record.slug !== record.slug)
@@ -116,8 +124,45 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
   const isPendingDeepAudit =
     record.audit_metadata.verification_level === "pending_deep_audit";
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: record.name,
+    url: `https://${record.primary_domain}`,
+    applicationCategory: vertical?.name ?? record.vertical,
+    publisher: {
+      "@type": "Organization",
+      name: record.parent_company,
+    },
+    review: {
+      "@type": "Review",
+      author: {
+        "@type": "Organization",
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.siteUrl,
+      },
+      datePublished: record.audit_metadata.last_verified_date,
+      url: getServiceCanonicalUrl(record.slug),
+      reviewBody: `${record.name} earns Grade ${score.grade} (${score.compositeScore}/100) in the OpenTakeout US Data Portability Index. Typical export turnaround: ${formatSpeedBucket(
+        record.delivery_sla.typical_speed_bucket
+      )}.`,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: score.compositeScore,
+        bestRating: 100,
+        worstRating: 0,
+      },
+    },
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Breadcrumb bar */}
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-[#6e6a62]">
@@ -126,7 +171,7 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
             className="inline-flex items-center gap-1 font-medium text-[#141413] hover:text-[#0f4c5c]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All 200 Services
+            All {totalServices} Products
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link
@@ -139,7 +184,12 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
           <span className="font-medium text-[#141413]">{record.name}</span>
         </div>
 
-        <ScorecardActions />
+        <ScorecardActions
+          serviceSlug={record.slug}
+          serviceName={record.name}
+          grade={score.grade}
+          score={score.compositeScore}
+        />
       </div>
 
       {/* 1. SCORECARD HEADER */}
@@ -158,8 +208,23 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
                 />
               </div>
               <p className="mt-1 text-sm text-[#57534e]">
-                Operated by <strong className="text-[#141413]">{record.parent_company}</strong>{" "}
+                Operated by{" "}
+                <Link
+                  href={`/company/${companyMeta.slug}`}
+                  className="font-semibold text-[#0f4c5c] hover:underline"
+                >
+                  {companyMeta.displayName}
+                </Link>{" "}
                 · <span className="font-mono text-xs">{record.primary_domain}</span>
+                {record.ccpa_scope.export_portal_name && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <span className="font-mono text-xs text-[#4a4843]">
+                      Portal: {record.ccpa_scope.export_portal_name}
+                    </span>
+                  </>
+                )}
               </p>
 
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -168,11 +233,19 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
                   {vertical?.shortName ?? record.vertical}
                 </span>
                 <span className="rounded-sm border border-[#dfdbd2] bg-[#faf9f6] px-2 py-0.5 font-mono text-[#4a4843]">
-                  Overall #{entry.overallRank} / 200
+                  Overall #{entry.overallRank} / {totalServices}
                 </span>
                 <span className="rounded-sm border border-[#dfdbd2] bg-[#faf9f6] px-2 py-0.5 font-mono text-[#4a4843]">
                   {score.gradeLabel}
                 </span>
+                {companyRollup && companyRollup.productCount > 1 && (
+                  <Link
+                    href={`/company/${companyMeta.slug}`}
+                    className="rounded-sm border border-[#0f4c5c]/30 bg-[#eaf3f5] px-2 py-0.5 font-mono font-semibold text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white transition-colors"
+                  >
+                    All {companyRollup.productCount} {companyMeta.shortName} Products →
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -452,7 +525,11 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
         />
 
         {/* 5. PATH TO AN A PRESSURE CARD */}
-        <PathToAnACard serviceName={record.name} score={score} />
+        <PathToAnACard
+          serviceSlug={record.slug}
+          serviceName={record.name}
+          score={score}
+        />
 
         {/* 6. AUDIT TRAIL & CORRECTION ACTION */}
         <section className="rounded-sm border border-[#dfdbd2] bg-white p-6">

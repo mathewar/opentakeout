@@ -1,14 +1,26 @@
-import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Sparkles, Wrench } from "lucide-react";
 import type { ScoreResult } from "@/schema/score";
+import { getVendorRemediationUrl } from "@/lib/config";
 import { GradeBadge } from "./GradeBadge";
 
 interface PathToAnACardProps {
+  serviceSlug: string;
   serviceName: string;
   score: ScoreResult;
 }
 
-export function PathToAnACard({ serviceName, score }: PathToAnACardProps) {
+export function PathToAnACard({
+  serviceSlug,
+  serviceName,
+  score,
+}: PathToAnACardProps) {
   const isAlreadyA = score.grade === "A";
+  const remediationUrl = getVendorRemediationUrl(
+    serviceSlug,
+    serviceName,
+    score.grade,
+    score.compositeScore
+  );
 
   return (
     <section className="rounded-sm border border-[#0f4c5c]/30 bg-white p-6">
@@ -93,6 +105,29 @@ export function PathToAnACard({ serviceName, score }: PathToAnACardProps) {
           ))}
         </ul>
       )}
+
+      {/* Vendor Engineering Remediation CTA */}
+      <div className="no-print mt-5 flex flex-col justify-between gap-3 rounded-sm border border-[#ece8df] bg-[#faf9f6] p-4 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-2.5 text-xs text-[#4a4843]">
+          <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#0f4c5c]" />
+          <div>
+            <strong className="text-[#141413]">
+              Work on the {serviceName} privacy or engineering team?
+            </strong>{" "}
+            Ship one of the upgrades above and submit official documentation links to
+            trigger a public re-audit and changelog entry.
+          </div>
+        </div>
+        <a
+          href={remediationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#141413] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0f4c5c] transition-colors"
+        >
+          <span>Submit Vendor Fix</span>
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
     </section>
   );
 }

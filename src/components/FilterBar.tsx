@@ -92,7 +92,7 @@ export function FilterBar({
       <div className="grid gap-3 md:grid-cols-12">
         <div className="relative md:col-span-5">
           <label htmlFor="index-search" className="sr-only">
-            Search Top 200 services
+            Search indexed products and parent companies
           </label>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6e6a62]" />
           <input
@@ -135,7 +135,9 @@ export function FilterBar({
             }
             className="w-full rounded-sm border border-[#c5bfb3] bg-white px-3 py-2 text-sm text-[#141413] focus:border-[#0f4c5c] focus:outline-none"
           >
-            <option value="all">All 10 Verticals (200)</option>
+            <option value="all">
+              All {verticals.length} Verticals ({totalCount})
+            </option>
             {verticals.map((v) => (
               <option key={v.slug} value={v.slug}>
                 {v.name} ({v.targetCount})

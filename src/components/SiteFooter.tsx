@@ -15,8 +15,8 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#57534e]">
-            Independent, deterministic accountability ratings evaluating how Top 200 US
-            consumer services fulfill CCPA/CPRA Right to Know and data portability requests.
+            Independent, deterministic accountability ratings evaluating how 200+ major US
+            consumer products fulfill CCPA/CPRA Right to Know and data portability requests.
             Zero hand-assigned grades: every letter grade is computed transparently from
             observable facts in Git.
           </p>
@@ -35,7 +35,12 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <Link href="/" className="hover:text-[#141413] hover:underline">
-                Top 200 Leaderboard
+                Product Leaderboard
+              </Link>
+            </li>
+            <li>
+              <Link href="/companies" className="hover:text-[#141413] hover:underline">
+                Companies &amp; Parent Rollups
               </Link>
             </li>
             <li>
@@ -49,13 +54,23 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/inspect" className="hover:text-[#141413] hover:underline">
+                Zero-PII ZIP Inspector
+              </Link>
+            </li>
+            <li>
+              <Link href="/nominate" className="hover:text-[#141413] hover:underline">
+                Nominate a Product
+              </Link>
+            </li>
+            <li>
               <Link href="/changelog" className="hover:text-[#141413] hover:underline">
                 Public Grade Changelog
               </Link>
             </li>
             <li>
               <Link href="/methodology" className="hover:text-[#141413] hover:underline">
-                Scoring Rubric & Methodology
+                Scoring Rubric &amp; Methodology
               </Link>
             </li>
           </ul>
@@ -63,7 +78,7 @@ export function SiteFooter() {
 
         <div>
           <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#141413]">
-            Open Dataset & GitHub
+            Open Dataset &amp; GitHub
           </h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li>

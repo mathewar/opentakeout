@@ -1,0 +1,112 @@
+{
+  "slug": "proton-mail",
+  "name": "Proton Mail",
+  "parent_company": "Proton AG",
+  "primary_domain": "mail.proton.me",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://proton.me/legal/privacy",
+    "dsar_portal_url": "https://proton.me/support/proton-mail-export-tool"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Proton Mail Export Tool (Desktop/CLI)",
+      "Sign In & Decrypt Locally",
+      "Export EML + JSON Archive"
+    ],
+    "steps_markdown": [
+      "Because Proton Mail messages are **zero-access end-to-end encrypted**, bulk decryption happens locally on your device rather than on Proton servers.",
+      "Download the official open-source **Proton Mail Export Tool** (macOS/Windows/Linux CLI) to decrypt and export your full mailbox as standard `.eml` files plus `.json` label/folder metadata, or use **Proton Mail Bridge** (paid plans) to sync via standard IMAP.",
+      "Export Proton Contacts directly as `.vcf` and Proton Calendar as `.ics` from web settings."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.5,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "DIRECT_FILE",
+    "file_formats": [
+      "MBOX",
+      "JSON",
+      "VCF",
+      "ICS"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "Decrypted Email Messages & MIME Attachments",
+        "status": "included",
+        "file_formats": [
+          "MBOX",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Proton Mail Export Tool writes open RFC-822 (.eml) files with companion JSON metadata; Proton Mail Bridge enables standard IMAP/MBOX exports."
+      },
+      {
+        "category_name": "Folders, Labels, Contacts & Calendar Events",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "VCF",
+          "ICS"
+        ],
+        "lookback_limit": null,
+        "notes": "Labels and folder memberships are preserved in companion JSON metadata; Contacts export natively as vCard (.vcf) and Calendars as iCalendar (.ics)."
+      },
+      {
+        "category_name": "Account & Security Audit Logs",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Cleartext account billing and security logs are exportable; Proton performs zero behavioral ad profiling."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Proton Support: How to use the Proton Mail Export Tool",
+        "url": "https://proton.me/support/proton-mail-export-tool"
+      },
+      {
+        "title": "Proton Privacy Policy",
+        "url": "https://proton.me/legal/privacy"
+      }
+    ]
+  }
+}

@@ -74,6 +74,10 @@
               "type": "null"
             }
           ]
+        },
+        "export_portal_name": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [

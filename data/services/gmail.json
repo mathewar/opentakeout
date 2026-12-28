@@ -1,8 +1,8 @@
 {
-  "slug": "google-takeout",
-  "name": "Google Takeout (Drive, Photos, Gmail)",
+  "slug": "gmail",
+  "name": "Gmail",
   "parent_company": "Alphabet Inc.",
-  "primary_domain": "takeout.google.com",
+  "primary_domain": "mail.google.com",
   "vertical": "cloud-photos",
   "us_rank_tier": "top_25",
   "ccpa_scope": {
@@ -12,19 +12,21 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://policies.google.com/privacy",
-    "dsar_portal_url": "https://takeout.google.com/"
+    "dsar_portal_url": "https://takeout.google.com/",
+    "export_portal_name": "Google Takeout"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
       "Google Account",
       "Data & Privacy",
-      "Download Your Data"
+      "Download Your Data (Google Takeout)",
+      "Mail"
     ],
     "steps_markdown": [
-      "Visit **takeout.google.com** while signed in.",
-      "Select any subset of 50+ Google products (Drive, Photos, Gmail, Calendar, Contacts) and customize per-product formats.",
-      "Choose one-time download, scheduled bi-monthly export, or direct cloud-to-cloud transfer."
+      "Sign in at **takeout.google.com** (Google's shared export portal) and click **Deselect all**, then select **Mail**.",
+      "Click **All Mail data included** to export your entire mailbox or narrow the export to specific Gmail labels.",
+      "Choose a one-time ZIP/TGZ download, scheduled bi-monthly export, or connect via the **Gmail REST API** / IMAP for programmatic portability."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -42,16 +44,13 @@
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV",
       "MBOX",
-      "ICS",
-      "VCF",
+      "JSON",
       "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": "https://developers.google.com/data-portability"
+    "portability_api_docs_url": "https://developers.google.com/gmail/api/guides"
   },
   "completeness": {
     "layer_a_provided_content": "full",
@@ -60,42 +59,36 @@
     "layer_d_inferred_and_ai": "full",
     "datasets": [
       {
-        "category_name": "Gmail Messages",
+        "category_name": "Email Messages, Threads & Attachments",
         "status": "included",
         "file_formats": [
-          "MBOX"
+          "MBOX",
+          "MEDIA_ORIGINAL"
         ],
         "example_filenames": [
           "Mail/All mail Including Spam and Trash.mbox"
         ],
-        "lookback_limit": null
+        "lookback_limit": null,
+        "notes": "Complete RFC-5322 email messages with MIME attachments and X-Gmail-Labels headers preserved inside standard MBOX archives."
       },
       {
-        "category_name": "Google Photos & Sidecar Metadata",
+        "category_name": "Gmail Labels, Filters & Account Settings Metadata",
         "status": "included",
         "file_formats": [
-          "MEDIA_ORIGINAL",
+          "MBOX",
           "JSON"
         ],
-        "example_filenames": [
-          "Google Photos/Photos from 2026/IMG_001.jpg.supplemental-metadata.json"
-        ],
         "lookback_limit": null,
-        "notes": "Original media preserved alongside JSON metadata sidecars; also supports direct DTI transfer to Apple iCloud Photos."
+        "notes": "Labels are embedded per message via X-Gmail-Labels; filter definitions can be exported as XML from Gmail Settings."
       },
       {
-        "category_name": "Google Calendar & Contacts",
+        "category_name": "Account Activity & Ad Personalization Signals",
         "status": "included",
         "file_formats": [
-          "ICS",
-          "VCF",
-          "CSV"
+          "JSON"
         ],
-        "example_filenames": [
-          "Calendar/Primary.ics",
-          "Contacts/All Contacts.vcf"
-        ],
-        "lookback_limit": null
+        "lookback_limit": null,
+        "notes": "Google does not use consumer Gmail content for ad personalization; associated Google Account activity and personalization settings are exportable via Google Takeout."
       }
     ]
   },
@@ -107,15 +100,19 @@
   "friction_flags": [],
   "audit_metadata": {
     "verification_level": "hands_on_tested",
-    "last_verified_date": "2026-12-15",
+    "last_verified_date": "2026-12-28",
     "sources": [
       {
-        "title": "Google Takeout Help",
+        "title": "Google Help: How to download your Google data (Takeout)",
         "url": "https://support.google.com/accounts/answer/3024190"
       },
       {
-        "title": "Google Data Portability API Documentation",
-        "url": "https://developers.google.com/data-portability"
+        "title": "Google Developers: Gmail REST API Overview",
+        "url": "https://developers.google.com/gmail/api/guides"
+      },
+      {
+        "title": "Google Privacy Policy",
+        "url": "https://policies.google.com/privacy"
       }
     ]
   }

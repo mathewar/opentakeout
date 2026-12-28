@@ -1,23 +1,23 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T03:55:22.922Z",
+  "generatedAt": "2026-12-28T15:52:20.846Z",
   "license": {
     "code": "MIT",
     "data": "CC-BY-4.0"
   },
   "summary": {
-    "totalServices": 200,
-    "verifiedCount": 200,
+    "totalServices": 206,
+    "verifiedCount": 206,
     "pendingDeepAuditCount": 0,
-    "medianScore": 66,
+    "medianScore": 68,
     "medianGrade": "C",
-    "meanScore": 66,
+    "meanScore": 66.8,
     "machineReadablePct": 86,
-    "frictionFlaggedPct": 87,
+    "frictionFlaggedPct": 84,
     "allUsParityPct": 81,
-    "directApiCount": 53,
+    "directApiCount": 56,
     "gradeDistribution": {
-      "A": 49,
+      "A": 55,
       "B": 39,
       "C": 45,
       "D": 45,
@@ -27,19 +27,19 @@
   "verticalBenchmarks": [
     {
       "slug": "cloud-photos",
-      "count": 15,
-      "meanScore": 83.6,
-      "medianScore": 89,
+      "count": 21,
+      "meanScore": 86.1,
+      "medianScore": 90,
       "medianGrade": "A",
       "gradeDistribution": {
-        "A": 10,
+        "A": 16,
         "B": 3,
         "C": 1,
         "D": 1,
         "F": 0
       },
       "machineReadablePct": 100,
-      "frictionFlagPct": 53,
+      "frictionFlagPct": 38,
       "allUsParityPct": 100,
       "topServiceSlug": "dropbox",
       "bottomServiceSlug": "shutterfly"
@@ -778,7 +778,7 @@
       },
       "overallRank": 2,
       "verticalRank": 1,
-      "verticalTotal": 15
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -1359,10 +1359,10 @@
     },
     {
       "record": {
-        "slug": "google-takeout",
-        "name": "Google Takeout (Drive, Photos, Gmail)",
+        "slug": "gmail",
+        "name": "Gmail",
         "parent_company": "Alphabet Inc.",
-        "primary_domain": "takeout.google.com",
+        "primary_domain": "mail.google.com",
         "vertical": "cloud-photos",
         "us_rank_tier": "top_25",
         "ccpa_scope": {
@@ -1372,19 +1372,21 @@
             "consumer_count_100k"
           ],
           "privacy_policy_url": "https://policies.google.com/privacy",
-          "dsar_portal_url": "https://takeout.google.com/"
+          "dsar_portal_url": "https://takeout.google.com/",
+          "export_portal_name": "Google Takeout"
         },
         "request_flow": {
           "intake_mechanism": "self_service_direct",
           "navigation_path": [
             "Google Account",
             "Data & Privacy",
-            "Download Your Data"
+            "Download Your Data (Google Takeout)",
+            "Mail"
           ],
           "steps_markdown": [
-            "Visit **takeout.google.com** while signed in.",
-            "Select any subset of 50+ Google products (Drive, Photos, Gmail, Calendar, Contacts) and customize per-product formats.",
-            "Choose one-time download, scheduled bi-monthly export, or direct cloud-to-cloud transfer."
+            "Sign in at **takeout.google.com** (Google's shared export portal) and click **Deselect all**, then select **Mail**.",
+            "Click **All Mail data included** to export your entire mailbox or narrow the export to specific Gmail labels.",
+            "Choose a one-time ZIP/TGZ download, scheduled bi-monthly export, or connect via the **Gmail REST API** / IMAP for programmatic portability."
           ],
           "verification_method": "session_and_2fa",
           "requires_secondary_email_confirmation": false,
@@ -1402,16 +1404,13 @@
           "primary_tier": "structured_documented",
           "container_format": "ZIP",
           "file_formats": [
-            "JSON",
-            "CSV",
             "MBOX",
-            "ICS",
-            "VCF",
+            "JSON",
             "MEDIA_ORIGINAL"
           ],
           "has_data_dictionary_readme": true,
           "has_direct_portability_api": true,
-          "portability_api_docs_url": "https://developers.google.com/data-portability"
+          "portability_api_docs_url": "https://developers.google.com/gmail/api/guides"
         },
         "completeness": {
           "layer_a_provided_content": "full",
@@ -1420,42 +1419,36 @@
           "layer_d_inferred_and_ai": "full",
           "datasets": [
             {
-              "category_name": "Gmail Messages",
+              "category_name": "Email Messages, Threads & Attachments",
               "status": "included",
               "file_formats": [
-                "MBOX"
+                "MBOX",
+                "MEDIA_ORIGINAL"
               ],
               "example_filenames": [
                 "Mail/All mail Including Spam and Trash.mbox"
               ],
-              "lookback_limit": null
+              "lookback_limit": null,
+              "notes": "Complete RFC-5322 email messages with MIME attachments and X-Gmail-Labels headers preserved inside standard MBOX archives."
             },
             {
-              "category_name": "Google Photos & Sidecar Metadata",
+              "category_name": "Gmail Labels, Filters & Account Settings Metadata",
               "status": "included",
               "file_formats": [
-                "MEDIA_ORIGINAL",
+                "MBOX",
                 "JSON"
               ],
-              "example_filenames": [
-                "Google Photos/Photos from 2026/IMG_001.jpg.supplemental-metadata.json"
-              ],
               "lookback_limit": null,
-              "notes": "Original media preserved alongside JSON metadata sidecars; also supports direct DTI transfer to Apple iCloud Photos."
+              "notes": "Labels are embedded per message via X-Gmail-Labels; filter definitions can be exported as XML from Gmail Settings."
             },
             {
-              "category_name": "Google Calendar & Contacts",
+              "category_name": "Account Activity & Ad Personalization Signals",
               "status": "included",
               "file_formats": [
-                "ICS",
-                "VCF",
-                "CSV"
+                "JSON"
               ],
-              "example_filenames": [
-                "Calendar/Primary.ics",
-                "Contacts/All Contacts.vcf"
-              ],
-              "lookback_limit": null
+              "lookback_limit": null,
+              "notes": "Google does not use consumer Gmail content for ad personalization; associated Google Account activity and personalization settings are exportable via Google Takeout."
             }
           ]
         },
@@ -1467,15 +1460,19 @@
         "friction_flags": [],
         "audit_metadata": {
           "verification_level": "hands_on_tested",
-          "last_verified_date": "2026-12-15",
+          "last_verified_date": "2026-12-28",
           "sources": [
             {
-              "title": "Google Takeout Help",
+              "title": "Google Help: How to download your Google data (Takeout)",
               "url": "https://support.google.com/accounts/answer/3024190"
             },
             {
-              "title": "Google Data Portability API Documentation",
-              "url": "https://developers.google.com/data-portability"
+              "title": "Google Developers: Gmail REST API Overview",
+              "url": "https://developers.google.com/gmail/api/guides"
+            },
+            {
+              "title": "Google Privacy Policy",
+              "url": "https://policies.google.com/privacy"
             }
           ]
         }
@@ -1658,7 +1655,308 @@
       },
       "overallRank": 5,
       "verticalRank": 2,
-      "verticalTotal": 15
+      "verticalTotal": 21
+    },
+    {
+      "record": {
+        "slug": "google-drive",
+        "name": "Google Drive",
+        "parent_company": "Alphabet Inc.",
+        "primary_domain": "drive.google.com",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_25",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://policies.google.com/privacy",
+          "dsar_portal_url": "https://takeout.google.com/",
+          "export_portal_name": "Google Takeout"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Google Account",
+            "Data & Privacy",
+            "Download Your Data (Google Takeout)",
+            "Drive"
+          ],
+          "steps_markdown": [
+            "Sign in at **takeout.google.com** (Google's shared export portal), click **Deselect all**, and select **Drive**.",
+            "Optionally click **All Drive data included** to select individual folders and **Multiple formats** to choose export formats for Google Docs, Sheets, and Slides (DOCX, ODT, XLSX, CSV, PDF).",
+            "Choose ZIP/TGZ delivery (up to 50 GB splits), direct cloud-to-cloud transfer (Dropbox, OneDrive, Box), or programmatic export via the **Google Drive REST API**."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "same_day_under_24h",
+          "typical_hours_min": 0.25,
+          "typical_hours_max": 12,
+          "statutory_max_days_claimed": 30,
+          "download_link_expiry_hours": 168
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "MEDIA_ORIGINAL",
+            "CSV",
+            "JSON",
+            "PDF"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": true,
+          "portability_api_docs_url": "https://developers.google.com/drive/api/guides/about-sdk"
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "full",
+          "datasets": [
+            {
+              "category_name": "Uploaded Files & Converted Google Docs, Sheets, and Slides",
+              "status": "included",
+              "file_formats": [
+                "MEDIA_ORIGINAL",
+                "CSV",
+                "PDF"
+              ],
+              "example_filenames": [
+                "Drive/archive_browser.html"
+              ],
+              "lookback_limit": null,
+              "notes": "Preserves folder tree; native Google Docs/Sheets/Slides convert cleanly into user-selectable open formats (ODT, DOCX, XLSX, CSV, PDF, HTML)."
+            },
+            {
+              "category_name": "Drive Activity, Sharing & Comments Metadata",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Optional advanced settings in Takeout include sharing permissions, comment threads, and document revision metadata."
+            },
+            {
+              "category_name": "Search & Workspace Personalization History",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Exportable via Google Takeout's My Activity and Access Log Activity modules."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "hands_on_tested",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Google Help: How to download your Google data (Takeout)",
+              "url": "https://support.google.com/accounts/answer/3024190"
+            },
+            {
+              "title": "Google Developers: Google Drive REST API Overview",
+              "url": "https://developers.google.com/drive/api/guides/about-sdk"
+            },
+            {
+              "title": "Google Privacy Policy",
+              "url": "https://policies.google.com/privacy"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 97,
+        "compositeScore": 97,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 3,
+                "max": 3,
+                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 5,
+                "max": 5,
+                "detail": "Ad targeting segments, preference profiles, or AI memories exported in structured form"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 17,
+            "maxPoints": 20,
+            "normalized": 85,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 13,
+                "max": 16,
+                "detail": "Same-day asynchronous delivery (15 minutes – 24 hours)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 7 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Optimize export pipeline for synchronous / instant delivery (< 15 minutes)",
+            "pointGain": 3,
+            "projectedScore": 100,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 6,
+      "verticalRank": 3,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -1943,9 +2241,302 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 6,
+      "overallRank": 7,
       "verticalRank": 1,
       "verticalTotal": 15
+    },
+    {
+      "record": {
+        "slug": "proton-mail",
+        "name": "Proton Mail",
+        "parent_company": "Proton AG",
+        "primary_domain": "mail.proton.me",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_200",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://proton.me/legal/privacy",
+          "dsar_portal_url": "https://proton.me/support/proton-mail-export-tool"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Proton Mail Export Tool (Desktop/CLI)",
+            "Sign In & Decrypt Locally",
+            "Export EML + JSON Archive"
+          ],
+          "steps_markdown": [
+            "Because Proton Mail messages are **zero-access end-to-end encrypted**, bulk decryption happens locally on your device rather than on Proton servers.",
+            "Download the official open-source **Proton Mail Export Tool** (macOS/Windows/Linux CLI) to decrypt and export your full mailbox as standard `.eml` files plus `.json` label/folder metadata, or use **Proton Mail Bridge** (paid plans) to sync via standard IMAP.",
+            "Export Proton Contacts directly as `.vcf` and Proton Calendar as `.ics` from web settings."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "instant_under_15m",
+          "typical_hours_min": 0.05,
+          "typical_hours_max": 0.5,
+          "statutory_max_days_claimed": 30,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "DIRECT_FILE",
+          "file_formats": [
+            "MBOX",
+            "JSON",
+            "VCF",
+            "ICS"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "not_applicable",
+          "datasets": [
+            {
+              "category_name": "Decrypted Email Messages & MIME Attachments",
+              "status": "included",
+              "file_formats": [
+                "MBOX",
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Proton Mail Export Tool writes open RFC-822 (.eml) files with companion JSON metadata; Proton Mail Bridge enables standard IMAP/MBOX exports."
+            },
+            {
+              "category_name": "Folders, Labels, Contacts & Calendar Events",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "VCF",
+                "ICS"
+              ],
+              "lookback_limit": null,
+              "notes": "Labels and folder memberships are preserved in companion JSON metadata; Contacts export natively as vCard (.vcf) and Calendars as iCalendar (.ics)."
+            },
+            {
+              "category_name": "Account & Security Audit Logs",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Cleartext account billing and security logs are exportable; Proton performs zero behavioral ad profiling."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Proton Support: How to use the Proton Mail Export Tool",
+              "url": "https://proton.me/support/proton-mail-export-tool"
+            },
+            {
+              "title": "Proton Privacy Policy",
+              "url": "https://proton.me/legal/privacy"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 97,
+        "compositeScore": 97,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 0,
+                "detail": "Not applicable for this service category"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 16,
+                "max": 16,
+                "detail": "Instant / synchronous delivery (< 15 minutes)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 100,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 8,
+      "verticalRank": 4,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -2230,7 +2821,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 7,
+      "overallRank": 9,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -2521,16 +3112,16 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 8,
+      "overallRank": 10,
       "verticalRank": 1,
       "verticalTotal": 20
     },
     {
       "record": {
         "slug": "proton-drive",
-        "name": "Proton Drive & Mail",
+        "name": "Proton Drive",
         "parent_company": "Proton AG",
-        "primary_domain": "proton.me",
+        "primary_domain": "drive.proton.me",
         "vertical": "cloud-photos",
         "us_rank_tier": "top_200",
         "ccpa_scope": {
@@ -2540,19 +3131,19 @@
             "consumer_count_100k"
           ],
           "privacy_policy_url": "https://proton.me/drive/privacy-policy",
-          "dsar_portal_url": "https://proton.me/legal/privacy"
+          "dsar_portal_url": "https://drive.proton.me/"
         },
         "request_flow": {
           "intake_mechanism": "self_service_direct",
           "navigation_path": [
-            "Proton Drive Web / Desktop App",
-            "Select Files & Folders -> Download",
-            "Proton Account Settings"
+            "Proton Drive Web or Desktop Sync App",
+            "My Files / Photos",
+            "Select Folders -> Download"
           ],
           "steps_markdown": [
-            "Because Proton Drive uses **zero-access end-to-end encryption**, Proton cannot read or package your stored files server-side.",
-            "Export all stored files and photos directly in original format via **Proton Drive Web**, the **Proton Drive Desktop Sync App**, or open-source CLI tools (e.g., `rclone`).",
-            "For account-level billing and metadata records held in cleartext, submit a GDPR/CCPA access request per `proton.me/legal/privacy`."
+            "Because Proton Drive uses **zero-access end-to-end encryption**, Proton cannot decrypt or package your stored files on its servers.",
+            "Download all files and photos immediately in original format via **drive.proton.me**, the **Proton Drive Desktop Sync App**, or open-source CLI tools such as `rclone`.",
+            "For cleartext account billing and login metadata, submit a privacy access request per `proton.me/legal/privacy`."
           ],
           "verification_method": "session_and_2fa",
           "requires_secondary_email_confirmation": false,
@@ -2584,32 +3175,31 @@
           "layer_d_inferred_and_ai": "not_applicable",
           "datasets": [
             {
-              "category_name": "End-to-End Encrypted Files & Photos",
+              "category_name": "End-to-End Encrypted Files, Docs & Photo Backups",
               "status": "included",
               "file_formats": [
                 "MEDIA_ORIGINAL"
               ],
               "lookback_limit": null,
-              "notes": "Client-side decrypted and downloaded immediately via web or desktop sync."
+              "notes": "Decrypted client-side and downloaded immediately in original file formats; Proton Docs export to DOCX/HTML/Markdown."
             },
             {
-              "category_name": "Account & Billing Metadata",
+              "category_name": "Account & Subscription Billing Metadata",
               "status": "included",
               "file_formats": [
                 "JSON"
               ],
               "lookback_limit": null,
-              "notes": "Minimal cleartext account metadata exportable on request; no ad-tracking inferences exist."
+              "notes": "Minimal cleartext account metadata exportable on request; zero behavioral ad profiling exists."
             },
             {
-              "category_name": "Device Sync & Connected Third-Party App Sources",
+              "category_name": "Shared Links & Synced Device Folder Trees",
               "status": "included",
               "file_formats": [
-                "MEDIA_ORIGINAL",
-                "JSON"
+                "MEDIA_ORIGINAL"
               ],
               "lookback_limit": null,
-              "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
+              "notes": "Folder hierarchies across My Files and synced computers are preserved on local export."
             }
           ]
         },
@@ -2621,15 +3211,15 @@
         "friction_flags": [],
         "audit_metadata": {
           "verification_level": "policy_and_docs_verified",
-          "last_verified_date": "2026-12-27",
+          "last_verified_date": "2026-12-28",
           "sources": [
             {
               "title": "Proton Drive Privacy Policy",
               "url": "https://proton.me/drive/privacy-policy"
             },
             {
-              "title": "Proton Legal Privacy Policy (Updated Dec 2026)",
-              "url": "https://proton.me/legal/privacy"
+              "title": "Proton Drive Support: Download Files & Folders",
+              "url": "https://proton.me/support/proton-drive-download-files"
             }
           ]
         }
@@ -2817,9 +3407,316 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 9,
-      "verticalRank": 3,
-      "verticalTotal": 15
+      "overallRank": 11,
+      "verticalRank": 5,
+      "verticalTotal": 21
+    },
+    {
+      "record": {
+        "slug": "google-photos",
+        "name": "Google Photos",
+        "parent_company": "Alphabet Inc.",
+        "primary_domain": "photos.google.com",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_25",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://policies.google.com/privacy",
+          "dsar_portal_url": "https://takeout.google.com/",
+          "export_portal_name": "Google Takeout"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Google Account",
+            "Data & Privacy",
+            "Download Your Data (Google Takeout)",
+            "Google Photos"
+          ],
+          "steps_markdown": [
+            "Sign in at **takeout.google.com** (Google's shared export portal), click **Deselect all**, and select **Google Photos**.",
+            "Optionally click **All photo albums included** to select specific years or albums.",
+            "Choose ZIP/TGZ downloads (2–50 GB splits) or initiate a direct **Data Transfer Initiative (DTI)** cloud-to-cloud copy straight into **Apple iCloud Photos** via `takeout.google.com/takeout/transfer/custom/photos`."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "same_day_under_24h",
+          "typical_hours_min": 0.5,
+          "typical_hours_max": 18,
+          "statutory_max_days_claimed": 30,
+          "download_link_expiry_hours": 168
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "MEDIA_ORIGINAL",
+            "JSON"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": true,
+          "portability_api_docs_url": "https://developers.google.com/data-portability"
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "partial",
+          "datasets": [
+            {
+              "category_name": "Original Photos, Videos & Edited Copies",
+              "status": "included",
+              "file_formats": [
+                "MEDIA_ORIGINAL"
+              ],
+              "example_filenames": [
+                "Google Photos/Photos from 2025/IMG_1024.JPG"
+              ],
+              "lookback_limit": null,
+              "notes": "Exports full-resolution original files organized by year and album folders; live photos/motion photos include companion video files."
+            },
+            {
+              "category_name": "Album, Caption, Location & Timestamp Sidecar Metadata",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "example_filenames": [
+                "Google Photos/Photos from 2025/IMG_1024.JPG.supplemental-metadata.json"
+              ],
+              "lookback_limit": null,
+              "notes": "Edits made inside Google Photos (captions, manual timestamps, geo-location fixes, album membership) are exported in separate JSON sidecar files rather than written back into image EXIF headers."
+            },
+            {
+              "category_name": "AI Face Groups, Memories & Visual Search Models",
+              "status": "partial",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "User-assigned people labels appear in album/metadata where applicable, but underlying AI face-clustering embeddings and automated Memories curation models are not exported as portable schemas."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "hands_on_tested",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Google Photos Help: Transfer a copy of your photos and videos",
+              "url": "https://support.google.com/photos/answer/10502587"
+            },
+            {
+              "title": "Google Developers: Data Portability API Documentation",
+              "url": "https://developers.google.com/data-portability"
+            },
+            {
+              "title": "Google Help: How to download your Google data (Takeout)",
+              "url": "https://support.google.com/accounts/answer/3024190"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 94,
+        "compositeScore": 94,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 3,
+                "max": 3,
+                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partially visible in account settings UI but omitted or summarized in archive"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 17,
+            "maxPoints": 20,
+            "normalized": 85,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 13,
+                "max": 16,
+                "detail": "Same-day asynchronous delivery (15 minutes – 24 hours)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 7 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 3,
+            "projectedScore": 97,
+            "newGradeIfApplied": "A"
+          },
+          {
+            "dimension": "speed",
+            "action": "Optimize export pipeline for synchronous / instant delivery (< 15 minutes)",
+            "pointGain": 3,
+            "projectedScore": 97,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 12,
+      "verticalRank": 6,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -3125,7 +4022,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 10,
+      "overallRank": 13,
       "verticalRank": 1,
       "verticalTotal": 20
     },
@@ -3423,7 +4320,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 11,
+      "overallRank": 14,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -3717,9 +4614,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 12,
-      "verticalRank": 4,
-      "verticalTotal": 15
+      "overallRank": 15,
+      "verticalRank": 7,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -4015,311 +4912,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 13,
+      "overallRank": 16,
       "verticalRank": 2,
       "verticalTotal": 20
-    },
-    {
-      "record": {
-        "slug": "apple-icloud",
-        "name": "Apple iCloud & Data and Privacy",
-        "parent_company": "Apple Inc.",
-        "primary_domain": "icloud.com",
-        "vertical": "cloud-photos",
-        "us_rank_tier": "top_25",
-        "ccpa_scope": {
-          "in_scope": true,
-          "qualifying_basis": [
-            "revenue_threshold",
-            "consumer_count_100k"
-          ],
-          "privacy_policy_url": "https://www.apple.com/legal/privacy/",
-          "dsar_portal_url": "https://privacy.apple.com/"
-        },
-        "request_flow": {
-          "intake_mechanism": "self_service_direct",
-          "navigation_path": [
-            "privacy.apple.com",
-            "Sign In with Apple ID",
-            "Request a Copy of Your Data"
-          ],
-          "steps_markdown": [
-            "Sign in at **privacy.apple.com** with Apple ID and 2FA.",
-            "Select **Request a copy of your data** (or **Transfer a copy of your data** for direct DTI transfer to Google Photos).",
-            "Check specific categories (iCloud Drive, iCloud Photos, iCloud Mail, Notes, Bookmarks, App Store activity) and choose max archive split size (1–25 GB)."
-          ],
-          "verification_method": "session_and_2fa",
-          "requires_secondary_email_confirmation": false,
-          "confirmation_window_hours": null,
-          "supports_selective_categories": true
-        },
-        "delivery_sla": {
-          "typical_speed_bucket": "multi_day_1_to_7d",
-          "typical_hours_min": 48,
-          "typical_hours_max": 168,
-          "statutory_max_days_claimed": 7,
-          "download_link_expiry_hours": 336
-        },
-        "export_format": {
-          "primary_tier": "structured_documented",
-          "container_format": "ZIP",
-          "file_formats": [
-            "CSV",
-            "JSON",
-            "ICS",
-            "VCF",
-            "MBOX",
-            "MEDIA_ORIGINAL"
-          ],
-          "has_data_dictionary_readme": true,
-          "has_direct_portability_api": true,
-          "portability_api_docs_url": "https://support.apple.com/en-us/120030"
-        },
-        "completeness": {
-          "layer_a_provided_content": "full",
-          "layer_b_transactional_history": "full",
-          "layer_c_metadata_graph": "full",
-          "layer_d_inferred_and_ai": "full",
-          "datasets": [
-            {
-              "category_name": "iCloud Drive, Photos, Notes & Mail",
-              "status": "included",
-              "file_formats": [
-                "MEDIA_ORIGINAL",
-                "MBOX",
-                "ICS",
-                "VCF"
-              ],
-              "example_filenames": [
-                "iCloud Photos/Photos/",
-                "iCloud Mail/Mail.mbox"
-              ],
-              "lookback_limit": null
-            },
-            {
-              "category_name": "App Store, iTunes & Apple Media Activity",
-              "status": "included",
-              "file_formats": [
-                "CSV",
-                "JSON"
-              ],
-              "example_filenames": [
-                "Apple Media Services Information/Store Transaction History.csv"
-              ],
-              "lookback_limit": null
-            },
-            {
-              "category_name": "Account Metadata, Login Sessions & Connected Devices",
-              "status": "included",
-              "file_formats": [
-                "CSV",
-                "JSON"
-              ],
-              "lookback_limit": null,
-              "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
-            }
-          ]
-        },
-        "governance": {
-          "geographic_parity": "all_us_users",
-          "clear_category_disclosure": true,
-          "covers_all_sub_brands": true
-        },
-        "friction_flags": [],
-        "audit_metadata": {
-          "verification_level": "hands_on_tested",
-          "last_verified_date": "2026-12-15",
-          "sources": [
-            {
-              "title": "Apple Data and Privacy Portal",
-              "url": "https://privacy.apple.com/"
-            },
-            {
-              "title": "Apple Support — Transfer a Copy of iCloud Photos",
-              "url": "https://support.apple.com/en-us/120030"
-            }
-          ]
-        }
-      },
-      "score": {
-        "rawCompositeScore": 93,
-        "compositeScore": 93,
-        "grade": "A",
-        "crTier": 5,
-        "gradeLabel": "Exemplary Portability",
-        "appliedCaps": [],
-        "dimensions": {
-          "format": {
-            "id": "format",
-            "label": "Format & Machine Readability",
-            "shortLabel": "Format",
-            "weightPercent": 25,
-            "points": 25,
-            "maxPoints": 25,
-            "normalized": 100,
-            "crTier": 5,
-            "breakdown": [
-              {
-                "criterion": "Primary Export Format",
-                "earned": 18,
-                "max": 18,
-                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
-              },
-              {
-                "criterion": "Schema README / Data Dictionary",
-                "earned": 2,
-                "max": 2,
-                "detail": "Includes README or data dictionary explaining exported files and fields"
-              },
-              {
-                "criterion": "Granular / Selective Export",
-                "earned": 2,
-                "max": 2,
-                "detail": "Supports selecting individual data categories or date ranges"
-              },
-              {
-                "criterion": "Direct Portability API / Live Transfer",
-                "earned": 3,
-                "max": 3,
-                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
-              }
-            ]
-          },
-          "completeness": {
-            "id": "completeness",
-            "label": "Data Completeness & Scope",
-            "shortLabel": "Completeness",
-            "weightPercent": 25,
-            "points": 25,
-            "maxPoints": 25,
-            "normalized": 100,
-            "crTier": 5,
-            "breakdown": [
-              {
-                "criterion": "Layer A — User-Provided Content & Profile",
-                "earned": 7,
-                "max": 7,
-                "detail": "Complete profile, authored content, and original-fidelity uploads"
-              },
-              {
-                "criterion": "Layer B — Transactional & Behavioral History",
-                "earned": 8,
-                "max": 8,
-                "detail": "Full lifetime transaction, order, playback, or activity logs"
-              },
-              {
-                "criterion": "Layer C — Account Graph & Operational Metadata",
-                "earned": 5,
-                "max": 5,
-                "detail": "Full social/contact graph, device sessions, and operational timestamps"
-              },
-              {
-                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
-                "earned": 5,
-                "max": 5,
-                "detail": "Ad targeting segments, preference profiles, or AI memories exported in structured form"
-              }
-            ]
-          },
-          "friction": {
-            "id": "friction",
-            "label": "Request Friction & Access UX",
-            "shortLabel": "UX Friction",
-            "weightPercent": 20,
-            "points": 20,
-            "maxPoints": 20,
-            "normalized": 100,
-            "crTier": 5,
-            "breakdown": [
-              {
-                "criterion": "Intake Mechanism",
-                "earned": 12,
-                "max": 12,
-                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
-              },
-              {
-                "criterion": "Verification Proportionality",
-                "earned": 5,
-                "max": 5,
-                "detail": "Standard authenticated session + password or 2FA re-prompt"
-              },
-              {
-                "criterion": "Zero Confirmation-Trap Bonus",
-                "earned": 3,
-                "max": 3,
-                "detail": "Export begins processing immediately upon submission"
-              }
-            ]
-          },
-          "speed": {
-            "id": "speed",
-            "label": "Turnaround Speed & Window",
-            "shortLabel": "Speed",
-            "weightPercent": 20,
-            "points": 13,
-            "maxPoints": 20,
-            "normalized": 65,
-            "crTier": 3,
-            "breakdown": [
-              {
-                "criterion": "Typical Delivery Time",
-                "earned": 9,
-                "max": 16,
-                "detail": "Multi-day queue processing (1 – 7 days)"
-              },
-              {
-                "criterion": "Download Link Availability Window",
-                "earned": 4,
-                "max": 4,
-                "detail": "Download link remains valid for 14 days (>= 7 days)"
-              }
-            ]
-          },
-          "governance": {
-            "id": "governance",
-            "label": "CCPA Parity & Governance",
-            "shortLabel": "Parity",
-            "weightPercent": 10,
-            "points": 10,
-            "maxPoints": 10,
-            "normalized": 100,
-            "crTier": 5,
-            "breakdown": [
-              {
-                "criterion": "Geographic Parity",
-                "earned": 6,
-                "max": 6,
-                "detail": "Self-service export available equally to all US users regardless of state"
-              },
-              {
-                "criterion": "Clear Category Disclosure",
-                "earned": 2,
-                "max": 2,
-                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
-              },
-              {
-                "criterion": "Sub-Brand & Ecosystem Coverage",
-                "earned": 2,
-                "max": 2,
-                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
-              }
-            ]
-          }
-        },
-        "remediationActions": [
-          {
-            "dimension": "speed",
-            "action": "Automate export queue to deliver archives within 24 hours",
-            "pointGain": 4,
-            "projectedScore": 97,
-            "newGradeIfApplied": "A"
-          }
-        ],
-        "pathToAGap": 0
-      },
-      "overallRank": 14,
-      "verticalRank": 5,
-      "verticalTotal": 15
     },
     {
       "record": {
@@ -4631,7 +5226,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 15,
+      "overallRank": 17,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -4954,7 +5549,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 16,
+      "overallRank": 18,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -5247,7 +5842,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 17,
+      "overallRank": 19,
       "verticalRank": 2,
       "verticalTotal": 15
     },
@@ -5552,7 +6147,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 18,
+      "overallRank": 20,
       "verticalRank": 3,
       "verticalTotal": 15
     },
@@ -5854,7 +6449,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 19,
+      "overallRank": 21,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -5862,7 +6457,7 @@
       "record": {
         "slug": "fitbit",
         "name": "Fitbit",
-        "parent_company": "Alphabet Inc. (Google LLC)",
+        "parent_company": "Alphabet Inc.",
         "primary_domain": "fitbit.com",
         "vertical": "health-fitness",
         "us_rank_tier": "top_100",
@@ -6158,9 +6753,316 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 20,
+      "overallRank": 22,
       "verticalRank": 5,
       "verticalTotal": 20
+    },
+    {
+      "record": {
+        "slug": "icloud-photos",
+        "name": "iCloud Photos",
+        "parent_company": "Apple Inc.",
+        "primary_domain": "icloud.com/photos",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_25",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+          "dsar_portal_url": "https://privacy.apple.com/",
+          "export_portal_name": "Apple Data and Privacy"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "privacy.apple.com",
+            "Sign In with Apple Account",
+            "Request a Copy of Your Data (or Transfer a Copy)",
+            "iCloud Photos"
+          ],
+          "steps_markdown": [
+            "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+            "Choose **Request a copy of your data** and select **iCloud Photos** with your preferred archive split size (1 GB to 25 GB).",
+            "Alternatively, select **Transfer a copy of your data** to perform an official **Data Transfer Initiative (DTI)** cloud-to-cloud copy directly into **Google Photos**."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 48,
+          "typical_hours_max": 168,
+          "statutory_max_days_claimed": 7,
+          "download_link_expiry_hours": 336
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "MEDIA_ORIGINAL",
+            "CSV"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": true,
+          "portability_api_docs_url": "https://support.apple.com/en-us/120030"
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "partial",
+          "datasets": [
+            {
+              "category_name": "Original Photos, Videos & Live Photos",
+              "status": "included",
+              "file_formats": [
+                "MEDIA_ORIGINAL"
+              ],
+              "example_filenames": [
+                "iCloud Photos/Photos/"
+              ],
+              "lookback_limit": null,
+              "notes": "Exports original HEIC/JPEG/RAW photos and MOV/MP4 videos across split ZIP archives up to 25 GB each."
+            },
+            {
+              "category_name": "Album Membership & Photo Metadata Manifests",
+              "status": "included",
+              "file_formats": [
+                "CSV"
+              ],
+              "example_filenames": [
+                "iCloud Photos/Photo Details.csv"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes CSV manifests mapping image filenames to album titles, captions, favorite flags, and creation dates."
+            },
+            {
+              "category_name": "On-Device People Recognition & Memories Models",
+              "status": "partial",
+              "file_formats": [
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Face-clustering embeddings and automated Memories curations are computed on-device and are not included in server-side iCloud Photos takeout archives."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "hands_on_tested",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Apple Support: Transfer a copy of your iCloud Photos collection to another service",
+              "url": "https://support.apple.com/en-us/120030"
+            },
+            {
+              "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+              "url": "https://support.apple.com/en-us/102208"
+            },
+            {
+              "title": "Apple Privacy Policy",
+              "url": "https://www.apple.com/legal/privacy/"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 90,
+        "compositeScore": 90,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 3,
+                "max": 3,
+                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partially visible in account settings UI but omitted or summarized in archive"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 14 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 94,
+            "newGradeIfApplied": "A"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 3,
+            "projectedScore": 93,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 23,
+      "verticalRank": 8,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -6467,7 +7369,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 21,
+      "overallRank": 24,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -6769,9 +7671,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 22,
-      "verticalRank": 6,
-      "verticalTotal": 15
+      "overallRank": 25,
+      "verticalRank": 9,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -7071,9 +7973,924 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 23,
-      "verticalRank": 7,
-      "verticalTotal": 15
+      "overallRank": 26,
+      "verticalRank": 10,
+      "verticalTotal": 21
+    },
+    {
+      "record": {
+        "slug": "icloud-drive",
+        "name": "iCloud Drive",
+        "parent_company": "Apple Inc.",
+        "primary_domain": "icloud.com/iclouddrive",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_25",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+          "dsar_portal_url": "https://privacy.apple.com/",
+          "export_portal_name": "Apple Data and Privacy"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "privacy.apple.com",
+            "Sign In with Apple Account",
+            "Request a Copy of Your Data",
+            "iCloud Drive"
+          ],
+          "steps_markdown": [
+            "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+            "Select **Request a copy of your data**, check **iCloud Drive**, and pick a maximum archive split size (1–25 GB).",
+            "Wait up to 7 days for Apple's verification and archive packaging, or download folders immediately via **icloud.com/iclouddrive** or macOS Finder."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 48,
+          "typical_hours_max": 168,
+          "statutory_max_days_claimed": 7,
+          "download_link_expiry_hours": 336
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "MEDIA_ORIGINAL",
+            "CSV"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "not_applicable",
+          "datasets": [
+            {
+              "category_name": "Stored Files, App Folders & Desktop/Documents",
+              "status": "included",
+              "file_formats": [
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Exports all stored files in their original formats and folder directory structure; Pages/Numbers/Keynote files remain in Apple iWork bundle format unless converted locally."
+            },
+            {
+              "category_name": "iCloud Drive File & Sharing Metadata",
+              "status": "included",
+              "file_formats": [
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes CSV directory/activity records for stored files and shared folder invitations."
+            },
+            {
+              "category_name": "Cloud Storage Quota & Sync History",
+              "status": "included",
+              "file_formats": [
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Account-level iCloud storage and sync event records available through privacy.apple.com; Apple does not build ad profiles from iCloud Drive files."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+              "url": "https://support.apple.com/en-us/102208"
+            },
+            {
+              "title": "Apple Support: Archive or make copies of the information you store in iCloud",
+              "url": "https://support.apple.com/en-us/108306"
+            },
+            {
+              "title": "Apple Privacy Policy",
+              "url": "https://www.apple.com/legal/privacy/"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 90,
+        "compositeScore": 90,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 0,
+                "detail": "Not applicable for this service category"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 14 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 94,
+            "newGradeIfApplied": "A"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 93,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 27,
+      "verticalRank": 11,
+      "verticalTotal": 21
+    },
+    {
+      "record": {
+        "slug": "icloud-mail",
+        "name": "iCloud Mail",
+        "parent_company": "Apple Inc.",
+        "primary_domain": "icloud.com/mail",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+          "dsar_portal_url": "https://privacy.apple.com/",
+          "export_portal_name": "Apple Data and Privacy"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "privacy.apple.com",
+            "Sign In with Apple Account",
+            "Request a Copy of Your Data",
+            "iCloud Mail"
+          ],
+          "steps_markdown": [
+            "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+            "Select **Request a copy of your data** and check **iCloud Mail** (plus Contacts/Calendars if desired).",
+            "Download the resulting ZIP archive containing standard **MBOX** mailbox files within 14 days once prepared (typically 2–7 days), or sync via standard **IMAP** with an app-specific password."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 48,
+          "typical_hours_max": 168,
+          "statutory_max_days_claimed": 7,
+          "download_link_expiry_hours": 336
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "MBOX",
+            "CSV",
+            "VCF",
+            "ICS"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "not_applicable",
+          "datasets": [
+            {
+              "category_name": "iCloud Mail Messages & Attachments",
+              "status": "included",
+              "file_formats": [
+                "MBOX"
+              ],
+              "example_filenames": [
+                "iCloud Mail/Mail.mbox"
+              ],
+              "lookback_limit": null,
+              "notes": "Complete mailbox messages and MIME attachments exported in standard MBOX format across folders."
+            },
+            {
+              "category_name": "Contacts, Calendars & Mail Rules Metadata",
+              "status": "included",
+              "file_formats": [
+                "VCF",
+                "ICS",
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Associated iCloud Contacts (.vcf), Calendars (.ics), and Hide My Email alias lists (.csv) are selectable separately in privacy.apple.com."
+            },
+            {
+              "category_name": "Account Access & Mail Delivery Logs",
+              "status": "included",
+              "file_formats": [
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Apple does not scan iCloud Mail for advertising profiles; basic account sign-in metadata is included in privacy.apple.com exports."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+              "url": "https://support.apple.com/en-us/102208"
+            },
+            {
+              "title": "Apple Support: iCloud Mail server settings (IMAP access)",
+              "url": "https://support.apple.com/en-us/102525"
+            },
+            {
+              "title": "Apple Privacy Policy",
+              "url": "https://www.apple.com/legal/privacy/"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 90,
+        "compositeScore": 90,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 0,
+                "detail": "Not applicable for this service category"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 14 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 94,
+            "newGradeIfApplied": "A"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 93,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 28,
+      "verticalRank": 12,
+      "verticalTotal": 21
+    },
+    {
+      "record": {
+        "slug": "outlook-com",
+        "name": "Outlook.com",
+        "parent_company": "Microsoft Corporation",
+        "primary_domain": "outlook.live.com",
+        "vertical": "cloud-photos",
+        "us_rank_tier": "top_25",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://privacy.microsoft.com/en-us/privacystatement",
+          "dsar_portal_url": "https://outlook.live.com/mail/0/options/general/export",
+          "export_portal_name": "Microsoft Privacy Dashboard"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Outlook.com Settings",
+            "General",
+            "Privacy and Data",
+            "Export Mailbox"
+          ],
+          "steps_markdown": [
+            "Sign in at **outlook.live.com**, open **Settings -> General -> Privacy and data**, and click **Export mailbox** to generate a full mailbox archive (takes up to 4 days).",
+            "Export contacts directly as **CSV** from People settings and calendars as **ICS** from Calendar settings.",
+            "For programmatic portability or open-format migration without proprietary PST conversion, connect via **Microsoft Graph Mail API** or standard **IMAP**; account activity logs are separately downloadable at **account.microsoft.com/privacy**."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 24,
+          "typical_hours_max": 96,
+          "statutory_max_days_claimed": 30,
+          "download_link_expiry_hours": 168
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "CSV",
+            "ICS",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": true,
+          "portability_api_docs_url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "partial",
+          "datasets": [
+            {
+              "category_name": "Mailbox Messages & Attachments",
+              "status": "included",
+              "file_formats": [
+                "MEDIA_ORIGINAL",
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Self-service web export delivers a proprietary Microsoft .pst file rather than open MBOX; open JSON and MIME access is available via Microsoft Graph Mail API and IMAP."
+            },
+            {
+              "category_name": "Contacts & Calendar Subscriptions",
+              "status": "included",
+              "file_formats": [
+                "CSV",
+                "ICS"
+              ],
+              "lookback_limit": null,
+              "notes": "Contacts export instantly as CSV and calendars export as standard iCalendar (.ics)."
+            },
+            {
+              "category_name": "Microsoft Account Activity & Ad Personalization Settings",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Downloadable via Microsoft Privacy Dashboard; ad-interest categories are viewable/toggleable though granular inferred ad-auction segments are partially abstracted."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Microsoft Support: Export mailbox and delete search history in Outlook.com",
+              "url": "https://support.microsoft.com/en-us/office/export-mailbox-and-delete-search-history-in-outlook-com-17f9a39a-5119-457b-ab0c-95ab244351ae"
+            },
+            {
+              "title": "Microsoft Learn: Outlook Mail REST API (Microsoft Graph)",
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"
+            },
+            {
+              "title": "Microsoft Privacy Statement",
+              "url": "https://privacy.microsoft.com/en-us/privacystatement"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 90,
+        "compositeScore": 90,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 3,
+                "max": 3,
+                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 22,
+            "maxPoints": 25,
+            "normalized": 88,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partially visible in account settings UI but omitted or summarized in archive"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 7 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 94,
+            "newGradeIfApplied": "A"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 3,
+            "projectedScore": 93,
+            "newGradeIfApplied": "A"
+          }
+        ],
+        "pathToAGap": 0
+      },
+      "overallRank": 29,
+      "verticalRank": 13,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -7393,7 +9210,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 24,
+      "overallRank": 30,
       "verticalRank": 1,
       "verticalTotal": 20
     },
@@ -7697,7 +9514,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 25,
+      "overallRank": 31,
       "verticalRank": 1,
       "verticalTotal": 20
     },
@@ -7998,9 +9815,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 26,
-      "verticalRank": 8,
-      "verticalTotal": 15
+      "overallRank": 32,
+      "verticalRank": 14,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -8310,7 +10127,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 27,
+      "overallRank": 33,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -8617,7 +10434,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 28,
+      "overallRank": 34,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -8926,9 +10743,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 29,
-      "verticalRank": 9,
-      "verticalTotal": 15
+      "overallRank": 35,
+      "verticalRank": 15,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -9235,7 +11052,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 30,
+      "overallRank": 36,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -9555,7 +11372,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 31,
+      "overallRank": 37,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -9866,7 +11683,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 32,
+      "overallRank": 38,
       "verticalRank": 2,
       "verticalTotal": 25
     },
@@ -10176,7 +11993,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 33,
+      "overallRank": 39,
       "verticalRank": 1,
       "verticalTotal": 25
     },
@@ -10499,7 +12316,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 34,
+      "overallRank": 40,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -10807,7 +12624,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 35,
+      "overallRank": 41,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -11124,7 +12941,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 36,
+      "overallRank": 42,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -11430,7 +13247,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 37,
+      "overallRank": 43,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -11749,7 +13566,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 38,
+      "overallRank": 44,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -12063,7 +13880,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 39,
+      "overallRank": 45,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -12372,7 +14189,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 40,
+      "overallRank": 46,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -12676,7 +14493,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 41,
+      "overallRank": 47,
       "verticalRank": 3,
       "verticalTotal": 25
     },
@@ -12983,9 +14800,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 42,
-      "verticalRank": 10,
-      "verticalTotal": 15
+      "overallRank": 48,
+      "verticalRank": 16,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -13294,7 +15111,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 43,
+      "overallRank": 49,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -13627,7 +15444,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 44,
+      "overallRank": 50,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -13949,7 +15766,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 45,
+      "overallRank": 51,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -14269,7 +16086,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 46,
+      "overallRank": 52,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -14572,7 +16389,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 47,
+      "overallRank": 53,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -14887,7 +16704,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 48,
+      "overallRank": 54,
       "verticalRank": 4,
       "verticalTotal": 25
     },
@@ -15201,7 +17018,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 49,
+      "overallRank": 55,
       "verticalRank": 4,
       "verticalTotal": 15
     },
@@ -15531,7 +17348,7 @@
         ],
         "pathToAGap": 1
       },
-      "overallRank": 50,
+      "overallRank": 56,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -15846,7 +17663,7 @@
         ],
         "pathToAGap": 1
       },
-      "overallRank": 51,
+      "overallRank": 57,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -16162,7 +17979,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 52,
+      "overallRank": 58,
       "verticalRank": 2,
       "verticalTotal": 25
     },
@@ -16479,7 +18296,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 53,
+      "overallRank": 59,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -16793,9 +18610,9 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 54,
-      "verticalRank": 11,
-      "verticalTotal": 15
+      "overallRank": 60,
+      "verticalRank": 17,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -17107,7 +18924,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 55,
+      "overallRank": 61,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -17434,7 +19251,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 56,
+      "overallRank": 62,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -17760,7 +19577,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 57,
+      "overallRank": 63,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -18080,7 +19897,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 58,
+      "overallRank": 64,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -18398,7 +20215,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 59,
+      "overallRank": 65,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -18722,7 +20539,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 60,
+      "overallRank": 66,
       "verticalRank": 3,
       "verticalTotal": 25
     },
@@ -19071,7 +20888,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 61,
+      "overallRank": 67,
       "verticalRank": 4,
       "verticalTotal": 25
     },
@@ -19396,7 +21213,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 62,
+      "overallRank": 68,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -19719,7 +21536,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 63,
+      "overallRank": 69,
       "verticalRank": 5,
       "verticalTotal": 25
     },
@@ -20038,7 +21855,7 @@
         ],
         "pathToAGap": 5
       },
-      "overallRank": 64,
+      "overallRank": 70,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -20352,7 +22169,7 @@
         ],
         "pathToAGap": 5
       },
-      "overallRank": 65,
+      "overallRank": 71,
       "verticalRank": 5,
       "verticalTotal": 15
     },
@@ -20699,7 +22516,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 66,
+      "overallRank": 72,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -21025,7 +22842,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 67,
+      "overallRank": 73,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -21340,7 +23157,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 68,
+      "overallRank": 74,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -21671,7 +23488,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 69,
+      "overallRank": 75,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -22000,7 +23817,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 70,
+      "overallRank": 76,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -22326,7 +24143,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 71,
+      "overallRank": 77,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -22651,7 +24468,7 @@
         ],
         "pathToAGap": 8
       },
-      "overallRank": 72,
+      "overallRank": 78,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -22978,7 +24795,7 @@
         ],
         "pathToAGap": 8
       },
-      "overallRank": 73,
+      "overallRank": 79,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -23313,7 +25130,7 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 74,
+      "overallRank": 80,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -23646,7 +25463,7 @@
         ],
         "pathToAGap": 10
       },
-      "overallRank": 75,
+      "overallRank": 81,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -23975,7 +25792,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 76,
+      "overallRank": 82,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -24302,7 +26119,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 77,
+      "overallRank": 83,
       "verticalRank": 6,
       "verticalTotal": 25
     },
@@ -24634,7 +26451,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 78,
+      "overallRank": 84,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -24960,7 +26777,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 79,
+      "overallRank": 85,
       "verticalRank": 7,
       "verticalTotal": 25
     },
@@ -25289,7 +27106,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 80,
+      "overallRank": 86,
       "verticalRank": 8,
       "verticalTotal": 25
     },
@@ -25633,7 +27450,7 @@
         ],
         "pathToAGap": 12
       },
-      "overallRank": 81,
+      "overallRank": 87,
       "verticalRank": 5,
       "verticalTotal": 25
     },
@@ -25969,7 +27786,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 82,
+      "overallRank": 88,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -26303,7 +28120,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 83,
+      "overallRank": 89,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -26637,9 +28454,9 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 84,
-      "verticalRank": 12,
-      "verticalTotal": 15
+      "overallRank": 90,
+      "verticalRank": 18,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -26979,9 +28796,9 @@
         ],
         "pathToAGap": 14
       },
-      "overallRank": 85,
-      "verticalRank": 13,
-      "verticalTotal": 15
+      "overallRank": 91,
+      "verticalRank": 19,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -27320,7 +29137,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 86,
+      "overallRank": 92,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -27663,7 +29480,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 87,
+      "overallRank": 93,
       "verticalRank": 6,
       "verticalTotal": 25
     },
@@ -27996,7 +29813,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 88,
+      "overallRank": 94,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -28338,7 +30155,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 89,
+      "overallRank": 95,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -28679,7 +30496,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 90,
+      "overallRank": 96,
       "verticalRank": 6,
       "verticalTotal": 15
     },
@@ -29020,7 +30837,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 91,
+      "overallRank": 97,
       "verticalRank": 7,
       "verticalTotal": 25
     },
@@ -29350,7 +31167,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 92,
+      "overallRank": 98,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -29687,7 +31504,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 93,
+      "overallRank": 99,
       "verticalRank": 7,
       "verticalTotal": 15
     },
@@ -30025,7 +31842,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 94,
+      "overallRank": 100,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -30360,7 +32177,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 95,
+      "overallRank": 101,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -30692,7 +32509,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 96,
+      "overallRank": 102,
       "verticalRank": 9,
       "verticalTotal": 25
     },
@@ -31034,7 +32851,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 97,
+      "overallRank": 103,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -31372,7 +33189,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 98,
+      "overallRank": 104,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -31710,7 +33527,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 99,
+      "overallRank": 105,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -32046,7 +33863,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 100,
+      "overallRank": 106,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -32385,7 +34202,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 101,
+      "overallRank": 107,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -32724,7 +34541,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 102,
+      "overallRank": 108,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -33052,7 +34869,7 @@
         ],
         "pathToAGap": 20
       },
-      "overallRank": 103,
+      "overallRank": 109,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -33390,7 +35207,7 @@
         ],
         "pathToAGap": 21
       },
-      "overallRank": 104,
+      "overallRank": 110,
       "verticalRank": 8,
       "verticalTotal": 15
     },
@@ -33727,7 +35544,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 105,
+      "overallRank": 111,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -34073,7 +35890,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 106,
+      "overallRank": 112,
       "verticalRank": 9,
       "verticalTotal": 15
     },
@@ -34422,7 +36239,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 107,
+      "overallRank": 113,
       "verticalRank": 10,
       "verticalTotal": 25
     },
@@ -34775,7 +36592,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 108,
+      "overallRank": 114,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -35121,7 +36938,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 109,
+      "overallRank": 115,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -35467,7 +37284,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 110,
+      "overallRank": 116,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -35475,7 +37292,7 @@
       "record": {
         "slug": "playstation-network",
         "name": "PlayStation Network",
-        "parent_company": "Sony Interactive Entertainment LLC",
+        "parent_company": "Sony Group Corporation",
         "primary_domain": "playstation.com",
         "vertical": "gaming",
         "us_rank_tier": "top_100",
@@ -35817,7 +37634,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 111,
+      "overallRank": 117,
       "verticalRank": 10,
       "verticalTotal": 15
     },
@@ -36171,7 +37988,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 112,
+      "overallRank": 118,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -36522,7 +38339,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 113,
+      "overallRank": 119,
       "verticalRank": 8,
       "verticalTotal": 25
     },
@@ -36867,7 +38684,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 114,
+      "overallRank": 120,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -37214,7 +39031,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 115,
+      "overallRank": 121,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -37557,7 +39374,7 @@
         ],
         "pathToAGap": 25
       },
-      "overallRank": 116,
+      "overallRank": 122,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -37898,7 +39715,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 117,
+      "overallRank": 123,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -38254,7 +40071,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 118,
+      "overallRank": 124,
       "verticalRank": 11,
       "verticalTotal": 25
     },
@@ -38610,9 +40427,9 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 119,
-      "verticalRank": 14,
-      "verticalTotal": 15
+      "overallRank": 125,
+      "verticalRank": 20,
+      "verticalTotal": 21
     },
     {
       "record": {
@@ -38959,7 +40776,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 120,
+      "overallRank": 126,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -39303,7 +41120,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 121,
+      "overallRank": 127,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -39648,7 +41465,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 122,
+      "overallRank": 128,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -39996,7 +41813,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 123,
+      "overallRank": 129,
       "verticalRank": 9,
       "verticalTotal": 25
     },
@@ -40341,7 +42158,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 124,
+      "overallRank": 130,
       "verticalRank": 10,
       "verticalTotal": 25
     },
@@ -40682,7 +42499,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 125,
+      "overallRank": 131,
       "verticalRank": 11,
       "verticalTotal": 25
     },
@@ -41026,7 +42843,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 126,
+      "overallRank": 132,
       "verticalRank": 12,
       "verticalTotal": 25
     },
@@ -41370,7 +43187,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 127,
+      "overallRank": 133,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -41735,7 +43552,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 128,
+      "overallRank": 134,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -42083,7 +43900,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 129,
+      "overallRank": 135,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -42431,7 +44248,7 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 130,
+      "overallRank": 136,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -42784,7 +44601,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 131,
+      "overallRank": 137,
       "verticalRank": 12,
       "verticalTotal": 25
     },
@@ -43144,7 +44961,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 132,
+      "overallRank": 138,
       "verticalRank": 13,
       "verticalTotal": 25
     },
@@ -43494,7 +45311,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 133,
+      "overallRank": 139,
       "verticalRank": 14,
       "verticalTotal": 25
     },
@@ -43847,7 +45664,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 134,
+      "overallRank": 140,
       "verticalRank": 11,
       "verticalTotal": 15
     },
@@ -44200,7 +46017,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 135,
+      "overallRank": 141,
       "verticalRank": 15,
       "verticalTotal": 25
     },
@@ -44553,7 +46370,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 136,
+      "overallRank": 142,
       "verticalRank": 16,
       "verticalTotal": 25
     },
@@ -44906,7 +46723,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 137,
+      "overallRank": 143,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -45260,7 +47077,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 138,
+      "overallRank": 144,
       "verticalRank": 17,
       "verticalTotal": 25
     },
@@ -45614,7 +47431,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 139,
+      "overallRank": 145,
       "verticalRank": 18,
       "verticalTotal": 25
     },
@@ -45967,7 +47784,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 140,
+      "overallRank": 146,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -46320,7 +48137,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 141,
+      "overallRank": 147,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -46675,7 +48492,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 142,
+      "overallRank": 148,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -47027,7 +48844,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 143,
+      "overallRank": 149,
       "verticalRank": 12,
       "verticalTotal": 15
     },
@@ -47378,7 +49195,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 144,
+      "overallRank": 150,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -47731,7 +49548,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 145,
+      "overallRank": 151,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -48084,7 +49901,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 146,
+      "overallRank": 152,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -48436,7 +50253,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 147,
+      "overallRank": 153,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -48790,7 +50607,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 148,
+      "overallRank": 154,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -49151,7 +50968,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 149,
+      "overallRank": 155,
       "verticalRank": 13,
       "verticalTotal": 25
     },
@@ -49508,7 +51325,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 150,
+      "overallRank": 156,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -49861,7 +51678,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 151,
+      "overallRank": 157,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -50209,7 +52026,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 152,
+      "overallRank": 158,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -50571,7 +52388,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 153,
+      "overallRank": 159,
       "verticalRank": 13,
       "verticalTotal": 15
     },
@@ -50932,7 +52749,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 154,
+      "overallRank": 160,
       "verticalRank": 14,
       "verticalTotal": 15
     },
@@ -51292,7 +53109,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 155,
+      "overallRank": 161,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -51643,7 +53460,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 156,
+      "overallRank": 162,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -52012,7 +53829,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 157,
+      "overallRank": 163,
       "verticalRank": 14,
       "verticalTotal": 25
     },
@@ -52374,7 +54191,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 158,
+      "overallRank": 164,
       "verticalRank": 19,
       "verticalTotal": 25
     },
@@ -52736,7 +54553,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 159,
+      "overallRank": 165,
       "verticalRank": 20,
       "verticalTotal": 25
     },
@@ -53096,7 +54913,7 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 160,
+      "overallRank": 166,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -53459,15 +55276,15 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 161,
-      "verticalRank": 15,
-      "verticalTotal": 15
+      "overallRank": 167,
+      "verticalRank": 21,
+      "verticalTotal": 21
     },
     {
       "record": {
         "slug": "crunchyroll",
         "name": "Crunchyroll",
-        "parent_company": "Sony Pictures Entertainment (Sony Group Corporation)",
+        "parent_company": "Sony Group Corporation",
         "primary_domain": "crunchyroll.com",
         "vertical": "streaming-media",
         "us_rank_tier": "top_200",
@@ -53817,7 +55634,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 162,
+      "overallRank": 168,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -54185,7 +56002,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 163,
+      "overallRank": 169,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -54553,7 +56370,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 164,
+      "overallRank": 170,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -54912,7 +56729,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 165,
+      "overallRank": 171,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -55269,7 +57086,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 166,
+      "overallRank": 172,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -55639,7 +57456,7 @@
         ],
         "pathToAGap": 39
       },
-      "overallRank": 167,
+      "overallRank": 173,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -56003,7 +57820,7 @@
         ],
         "pathToAGap": 40
       },
-      "overallRank": 168,
+      "overallRank": 174,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -56361,7 +58178,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 169,
+      "overallRank": 175,
       "verticalRank": 21,
       "verticalTotal": 25
     },
@@ -56731,7 +58548,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 170,
+      "overallRank": 176,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -56739,7 +58556,7 @@
       "record": {
         "slug": "peacock",
         "name": "Peacock",
-        "parent_company": "Comcast Corporation (NBCUniversal)",
+        "parent_company": "Comcast Corporation",
         "primary_domain": "peacocktv.com",
         "vertical": "streaming-media",
         "us_rank_tier": "top_100",
@@ -57100,7 +58917,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 171,
+      "overallRank": 177,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -57458,7 +59275,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 172,
+      "overallRank": 178,
       "verticalRank": 22,
       "verticalTotal": 25
     },
@@ -57827,7 +59644,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 173,
+      "overallRank": 179,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -58182,7 +59999,7 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 174,
+      "overallRank": 180,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -58552,7 +60369,7 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 175,
+      "overallRank": 181,
       "verticalRank": 15,
       "verticalTotal": 25
     },
@@ -58927,7 +60744,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 176,
+      "overallRank": 182,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -59306,7 +61123,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 177,
+      "overallRank": 183,
       "verticalRank": 23,
       "verticalTotal": 25
     },
@@ -59682,7 +61499,7 @@
         ],
         "pathToAGap": 45
       },
-      "overallRank": 178,
+      "overallRank": 184,
       "verticalRank": 16,
       "verticalTotal": 25
     },
@@ -60058,7 +61875,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 179,
+      "overallRank": 185,
       "verticalRank": 17,
       "verticalTotal": 25
     },
@@ -60435,7 +62252,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 180,
+      "overallRank": 186,
       "verticalRank": 18,
       "verticalTotal": 25
     },
@@ -60809,7 +62626,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 181,
+      "overallRank": 187,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -61167,7 +62984,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 182,
+      "overallRank": 188,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -61545,7 +63362,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 183,
+      "overallRank": 189,
       "verticalRank": 19,
       "verticalTotal": 25
     },
@@ -61931,7 +63748,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 184,
+      "overallRank": 190,
       "verticalRank": 20,
       "verticalTotal": 25
     },
@@ -62318,7 +64135,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 185,
+      "overallRank": 191,
       "verticalRank": 21,
       "verticalTotal": 25
     },
@@ -62708,7 +64525,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 186,
+      "overallRank": 192,
       "verticalRank": 22,
       "verticalTotal": 25
     },
@@ -62716,7 +64533,7 @@
       "record": {
         "slug": "discover",
         "name": "Discover",
-        "parent_company": "Capital One Financial Corporation (Discover)",
+        "parent_company": "Capital One Financial Corporation",
         "primary_domain": "discover.com",
         "vertical": "fintech-finance",
         "us_rank_tier": "top_100",
@@ -63094,7 +64911,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 187,
+      "overallRank": 193,
       "verticalRank": 23,
       "verticalTotal": 25
     },
@@ -63463,7 +65280,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 188,
+      "overallRank": 194,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -63829,7 +65646,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 189,
+      "overallRank": 195,
       "verticalRank": 24,
       "verticalTotal": 25
     },
@@ -64195,7 +66012,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 190,
+      "overallRank": 196,
       "verticalRank": 25,
       "verticalTotal": 25
     },
@@ -64563,7 +66380,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 191,
+      "overallRank": 197,
       "verticalRank": 15,
       "verticalTotal": 15
     },
@@ -64929,7 +66746,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 192,
+      "overallRank": 198,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -65295,7 +67112,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 193,
+      "overallRank": 199,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -65677,7 +67494,7 @@
         ],
         "pathToAGap": 52
       },
-      "overallRank": 194,
+      "overallRank": 200,
       "verticalRank": 24,
       "verticalTotal": 25
     },
@@ -66051,7 +67868,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 195,
+      "overallRank": 201,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -66439,7 +68256,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 196,
+      "overallRank": 202,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -66821,7 +68638,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 197,
+      "overallRank": 203,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -67200,7 +69017,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 198,
+      "overallRank": 204,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -67578,7 +69395,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 199,
+      "overallRank": 205,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -67972,7 +69789,7 @@
         ],
         "pathToAGap": 58
       },
-      "overallRank": 200,
+      "overallRank": 206,
       "verticalRank": 25,
       "verticalTotal": 25
     }

@@ -48,8 +48,9 @@ export default function BenchmarksPage() {
           Which US industries respect data portability—and which lock you in?
         </h1>
         <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#4a4843]">
-          Aggregated across all 200 CCPA/CPRA-covered services. Journalists, regulators,
-          and product teams can cite these tables directly or pull the underlying dataset at{" "}
+          Aggregated across all {services.length} CCPA/CPRA-covered consumer products.
+          Journalists, regulators, and product teams can cite these tables directly or pull
+          the underlying dataset at{" "}
           <a href="/api/v1/index.csv" className="font-mono text-sm text-[#0f4c5c] underline">
             /api/v1/index.csv
           </a>
@@ -64,8 +65,8 @@ export default function BenchmarksPage() {
             Industry Vertical Leaderboard (Most Portable → Most Locked-In)
           </h2>
           <p className="mt-1 text-xs text-[#6e6a62]">
-            Ranked by mean deterministic composite score across each vertical&apos;s Top 200
-            allocation.
+            Ranked by mean deterministic composite score across each vertical&apos;s indexed
+            products.
           </p>
         </div>
 
