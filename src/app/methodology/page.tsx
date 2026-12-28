@@ -166,14 +166,14 @@ export default function MethodologyPage() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <section className="rounded-sm border border-[#dfdbd2] bg-white p-6">
           <h2 className="font-serif text-xl font-bold text-[#141413]">
-            Grade Scale &amp; Consumer Reports Tiers
+            Grade Scale &amp; Rating Tiers
           </h2>
           <table className="mt-4 w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#dfdbd2] font-mono text-[11px] uppercase text-[#6e6a62]">
                 <th className="py-2">Score</th>
                 <th className="py-2">Grade</th>
-                <th className="py-2">CR Circle</th>
+                <th className="py-2">Rating Tier</th>
                 <th className="py-2">Meaning</th>
               </tr>
             </thead>

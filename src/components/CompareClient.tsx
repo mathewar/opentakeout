@@ -147,7 +147,7 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
             Compare Data Portability Across Up to 4 Services
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#57534e]">
-            Align composite grades, 5 Consumer Reports dimension scores, delivery speeds,
+            Align composite grades, 5 dimension scores, delivery speeds,
             archive formats, data layers, and dark-pattern flags row by row.
           </p>
         </div>
