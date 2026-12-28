@@ -8,11 +8,13 @@ import { cn } from "@/lib/cn";
 import { SITE_CONFIG } from "@/lib/config";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Index (200)" },
+  { href: "/", label: "Products" },
+  { href: "/companies", label: "Companies" },
   { href: "/compare", label: "Compare" },
   { href: "/benchmarks", label: "Benchmarks" },
-  { href: "/changelog", label: "Changelog" },
-  { href: "/methodology", label: "Methodology & Data" },
+  { href: "/inspect", label: "ZIP Inspector" },
+  { href: "/nominate", label: "Nominate" },
+  { href: "/methodology", label: "Methodology" },
 ];
 
 export function SiteHeader() {
@@ -30,7 +32,7 @@ export function SiteHeader() {
             </span>
             <span className="hidden sm:inline text-[#6e6a62]">|</span>
             <span className="hidden sm:inline text-[#dfdbd2]">
-              Deterministic Fact-Based Ratings · Top 200 US Consumer Services
+              Deterministic Fact-Based Ratings · 200+ US Consumer Products
             </span>
           </div>
           <div className="flex items-center gap-3 font-mono">
@@ -82,7 +84,9 @@ export function SiteHeader() {
             const active =
               item.href === "/"
                 ? pathname === "/" || pathname.startsWith("/service/")
-                : pathname.startsWith(item.href);
+                : item.href === "/companies"
+                  ? pathname.startsWith("/companies") || pathname.startsWith("/company/")
+                  : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -123,7 +127,9 @@ export function SiteHeader() {
               const active =
                 item.href === "/"
                   ? pathname === "/" || pathname.startsWith("/service/")
-                  : pathname.startsWith(item.href);
+                  : item.href === "/companies"
+                    ? pathname.startsWith("/companies") || pathname.startsWith("/company/")
+                    : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}

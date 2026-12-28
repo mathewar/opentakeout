@@ -29,7 +29,8 @@ interface CompareClientProps {
 const PRESETS: Array<{ label: string; slugs: string[] }> = [
   { label: "Retail Giants", slugs: ["amazon", "walmart", "target", "instacart"] },
   { label: "AI Assistants", slugs: ["chatgpt", "claude", "google-gemini", "notion"] },
-  { label: "Cloud & Photos", slugs: ["google-takeout", "apple-icloud", "dropbox", "microsoft-onedrive"] },
+  { label: "Cloud & Photos", slugs: ["google-photos", "icloud-photos", "dropbox", "microsoft-onedrive"] },
+  { label: "Email Providers", slugs: ["gmail", "icloud-mail", "outlook-com", "proton-mail"] },
   { label: "Social Platforms", slugs: ["instagram", "tiktok", "x", "reddit"] },
   { label: "Fitness & Wearables", slugs: ["strava", "whoop", "peloton", "garmin-connect"] },
 ];
@@ -298,7 +299,7 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
                         showMax
                       />
                       <div className="mt-1 font-mono text-[11px] text-[#6e6a62]">
-                        Overall #{e.overallRank}/200 · Vertical #{e.verticalRank}/
+                        Overall #{e.overallRank}/{services.length} · Vertical #{e.verticalRank}/
                         {e.verticalTotal}
                       </div>
                     </td>

@@ -445,15 +445,15 @@ describe("Phase 2 SLA Drift Detection", () => {
   });
 });
 
-describe("Production Top 200 Dataset Integrity", () => {
-  it("loads, validates, and deterministically scores all 200 deep-verified services with zero pending audits", () => {
+describe("Production Living Index Dataset Integrity", () => {
+  it("loads, validates, and deterministically scores all deep-verified products with zero pending audits", () => {
     const servicesDir = path.join(process.cwd(), "data", "services");
     const files = fs
       .readdirSync(servicesDir)
       .filter((f) => f.endsWith(".json"))
       .sort();
 
-    expect(files).toHaveLength(200);
+    expect(files.length).toBeGreaterThanOrEqual(206);
 
     const records: ServiceRecord[] = files.map((file) => {
       const raw = JSON.parse(fs.readFileSync(path.join(servicesDir, file), "utf8"));
@@ -461,13 +461,13 @@ describe("Production Top 200 Dataset Integrity", () => {
     });
 
     const { entries, summary, verticalBenchmarks } = compileServiceEntries(records);
-    expect(entries).toHaveLength(200);
-    expect(summary.totalServices).toBe(200);
-    expect(summary.verifiedCount).toBe(200);
+    expect(entries).toHaveLength(files.length);
+    expect(summary.totalServices).toBe(files.length);
+    expect(summary.verifiedCount).toBe(files.length);
     expect(summary.pendingDeepAuditCount).toBe(0);
     expect(verticalBenchmarks).toHaveLength(10);
 
-    // Contiguous overall ranks 1..200 and evidentiary depth across every record
+    // Contiguous overall ranks 1..N and evidentiary depth across every record
     entries.forEach((entry, idx) => {
       expect(entry.overallRank).toBe(idx + 1);
       expect(entry.score.compositeScore).toBeGreaterThanOrEqual(0);

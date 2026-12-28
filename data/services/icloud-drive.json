@@ -1,0 +1,113 @@
+{
+  "slug": "icloud-drive",
+  "name": "iCloud Drive",
+  "parent_company": "Apple Inc.",
+  "primary_domain": "icloud.com/iclouddrive",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+    "dsar_portal_url": "https://privacy.apple.com/",
+    "export_portal_name": "Apple Data and Privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "privacy.apple.com",
+      "Sign In with Apple Account",
+      "Request a Copy of Your Data",
+      "iCloud Drive"
+    ],
+    "steps_markdown": [
+      "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+      "Select **Request a copy of your data**, check **iCloud Drive**, and pick a maximum archive split size (1–25 GB).",
+      "Wait up to 7 days for Apple's verification and archive packaging, or download folders immediately via **icloud.com/iclouddrive** or macOS Finder."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 48,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 7,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "MEDIA_ORIGINAL",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "Stored Files, App Folders & Desktop/Documents",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports all stored files in their original formats and folder directory structure; Pages/Numbers/Keynote files remain in Apple iWork bundle format unless converted locally."
+      },
+      {
+        "category_name": "iCloud Drive File & Sharing Metadata",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes CSV directory/activity records for stored files and shared folder invitations."
+      },
+      {
+        "category_name": "Cloud Storage Quota & Sync History",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Account-level iCloud storage and sync event records available through privacy.apple.com; Apple does not build ad profiles from iCloud Drive files."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+        "url": "https://support.apple.com/en-us/102208"
+      },
+      {
+        "title": "Apple Support: Archive or make copies of the information you store in iCloud",
+        "url": "https://support.apple.com/en-us/108306"
+      },
+      {
+        "title": "Apple Privacy Policy",
+        "url": "https://www.apple.com/legal/privacy/"
+      }
+    ]
+  }
+}

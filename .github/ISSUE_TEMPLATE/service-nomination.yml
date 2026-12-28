@@ -1,0 +1,73 @@
+name: Nominate a Product for OpenTakeout
+description: Propose a new US consumer product, B2B SaaS tool, regional bank, or healthcare portal for the OpenTakeout Data Portability Index.
+title: "Service nomination: [Product Name]"
+labels: ["service-nomination"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OpenTakeout scores **individual consumer products** (e.g., Gmail, iCloud Photos, Venmo) rather than bundling whole parent companies together. Please nominate one specific product per issue.
+  - type: input
+    id: product_name
+    attributes:
+      label: Product Name
+      description: Specific product or app name (not just the parent conglomerate).
+      placeholder: "e.g., Google Calendar, MyChart, Linear, Mercury Bank"
+    validations:
+      required: true
+  - type: input
+    id: parent_company
+    attributes:
+      label: Parent Company / Legal Entity
+      placeholder: "e.g., Alphabet Inc., Epic Systems Corporation, Mercury Technologies, Inc."
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Primary Domain
+      placeholder: "e.g., calendar.google.com or mercury.com"
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector / Expansion Category
+      options:
+        - "Consumer: E-Commerce & Marketplaces"
+        - "Consumer: Social Networks & Messaging"
+        - "Consumer: AI Assistants & Productivity"
+        - "Consumer: Streaming, Music & Media"
+        - "Consumer: Cloud Storage, Docs, Email & Photos"
+        - "Consumer: Fitness, Wearables & Consumer Health"
+        - "Consumer: Banking, Payments & Personal Finance"
+        - "Consumer: Travel, Hospitality & Mobility"
+        - "Consumer: Gaming Platforms & Ecosystems"
+        - "Consumer: Telecom, ISPs & Smart Home"
+        - "Expansion: B2B SaaS & Developer Tools"
+        - "Expansion: Regional Banks & Credit Unions"
+        - "Expansion: Healthcare & Patient Portals"
+        - "Expansion: Data Brokers & Background Checks"
+        - "Expansion: EdTech & Other Consumer Apps"
+    validations:
+      required: true
+  - type: input
+    id: privacy_url
+    attributes:
+      label: Official Privacy Policy URL
+      placeholder: "https://example.com/privacy"
+    validations:
+      required: true
+  - type: input
+    id: portal_url
+    attributes:
+      label: Known Export / DSAR Portal URL (optional)
+      placeholder: "https://example.com/settings/export"
+  - type: textarea
+    id: lock_in_notes
+    attributes:
+      label: Lock-In & Portability Friction Notes
+      description: What data is locked inside this product, and what did you observe if you tried exporting it? (Do NOT include personal data.)
+      placeholder: "e.g., Export requires emailing privacy@, returns flat PDF after 38 days, or omits attachments."
+    validations:
+      required: true

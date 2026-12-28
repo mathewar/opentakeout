@@ -1,0 +1,118 @@
+{
+  "slug": "outlook-com",
+  "name": "Outlook.com",
+  "parent_company": "Microsoft Corporation",
+  "primary_domain": "outlook.live.com",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://privacy.microsoft.com/en-us/privacystatement",
+    "dsar_portal_url": "https://outlook.live.com/mail/0/options/general/export",
+    "export_portal_name": "Microsoft Privacy Dashboard"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Outlook.com Settings",
+      "General",
+      "Privacy and Data",
+      "Export Mailbox"
+    ],
+    "steps_markdown": [
+      "Sign in at **outlook.live.com**, open **Settings -> General -> Privacy and data**, and click **Export mailbox** to generate a full mailbox archive (takes up to 4 days).",
+      "Export contacts directly as **CSV** from People settings and calendars as **ICS** from Calendar settings.",
+      "For programmatic portability or open-format migration without proprietary PST conversion, connect via **Microsoft Graph Mail API** or standard **IMAP**; account activity logs are separately downloadable at **account.microsoft.com/privacy**."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 96,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "ICS",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Mailbox Messages & Attachments",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Self-service web export delivers a proprietary Microsoft .pst file rather than open MBOX; open JSON and MIME access is available via Microsoft Graph Mail API and IMAP."
+      },
+      {
+        "category_name": "Contacts & Calendar Subscriptions",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "ICS"
+        ],
+        "lookback_limit": null,
+        "notes": "Contacts export instantly as CSV and calendars export as standard iCalendar (.ics)."
+      },
+      {
+        "category_name": "Microsoft Account Activity & Ad Personalization Settings",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Downloadable via Microsoft Privacy Dashboard; ad-interest categories are viewable/toggleable though granular inferred ad-auction segments are partially abstracted."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Microsoft Support: Export mailbox and delete search history in Outlook.com",
+        "url": "https://support.microsoft.com/en-us/office/export-mailbox-and-delete-search-history-in-outlook-com-17f9a39a-5119-457b-ab0c-95ab244351ae"
+      },
+      {
+        "title": "Microsoft Learn: Outlook Mail REST API (Microsoft Graph)",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"
+      },
+      {
+        "title": "Microsoft Privacy Statement",
+        "url": "https://privacy.microsoft.com/en-us/privacystatement"
+      }
+    ]
+  }
+}

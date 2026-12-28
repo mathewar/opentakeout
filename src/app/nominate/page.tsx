@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { serviceRepository } from "@/lib/repository";
+import { getCompanySlug } from "@/lib/companies";
+import {
+  NominateClient,
+  type ExistingProductRef,
+} from "@/components/NominateClient";
+
+export const metadata: Metadata = {
+  title: "Nominate a Product",
+  description:
+    "Nominate a US consumer app, B2B SaaS platform, regional bank, or healthcare portal to be deep-audited and added to the living OpenTakeout Data Portability Index.",
+};
+
+export default function NominatePage() {
+  const existingProducts: ExistingProductRef[] = serviceRepository
+    .getAllServices()
+    .map((entry) => ({
+      slug: entry.record.slug,
+      name: entry.record.name,
+      domain: entry.record.primary_domain,
+      parentCompany: entry.record.parent_company,
+      companySlug: getCompanySlug(entry.record.parent_company),
+      grade: entry.score.grade,
+      score: entry.score.compositeScore,
+    }));
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6 border-b border-[#dfdbd2] pb-6">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0f4c5c]">
+          Community Expansion Intake · Living Index ({existingProducts.length}+ Products)
+        </p>
+        <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#141413] sm:text-4xl">
+          Nominate a Product for Audit
+        </h1>
+        <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#4a4843]">
+          Help expand OpenTakeout beyond our initial consumer baseline into{" "}
+          <strong className="text-[#141413]">
+            B2B SaaS, regional banks, healthcare portals, and long-tail consumer apps
+          </strong>
+          . Every nomination is reviewed publicly in Git with deterministic, source-backed
+          scoring.
+        </p>
+      </div>
+
+      <NominateClient existingProducts={existingProducts} />
+    </div>
+  );
+}

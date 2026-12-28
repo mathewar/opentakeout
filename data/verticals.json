@@ -35,7 +35,7 @@
     "slug": "cloud-photos",
     "name": "Cloud Storage, Docs & Photos",
     "shortName": "Cloud & Photos",
-    "targetCount": 15,
+    "targetCount": 21,
     "description": "Personal cloud drives, photo libraries, email providers, and calendar suites acting as consumers' primary digital archive.",
     "lockInProfile": "Critical storage lock-in: multi-gigabyte original photos/videos, album metadata, EXIF preservation, and folder hierarchies."
   },

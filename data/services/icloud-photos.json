@@ -1,0 +1,119 @@
+{
+  "slug": "icloud-photos",
+  "name": "iCloud Photos",
+  "parent_company": "Apple Inc.",
+  "primary_domain": "icloud.com/photos",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+    "dsar_portal_url": "https://privacy.apple.com/",
+    "export_portal_name": "Apple Data and Privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "privacy.apple.com",
+      "Sign In with Apple Account",
+      "Request a Copy of Your Data (or Transfer a Copy)",
+      "iCloud Photos"
+    ],
+    "steps_markdown": [
+      "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+      "Choose **Request a copy of your data** and select **iCloud Photos** with your preferred archive split size (1 GB to 25 GB).",
+      "Alternatively, select **Transfer a copy of your data** to perform an official **Data Transfer Initiative (DTI)** cloud-to-cloud copy directly into **Google Photos**."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 48,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 7,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "MEDIA_ORIGINAL",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://support.apple.com/en-us/120030"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Original Photos, Videos & Live Photos",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "example_filenames": [
+          "iCloud Photos/Photos/"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports original HEIC/JPEG/RAW photos and MOV/MP4 videos across split ZIP archives up to 25 GB each."
+      },
+      {
+        "category_name": "Album Membership & Photo Metadata Manifests",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "example_filenames": [
+          "iCloud Photos/Photo Details.csv"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes CSV manifests mapping image filenames to album titles, captions, favorite flags, and creation dates."
+      },
+      {
+        "category_name": "On-Device People Recognition & Memories Models",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Face-clustering embeddings and automated Memories curations are computed on-device and are not included in server-side iCloud Photos takeout archives."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "hands_on_tested",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Apple Support: Transfer a copy of your iCloud Photos collection to another service",
+        "url": "https://support.apple.com/en-us/120030"
+      },
+      {
+        "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+        "url": "https://support.apple.com/en-us/102208"
+      },
+      {
+        "title": "Apple Privacy Policy",
+        "url": "https://www.apple.com/legal/privacy/"
+      }
+    ]
+  }
+}

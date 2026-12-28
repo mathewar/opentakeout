@@ -16,6 +16,7 @@ import {
   type UserExportReportRecord,
 } from "@/schema/report";
 import { SITE_CONFIG } from "./config";
+import { buildCompanyRollups, type CompanyRollup } from "./companies";
 
 /**
  * Phase 1 + Phase 2 Data Access Abstraction
@@ -27,6 +28,8 @@ export interface ServiceRepository {
   getAllServices(): CompiledServiceEntry[];
   getServiceBySlug(slug: string): CompiledServiceEntry | undefined;
   getServicesByVertical(vertical: VerticalSlug): CompiledServiceEntry[];
+  getAllCompanies(): CompanyRollup[];
+  getCompanyBySlug(slug: string): CompanyRollup | undefined;
   getVerticals(): VerticalMeta[];
   getVerticalBySlug(slug: VerticalSlug): VerticalMeta | undefined;
   getVerticalBenchmarks(): VerticalBenchmarkSummary[];
@@ -54,6 +57,11 @@ const serviceBySlugMap = new Map<string, CompiledServiceEntry>(
   compiledIndex.services.map((entry) => [entry.record.slug, entry])
 );
 
+const companyRollups = buildCompanyRollups(compiledIndex.services);
+const companyBySlugMap = new Map<string, CompanyRollup>(
+  companyRollups.map((company) => [company.slug, company])
+);
+
 const verticalBySlugMap = new Map<VerticalSlug, VerticalMeta>(
   verticals.map((v) => [v.slug, v])
 );
@@ -73,6 +81,14 @@ export class StaticServiceRepository implements ServiceRepository {
 
   getServicesByVertical(vertical: VerticalSlug): CompiledServiceEntry[] {
     return compiledIndex.services.filter((s) => s.record.vertical === vertical);
+  }
+
+  getAllCompanies(): CompanyRollup[] {
+    return companyRollups;
+  }
+
+  getCompanyBySlug(slug: string): CompanyRollup | undefined {
+    return companyBySlugMap.get(slug);
   }
 
   getVerticals(): VerticalMeta[] {

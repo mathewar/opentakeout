@@ -1,0 +1,120 @@
+{
+  "slug": "icloud-mail",
+  "name": "iCloud Mail",
+  "parent_company": "Apple Inc.",
+  "primary_domain": "icloud.com/mail",
+  "vertical": "cloud-photos",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+    "dsar_portal_url": "https://privacy.apple.com/",
+    "export_portal_name": "Apple Data and Privacy"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "privacy.apple.com",
+      "Sign In with Apple Account",
+      "Request a Copy of Your Data",
+      "iCloud Mail"
+    ],
+    "steps_markdown": [
+      "Sign in at **privacy.apple.com** (Apple's shared Data and Privacy portal) with two-factor authentication.",
+      "Select **Request a copy of your data** and check **iCloud Mail** (plus Contacts/Calendars if desired).",
+      "Download the resulting ZIP archive containing standard **MBOX** mailbox files within 14 days once prepared (typically 2–7 days), or sync via standard **IMAP** with an app-specific password."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 48,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 7,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "MBOX",
+      "CSV",
+      "VCF",
+      "ICS"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "iCloud Mail Messages & Attachments",
+        "status": "included",
+        "file_formats": [
+          "MBOX"
+        ],
+        "example_filenames": [
+          "iCloud Mail/Mail.mbox"
+        ],
+        "lookback_limit": null,
+        "notes": "Complete mailbox messages and MIME attachments exported in standard MBOX format across folders."
+      },
+      {
+        "category_name": "Contacts, Calendars & Mail Rules Metadata",
+        "status": "included",
+        "file_formats": [
+          "VCF",
+          "ICS",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Associated iCloud Contacts (.vcf), Calendars (.ics), and Hide My Email alias lists (.csv) are selectable separately in privacy.apple.com."
+      },
+      {
+        "category_name": "Account Access & Mail Delivery Logs",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Apple does not scan iCloud Mail for advertising profiles; basic account sign-in metadata is included in privacy.apple.com exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Apple Support: Get a copy of the data associated with your Apple Account",
+        "url": "https://support.apple.com/en-us/102208"
+      },
+      {
+        "title": "Apple Support: iCloud Mail server settings (IMAP access)",
+        "url": "https://support.apple.com/en-us/102525"
+      },
+      {
+        "title": "Apple Privacy Policy",
+        "url": "https://www.apple.com/legal/privacy/"
+      }
+    ]
+  }
+}

@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-28-product-unbundling-outlook",
+    "date": "2026-12-28",
+    "service_slug": "gmail",
+    "service_name": "Gmail",
+    "change_type": "policy_clarification",
+    "previous_grade": null,
+    "new_grade": "A",
+    "summary": "Unbundled umbrella suites into individual products across Google (Gmail, Google Drive, Google Photos), Apple (iCloud Photos, iCloud Drive, iCloud Mail), and Proton (Proton Drive, Proton Mail), added Outlook.com for Big Tech email parity, and launched dedicated Company Profile rollups.",
+    "impact_points": null,
+    "source_url": "https://takeout.google.com/"
+  },
+  {
     "id": "2026-12-27-hertz-cppa-enforcement",
     "date": "2026-12-27",
     "service_slug": "hertz",
@@ -158,24 +170,24 @@
   {
     "id": "2026-12-opentakeout-baseline",
     "date": "2026-12-15",
-    "service_slug": "google-takeout",
-    "service_name": "Google Takeout (Drive, Photos, Gmail)",
+    "service_slug": "google-photos",
+    "service_name": "Google Photos",
     "change_type": "initial_audit",
     "previous_grade": null,
     "new_grade": "A",
-    "summary": "Initial Top 200 baseline audit: Google Takeout combines granular product selection, scheduled exports, open formats (MBOX/JSON/CSV/original media), and OAuth Data Portability API support.",
+    "summary": "Initial baseline audit: Google Photos exports original media and JSON sidecars via Google Takeout, supports Data Portability API, and offers direct DTI transfer to iCloud Photos (unbundled from the former Google Takeout suite into separate Gmail, Google Drive, and Google Photos product scorecards on Dec 28, 2026).",
     "impact_points": null,
     "source_url": "https://takeout.google.com/"
   },
   {
     "id": "2026-12-apple-dti-transfer",
     "date": "2026-12-10",
-    "service_slug": "apple-icloud",
-    "service_name": "Apple iCloud & Data and Privacy",
+    "service_slug": "icloud-photos",
+    "service_name": "iCloud Photos",
     "change_type": "upgrade",
     "previous_grade": "B",
     "new_grade": "A",
-    "summary": "Expanded Data Transfer Initiative (DTI) direct service-to-service transfer support for iCloud Photos and Apple Music playlists alongside structured ZIP archives.",
+    "summary": "Expanded Data Transfer Initiative (DTI) direct service-to-service transfer support for iCloud Photos alongside Apple Data and Privacy ZIP archives (unbundled from the former Apple iCloud suite into iCloud Photos, iCloud Drive, and iCloud Mail on Dec 28, 2026).",
     "impact_points": 3,
     "source_url": "https://privacy.apple.com/"
   },
