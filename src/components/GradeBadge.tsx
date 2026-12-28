@@ -1,5 +1,6 @@
 import type { Grade } from "@/schema/score";
 import { cn } from "@/lib/cn";
+import { ServiceIcon } from "./ServiceIcon";
 
 export const GRADE_STYLES: Record<
   Grade,
@@ -139,35 +140,12 @@ export function GradeBadge({
 
 export function ServiceMonogram({
   name,
+  domain,
   size = "md",
 }: {
   name: string;
+  domain?: string;
   size?: "sm" | "md" | "lg";
 }) {
-  const initials = name
-    .replace(/[^a-zA-Z0-9\s]/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
-
-  const sizeClass =
-    size === "lg"
-      ? "h-12 w-12 text-base"
-      : size === "sm"
-        ? "h-7 w-7 text-[11px]"
-        : "h-9 w-9 text-xs";
-
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-sm border border-[#dfdbd2] bg-[#f1efe9] font-mono font-bold text-[#141413]",
-        sizeClass
-      )}
-    >
-      {initials || name.slice(0, 2).toUpperCase()}
-    </span>
-  );
+  return <ServiceIcon name={name} domain={domain} size={size} />;
 }

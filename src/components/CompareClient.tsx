@@ -262,7 +262,11 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
                     <th key={entry.record.slug} className="min-w-[200px] px-4 py-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-start gap-2.5">
-                          <ServiceMonogram name={entry.record.name} size="sm" />
+                          <ServiceMonogram
+                            name={entry.record.name}
+                            domain={entry.record.primary_domain}
+                            size="sm"
+                          />
                           <div>
                             <Link
                               href={`/service/${entry.record.slug}`}

@@ -89,7 +89,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
       <section className="rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="flex items-start gap-4">
-            <ServiceMonogram name={company.shortName} size="lg" />
+            <ServiceMonogram
+              name={company.shortName}
+              domain={company.primaryDomain}
+              size="lg"
+            />
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0f4c5c]">
                 <Building2 className="h-3.5 w-3.5" />
@@ -264,7 +268,11 @@ export default async function CompanyProfilePage({ params }: PageProps) {
                   <tr key={record.slug} className="hover:bg-[#faf8f3]">
                     <td className="px-4 py-3.5">
                       <div className="flex items-start gap-2.5">
-                        <ServiceMonogram name={record.name} size="sm" />
+                        <ServiceMonogram
+                          name={record.name}
+                          domain={record.primary_domain}
+                          size="sm"
+                        />
                         <div>
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Link

@@ -67,7 +67,11 @@ export default function CompaniesDirectoryPage() {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <ServiceMonogram name={company.shortName} size="md" />
+                    <ServiceMonogram
+                      name={company.shortName}
+                      domain={company.primaryDomain}
+                      size="md"
+                    />
                     <div>
                       <Link
                         href={`/company/${company.slug}`}
