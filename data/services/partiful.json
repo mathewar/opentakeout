@@ -1,0 +1,112 @@
+{
+  "slug": "partiful",
+  "name": "Partiful",
+  "parent_company": "Partiful, Inc.",
+  "primary_domain": "partiful.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://partiful.com/privacy",
+    "dsar_portal_url": "https://help.partiful.com/en-us/collections/19666540-privacy-security",
+    "export_portal_name": "Partiful Host CSV Export & Privacy Support"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Host Event Page -> Guest List -> EXPORT CSV (Per-Event)",
+      "help.partiful.com -> Privacy & Security (Full Account Request)"
+    ],
+    "steps_markdown": [
+      "For **events you host**, open the event's **Guest List** and click **EXPORT CSV** in the top-right corner to immediately download guest names, RSVP statuses, dates, questionnaire responses, plus-ones, check-in times, and ticket revenue.",
+      "For a **full personal account archive** (your Party Graph of friends-of-friends, past RSVPs across other hosts' events, comments, and uploaded party photos), Partiful does not offer a one-click self-service Takeout button.",
+      "Contact Partiful privacy support through `help.partiful.com` / `partiful.com/privacy` to request a complete copy of your personal account records."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 336,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "DIRECT_FILE",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "Hosted Event Guest Lists, Questionnaire Answers & Ticket Revenue",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Hosts get instant per-event EXPORT CSV covering guest names, RSVP statuses, timestamps, invited-by attribution, plus-ones, questionnaire responses, and ticket/refund revenue."
+      },
+      {
+        "category_name": "Personal Attendance History, Comments & Uploaded Party Photos",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "No one-click bulk download for an attendee's full multi-event RSVP history or shared party photo albums; requires manual privacy request."
+      },
+      {
+        "category_name": "Party Graph (Mutual Friends & Event Co-Attendance Network)",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Partiful limits phone-contact storage to invited contacts and does not sell user data, but provides no self-service social-graph portability export."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Partiful Help Center: What info can I export? (CSV Guest List & Ticketing)",
+        "url": "https://help.partiful.com/en-us/articles/18518878-what-info-can-i-export"
+      },
+      {
+        "title": "Partiful Help Center: What is Partiful's data privacy philosophy?",
+        "url": "https://help.partiful.com/en-us/articles/15525650-what-is-partiful-s-data-privacy-philosophy"
+      },
+      {
+        "title": "Partiful Help Center: Privacy & Security Collection",
+        "url": "https://help.partiful.com/en-us/collections/19666540-privacy-security"
+      }
+    ]
+  }
+}

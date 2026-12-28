@@ -1,16 +1,31 @@
 [
   {
+    "slug": "equinox",
+    "productName": "Equinox",
+    "parentCompany": "Equinox Media LLC",
+    "domain": "equinox.com",
+    "sector": "Consumer: Fitness, Wearables & Consumer Health",
+    "privacyPolicyUrl": "https://www.equinoxplus.com/privacy",
+    "exportPortalUrl": "https://www.equinox.com/privacyrequest",
+    "lockInNotes": "Luxury fitness club and EQX+ app collecting club check-ins, personal training notes, Equifit assessments, body/facial biometric scans, and synced Apple Health/Oura/Garmin metrics.",
+    "githubIssueNumber": 7,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/7",
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
+  },
+  {
     "slug": "locket-widget",
     "productName": "Locket Widget",
     "parentCompany": "Locket Labs, Inc.",
     "domain": "locket.com",
     "sector": "Consumer: Social Networks, Dating & Messaging",
     "privacyPolicyUrl": "https://locket.camera/privacy",
-    "exportPortalUrl": "https://help.locket.com/en/",
-    "lockInNotes": "Puts live photos from close friends directly onto teens' and Gen-Z users' phone lock-screen / home-screen wallpapers. Holds years of intimate photos, captions, reactions, and friend histories with no clear one-click bulk archive download documented.",
+    "exportPortalUrl": "https://help.locket.com/en/articles/14291054-can-i-download-or-request-a-copy-of-my-data",
+    "lockInNotes": "Puts live photos from close friends directly onto phone lock-screen wallpapers. Deep audit confirmed an in-app self-service archive request emailed within 48 hours.",
     "githubIssueNumber": 8,
     "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/8",
-    "nominatedDate": "2026-12-28"
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
   },
   {
     "slug": "partiful",
@@ -18,25 +33,27 @@
     "parentCompany": "Partiful, Inc.",
     "domain": "partiful.com",
     "sector": "Consumer: Social Networks, Dating & Messaging",
-    "privacyPolicyUrl": "https://help.partiful.com/en-us/collections/19666540-privacy-security",
-    "exportPortalUrl": "",
-    "lockInNotes": "Rapidly growing US social events and RSVP platform holding users' Party Graph (friends-of-friends connections), past event histories, guest lists, uploaded photo albums, and SMS blast logs.",
+    "privacyPolicyUrl": "https://partiful.com/privacy",
+    "exportPortalUrl": "https://help.partiful.com/en-us/collections/19666540-privacy-security",
+    "lockInNotes": "Social events and RSVP platform with one-click per-event EXPORT CSV for hosts, but no unified personal archive for attendees' Party Graph or photo albums.",
     "githubIssueNumber": 9,
     "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/9",
-    "nominatedDate": "2026-12-28"
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
   },
   {
     "slug": "beli",
     "productName": "Beli",
     "parentCompany": "Beli Technologies, Inc.",
     "domain": "beliapp.com",
-    "sector": "Expansion: EdTech & Other Consumer Apps",
+    "sector": "Consumer: Travel, Hospitality & Mobility",
     "privacyPolicyUrl": "https://beliapp.com/app-privacy-policy",
     "exportPortalUrl": "",
-    "lockInNotes": "Breakout social restaurant-ranking app where diners accumulate hundreds or thousands of pairwise-ranked restaurant lists, personal dining notes, photos, and saved want-to-try maps with high list lock-in.",
+    "lockInNotes": "Social restaurant-ranking app holding multi-year pairwise restaurant lists, notes, and food photos with no self-service CSV/JSON download and email-only requests.",
     "githubIssueNumber": 10,
     "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/10",
-    "nominatedDate": "2026-12-28"
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
   },
   {
     "slug": "suno",
@@ -45,11 +62,12 @@
     "domain": "suno.com",
     "sector": "Consumer: AI Assistants & Productivity",
     "privacyPolicyUrl": "https://suno.com/privacy",
-    "exportPortalUrl": "https://help.suno.com/",
-    "lockInNotes": "Fast-growing generative AI music platform storing user-authored lyrics, prompts, generated song libraries, playlists, and audio stems—key test of bulk audio & metadata portability.",
+    "exportPortalUrl": "https://help.suno.com/en/articles/2409921",
+    "lockInNotes": "Generative AI music platform offering multi-song ZIP downloads (MP3/WAV) and Studio WAV/MIDI exports, with full prompt/chat history via Privacy Center.",
     "githubIssueNumber": 11,
     "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/11",
-    "nominatedDate": "2026-12-28"
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
   },
   {
     "slug": "cursor",
@@ -59,9 +77,10 @@
     "sector": "Expansion: B2B SaaS & Developer Tools",
     "privacyPolicyUrl": "https://cursor.com/privacy",
     "exportPortalUrl": "https://trust.cursor.com/",
-    "lockInNotes": "Skyrocketing AI code editor accumulating multi-project Agent/Composer chat histories, prompt logs, custom rules/memories, and usage records—flagship test case for B2B SaaS & Developer Tools expansion.",
+    "lockInNotes": "AI code editor keeping source code and .cursor/rules locally on disk with zero-retention Privacy Mode, while Agent chat histories sit in local SQLite without a one-click archive button.",
     "githubIssueNumber": 12,
     "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/12",
-    "nominatedDate": "2026-12-28"
+    "nominatedDate": "2026-12-28",
+    "status": "shipped"
   }
 ]

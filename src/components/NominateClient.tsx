@@ -39,6 +39,7 @@ export interface SeededNomination {
   githubIssueNumber: number;
   githubIssueUrl: string;
   nominatedDate: string;
+  status?: "queued" | "shipped";
 }
 
 interface NominateClientProps {
@@ -193,16 +194,40 @@ export function NominateClient({
     }
   }
 
+  const existingBySlug = useMemo(() => {
+    const map = new Map<string, ExistingProductRef>();
+    for (const p of existingProducts) {
+      map.set(p.slug, p);
+    }
+    return map;
+  }, [existingProducts]);
+
+  const queuedNominations = useMemo(
+    () =>
+      seededNominations.filter(
+        (nom) => nom.status !== "shipped" && !existingBySlug.has(nom.slug)
+      ),
+    [seededNominations, existingBySlug]
+  );
+
+  const shippedNominations = useMemo(
+    () =>
+      seededNominations.filter(
+        (nom) => nom.status === "shipped" || existingBySlug.has(nom.slug)
+      ),
+    [seededNominations, existingBySlug]
+  );
+
   return (
     <div className="space-y-8">
-      {/* Seeded Rising-App Nominations Queue */}
-      {seededNominations.length > 0 && (
+      {/* Open Nomination Queue */}
+      {queuedNominations.length > 0 && (
         <section className="rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
           <div className="flex flex-col justify-between gap-2 border-b border-[#ece8df] pb-4 sm:flex-row sm:items-end">
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0f4c5c]">
                 <Flame className="h-3.5 w-3.5" />
-                <span>Open Nomination Queue ({seededNominations.length})</span>
+                <span>Open Nomination Queue ({queuedNominations.length})</span>
               </div>
               <h2 className="mt-1 font-serif text-xl font-bold text-[#141413]">
                 Rising Apps Currently Queued for Deep Audit
@@ -216,7 +241,7 @@ export function NominateClient({
           </div>
 
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {seededNominations.map((nom) => (
+            {queuedNominations.map((nom) => (
               <div
                 key={nom.slug}
                 className="flex flex-col justify-between rounded-sm border border-[#ece8df] bg-[#faf9f6] p-4"
@@ -271,6 +296,81 @@ export function NominateClient({
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Recently Audited from Community Nominations */}
+      {shippedNominations.length > 0 && (
+        <section className="rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
+          <div className="flex flex-col justify-between gap-2 border-b border-[#ece8df] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#146c43]">
+                <Check className="h-3.5 w-3.5" />
+                <span>
+                  Recently Audited from Community Nominations ({shippedNominations.length})
+                </span>
+              </div>
+              <h2 className="mt-1 font-serif text-xl font-bold text-[#141413]">
+                Nominated by Readers — Now Live in the Index
+              </h2>
+              <p className="mt-1 text-xs text-[#57534e]">
+                Every nomination below was deep-audited and added to OpenTakeout. Use the
+                form below to nominate the next product we should audit.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {shippedNominations.map((nom) => {
+              const indexed = existingBySlug.get(nom.slug);
+              return (
+                <Link
+                  key={nom.slug}
+                  href={`/service/${nom.slug}`}
+                  className="group flex flex-col justify-between rounded-sm border border-[#ece8df] bg-[#faf9f6] p-4 transition-colors hover:border-[#0f4c5c] hover:bg-white"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <ServiceMonogram
+                          name={nom.productName}
+                          domain={nom.domain}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <div className="font-semibold text-[#141413] group-hover:text-[#0f4c5c]">
+                            {nom.productName}
+                          </div>
+                          <div className="truncate text-[11px] text-[#6e6a62]">
+                            {nom.parentCompany}
+                          </div>
+                        </div>
+                      </div>
+                      {indexed && (
+                        <GradeBadge
+                          grade={indexed.grade}
+                          score={indexed.score}
+                          size="sm"
+                        />
+                      )}
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#57534e]">
+                      {nom.lockInNotes}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-[#ece8df] pt-2.5 font-mono text-[11px]">
+                    <span className="text-[#6e6a62]">
+                      Issue #{nom.githubIssueNumber} · Audited
+                    </span>
+                    <span className="font-semibold text-[#0f4c5c] group-hover:underline">
+                      View Scorecard →
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}

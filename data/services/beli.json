@@ -1,0 +1,109 @@
+{
+  "slug": "beli",
+  "name": "Beli",
+  "parent_company": "Beli Technologies, Inc.",
+  "primary_domain": "beliapp.com",
+  "vertical": "travel-mobility",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://beliapp.com/app-privacy-policy",
+    "dsar_portal_url": null,
+    "export_portal_name": "Manual Email Request (support@beliapp.com)"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "beliapp.com/app-privacy-policy",
+      "Email support@beliapp.com (No Self-Service Export Button)"
+    ],
+    "steps_markdown": [
+      "Beli does **not** offer an in-app or web self-service CSV/JSON export for your ranked restaurant lists, want-to-try bookmarks, dining notes, or uploaded food photos.",
+      "To request a copy of your personal data, email **support@beliapp.com** directly and ask for a machine-readable export of your profile, visited/want-to-try lists, pairwise rankings, notes, and photos.",
+      "Note: Beli's published App Privacy Policy documents a formal data-portability right only inside its **Notice to European Users** (EEA/UK GDPR via `support@beliapp.com` or DataRep), with no dedicated US/CCPA DSAR portal."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Ranked Restaurant Lists, Want-to-Try Bookmarks, Notes & Food Photos",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Diners often invest years ranking hundreds of restaurants, labeling dishes, and logging notes, but Beli provides no self-service CSV/JSON download tool—requiring manual email fulfillment."
+      },
+      {
+        "category_name": "Social Follower Graph, Leaderboards & Dietary Preferences",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Profile data including followed accounts, home city, dietary restrictions, and linked Google Calendar metadata is collected under Beli's Privacy Policy without a documented export schema."
+      },
+      {
+        "category_name": "Derived Taste Profiles, Interest-Based Ad Data & Behavioral Analytics",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Privacy Policy discloses collecting derived taste/interest profiles and sharing online activity with third-party advertising partners, with no user export path."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": false,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CA_RESIDENTS_ONLY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Beli Technologies, Inc. App Privacy Policy",
+        "url": "https://beliapp.com/app-privacy-policy"
+      },
+      {
+        "title": "Beli App Cookie Notice",
+        "url": "https://beliapp.com/app-cookie-use"
+      }
+    ]
+  }
+}
