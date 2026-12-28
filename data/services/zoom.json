@@ -11,96 +11,93 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://explore.zoom.us/en/privacy/",
-    "dsar_portal_url": "https://zoom.us/privacy"
+    "privacy_policy_url": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+    "dsar_portal_url": "https://zoom.us/profile"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Zoom Web Portal (zoom.us)",
+      "Personal -> Profile / Privacy",
+      "Data Subject Access Request"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Zoom footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Sign in to the **Zoom Web Portal** and open the Privacy section (or follow the Data Subject Rights link in Zoom's Privacy Statement) to submit a self-service DSAR export.",
+      "Cloud recordings, meeting transcripts, and chat logs can also be downloaded individually from **Recordings & Transcripts**.",
+      "Note that if your Zoom account is managed by an employer or school, Zoom directs data requests to the Organization Account Administrator."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
-    "supports_selective_categories": false
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
+      "JSON",
       "CSV",
-      "PDF"
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.zoom.us/docs/api/"
   },
   "completeness": {
-    "layer_a_provided_content": "partial",
+    "layer_a_provided_content": "full",
     "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Meeting Metadata, Cloud Recordings & Chat Logs",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Profile & Meeting Metadata",
         "status": "included",
         "file_formats": [
-          "CSV",
-          "PDF"
+          "JSON",
+          "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Self-service DSAR documented in Zoom Privacy Statement for individual accounts."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Cloud Recordings & Transcripts",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Downloadable from Zoom Web Portal or via Zoom API."
+      },
+      {
+        "category_name": "AI Companion & Diagnostic Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Zoom Privacy Policy & Rights Disclosure",
-        "url": "https://explore.zoom.us/en/privacy/"
+        "title": "Zoom Privacy Statement (Self-Service DSAR & Privacy Rights)",
+        "url": "https://www.zoom.com/en/trust/privacy/privacy-statement/"
       }
     ]
   }

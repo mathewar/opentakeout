@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.figma.com/legal/privacy/",
-    "dsar_portal_url": "https://www.figma.com/legal/privacy/"
+    "dsar_portal_url": "https://help.figma.com/hc/en-us/articles/360041060434-Exercising-your-Data-Subject-Rights"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "File Menu",
+      "Save local copy (.fig)",
+      "Account Settings -> Privacy (DSAR)"
     ],
     "steps_markdown": [
-      "Sign in to your Figma account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "To export editable design files immediately, open any design file and select **Main Menu -> File -> Save local copy** (`.fig`) or export assets as SVG/PNG/PDF.",
+      "Developers can query file trees, comments, and component metadata via the official **Figma REST API**.",
+      "To request a personal account data archive under CCPA/CPRA, use Figma's embedded self-service Data Subject Rights workflow documented in the Help Center."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,54 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "MEDIA_ORIGINAL",
+      "PDF"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://www.figma.com/developers/api"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Design Files (.fig), Vector Exports & REST API Access",
+        "category_name": "Design Files & Vector Assets",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Local .fig copies and asset exports are instant; REST API exposes structured JSON node trees."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Profile & DSR Personal Data Export",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Self-service Data Subject Rights tools embedded in Figma account settings."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "category_name": "Product Analytics & Inferred Signals",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +88,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Figma Privacy Policy & Rights Disclosure",
-        "url": "https://www.figma.com/legal/privacy/"
+        "title": "Figma Help — Exercising Your Data Subject Rights",
+        "url": "https://help.figma.com/hc/en-us/articles/360041060434-Exercising-your-Data-Subject-Rights"
+      },
+      {
+        "title": "Figma Help — Export Static Designs & .fig Copies",
+        "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma"
       }
     ]
   }

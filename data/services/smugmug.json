@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.smugmug.com/about/privacy",
-    "dsar_portal_url": "https://www.smugmug.com/about/privacy"
+    "privacy_policy_url": "https://www.smugmughelp.com/hc/en-us/articles/18212288553620-Available-privacy-options",
+    "dsar_portal_url": "https://www.smugmughelp.com/hc/en-us/categories/18212092396564-Privacy-and-Security"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "SmugMug Organizer",
+      "Select Gallery -> Download All",
+      "SmugMug API v2"
     ],
     "steps_markdown": [
-      "Sign in to your SmugMug account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open the **SmugMug Organizer**, select any gallery, and trigger **Download All** to compile a ZIP archive of original-resolution photos and videos.",
+      "For bulk automated export across many galleries, use the documented **SmugMug API v2**.",
+      "For CCPA personal account data disclosures beyond gallery media, contact SmugMug Support via the Privacy & Security center."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,51 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "MEDIA_ORIGINAL",
+      "JSON"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://api.smugmug.com/api/v2/doc"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Original Galleries, RAW Media & API Export",
+        "category_name": "Original-Resolution Photos, RAWs & Videos",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Gallery ZIP downloads preserve original files; API v2 enables full automated backups."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Gallery Metadata, Captions & Print Orders",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Marketing & Analytics Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +85,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "SmugMug Privacy Policy & Rights Disclosure",
-        "url": "https://www.smugmug.com/about/privacy"
+        "title": "SmugMug Support — Privacy and Security",
+        "url": "https://www.smugmughelp.com/hc/en-us/categories/18212092396564-Privacy-and-Security"
+      },
+      {
+        "title": "SmugMug Support — Available Privacy Options",
+        "url": "https://www.smugmughelp.com/hc/en-us/articles/18212288553620-Available-privacy-options"
       }
     ]
   }

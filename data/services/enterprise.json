@@ -11,30 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.enterprise.com/en/privacy-policy.html",
-    "dsar_portal_url": "https://www.enterprise.com/en/privacy-policy.html"
+    "privacy_policy_url": "https://www.enterprisemobility.com/en_us/privacy/privacy-policies/global-consumer-privacy-policy.html",
+    "dsar_portal_url": "https://www.enterprisemobility.com/en_us/privacy.html"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Policy",
-      "Contact Privacy Team / Web Ticket"
+      "Enterprise Mobility Privacy Center (enterprisemobility.com/en_us/privacy.html)",
+      "Global Consumer Privacy Portal",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Submit a manual CCPA Right to Know request via Enterprise Rent-A-Car's privacy contact form or privacy email.",
-      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+      "Visit the **Enterprise Mobility Privacy Center** (`enterprisemobility.com/en_us/privacy.html`) covering Enterprise Rent-A-Car, National, and Alamo.",
+      "Submit an Access / Right to Know request through the **Global Consumer Privacy Portal** (no self-service rental-history CSV export exists).",
+      "Enterprise may require government ID / driver's license verification for sensitive rental and telematics records, with a 45-day ceiling."
     ],
-    "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "verification_method": "gov_id_required",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "statutory_limit_31_to_45d",
-    "typical_hours_min": 744,
+    "typical_hours_min": 720,
     "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -53,51 +55,45 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Rental Contracts, Receipts & Loyalty Profile",
+        "category_name": "Rental Agreements, Receipts & Enterprise Plus Profile",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Connected-Vehicle Telematics & Risk Scoring",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
     "PDF_FLAT_DUMP",
+    "GOV_ID_REQUIRED",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Enterprise Rent-A-Car Privacy Policy & Rights Disclosure",
-        "url": "https://www.enterprise.com/en/privacy-policy.html"
+        "title": "Enterprise Mobility Global Consumer Privacy Policy (Updated Jul 2026)",
+        "url": "https://www.enterprisemobility.com/en_us/privacy/privacy-policies/global-consumer-privacy-policy.html"
+      },
+      {
+        "title": "Enterprise Mobility Privacy Center",
+        "url": "https://www.enterprisemobility.com/en_us/privacy.html"
       }
     ]
   }

@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://telegram.org/privacy",
-    "dsar_portal_url": "https://telegram.org/blog/export-and-more"
+    "dsar_portal_url": "https://core.telegram.org/import-export"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Telegram Desktop App (Required)",
+      "Settings -> Advanced",
+      "Export Telegram data"
     ],
     "steps_markdown": [
-      "Sign in to your Telegram account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open **Telegram Desktop** (bulk export is desktop-only, not available on mobile or web) and go to **Settings -> Advanced -> Export Telegram data**.",
+      "Choose selective categories (personal chats, groups, channels, contacts, media types, size limits) and pick **Machine-readable JSON** or **Human-readable HTML**.",
+      "Note: Telegram enforces a mandatory **24-hour security hold** after initiating a new export request on a newly signed-in device before downloading begins."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,47 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://core.telegram.org/import-export"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Desktop Chat Export (JSON/HTML), Contacts & Media",
+        "category_name": "Cloud Chats, Channels, Contacts & Saved Media",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Publicly documented Telegram Data Export JSON schema in core.telegram.org/import-export."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
+        "category_name": "Secret Chats (Device-Local E2EE)",
+        "status": "excluded",
+        "file_formats": [],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "End-to-end encrypted Secret Chats are stored only on device and excluded from cloud export."
       }
     ]
   },
@@ -93,12 +83,16 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Telegram Privacy Policy & Rights Disclosure",
-        "url": "https://telegram.org/privacy"
+        "title": "Telegram Data Export Schema Documentation",
+        "url": "https://core.telegram.org/import-export"
+      },
+      {
+        "title": "Telegram Chat Export Tool Announcement",
+        "url": "https://telegram.org/blog/export-and-more"
       }
     ]
   }

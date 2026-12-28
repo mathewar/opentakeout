@@ -11,35 +11,38 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.take2games.com/privacy/",
-    "dsar_portal_url": "https://www.take2games.com/privacy/"
+    "privacy_policy_url": "https://www.rockstargames.com/privacy/",
+    "dsar_portal_url": "https://support.rockstargames.com/categories/200013106"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Policy",
-      "Contact Privacy Team / Web Ticket"
+      "Rockstar Games Support",
+      "Rockstar Games Account",
+      "Data Request / Privacy Rights"
     ],
     "steps_markdown": [
-      "Submit a manual CCPA Right to Know request via Rockstar Games's privacy contact form or privacy email.",
-      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+      "Open **Rockstar Games Support** or the **Take-Two Privacy Policy** (`rockstargames.com/privacy/`) and submit a **Data Request**.",
+      "Authenticate your Rockstar Games account email and follow secondary verification instructions.",
+      "Take-Two's March 2026 Privacy Policy explicitly discloses collection of **Profile Inferences** and ad-sharing disclosures with statutory 45-day fulfillment."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "statutory_limit_31_to_45d",
-    "typical_hours_min": 744,
-    "typical_hours_max": 1080,
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "JSON",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -49,55 +52,44 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "excluded",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Social Club Profile, Crew Stats & Purchases",
-        "status": "partial",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Rockstar Account Profile, Purchases & Online Stats",
         "status": "included",
         "file_formats": [
+          "JSON",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Fulfilled via manual Rockstar Support / Take-Two DSAR ticket."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Profile Inferences & Ad Segments",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Disclosed as collected in Take-Two's March 2026 Privacy Policy, but not exported in raw self-service format."
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Rockstar Games Privacy Policy & Rights Disclosure",
-        "url": "https://www.take2games.com/privacy/"
+        "title": "Rockstar Games / Take-Two Privacy Policy (Updated Mar 2026)",
+        "url": "https://www.rockstargames.com/privacy/"
       }
     ]
   }

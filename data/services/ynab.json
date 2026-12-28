@@ -12,18 +12,18 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.ynab.com/privacy-policy",
-    "dsar_portal_url": "https://support.ynab.com/en_us/how-to-export-budget-data-Sy_Cou9C9"
+    "dsar_portal_url": "https://app.ynab.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "YNAB Web App",
+      "Plan / Budget Name Menu",
+      "Export Plan (ZIP of CSVs)"
     ],
     "steps_markdown": [
-      "Sign in to your YNAB (You Need A Budget) account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to the YNAB web app (`app.ynab.com`), click your **Plan / Budget Name** in the top-left corner, and choose **Export Plan** for an instant ZIP archive of structured CSV files.",
+      "For programmatic or live portability, authenticate via the official **YNAB REST JSON API** (`api.ynab.com`, OAuth2 or Personal Access Token) or the official **YNAB MCP Server** (`api.ynab.com/mcp`)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +32,46 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_hours_min": 0.01,
+    "typical_hours_max": 0.05,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://support.ynab.com/en_us/the-ynab-api-an-overview-BJMgQ3zAq"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Complete Budget & Transaction Registers (CSV + OAuth API)",
+        "category_name": "Complete Transaction Register & Plan Allocations",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Instant ZIP export includes full transaction register and monthly budget plan CSVs; zero lookback cap."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Accounts, Categories, Payees, Targets & Scheduled Transactions",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Fully accessible via documented HTTPS REST JSON API and official YNAB MCP server."
       }
     ]
   },
@@ -93,11 +82,19 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "YNAB (You Need A Budget) Privacy Policy & Rights Disclosure",
+        "title": "YNAB Support — The YNAB REST JSON API Overview",
+        "url": "https://support.ynab.com/en_us/the-ynab-api-an-overview-BJMgQ3zAq"
+      },
+      {
+        "title": "YNAB Support — YNAB's Official MCP Server",
+        "url": "https://support.ynab.com/en_us/mcp-S1wvNaXAMe"
+      },
+      {
+        "title": "YNAB Privacy Policy",
         "url": "https://www.ynab.com/privacy-policy"
       }
     ]

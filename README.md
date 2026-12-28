@@ -28,15 +28,20 @@ npm run dev             # Launch local dev server
 | `npm run lint` | Runs `tsc --noEmit` and ESLint |
 | `npm run build` | Validates, compiles index, and builds the static Next.js production site + OG routes |
 
-## Deploying on Vercel (Backed by GitHub)
+## Auto-Deploying on Vercel (Backed by GitHub)
 
-1. Push this repository to GitHub (CI automatically runs `.github/workflows/ci.yml` on every push and PR).
-2. Import the GitHub repository in **Vercel** (`Framework Preset: Next.js`).
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmathewar%2Fopentakeout&project-name=opentakeout&repository-name=opentakeout&env=NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_GITHUB_REPO_URL,NEXT_PUBLIC_ENABLE_USER_REPORTS&envDefaults=%7B%22NEXT_PUBLIC_GITHUB_REPO_URL%22%3A%22https%3A%2F%2Fgithub.com%2Fmathewar%2Fopentakeout%22%2C%22NEXT_PUBLIC_ENABLE_USER_REPORTS%22%3A%22false%22%7D)
+
+For automatic continuous deployment directly from `mathewar/opentakeout`:
+
+1. Visit **[vercel.com/new](https://vercel.com/new)** and connect your GitHub account.
+2. Click **Import** next to **`mathewar/opentakeout`** (`Framework Preset: Next.js` and `vercel.json` are detected automatically; `npm run build` automatically runs `prebuild` → `validate:data` + `compile:index` before `next build`).
 3. Configure optional environment variables (see `.env.example`):
-   - `NEXT_PUBLIC_SITE_URL` — Your production domain (e.g. `https://opentakeout.org`)
-   - `NEXT_PUBLIC_GITHUB_REPO_URL` — Your GitHub repository URL (powers *"Suggest Policy Update (GitHub PR)"* links)
+   - `NEXT_PUBLIC_SITE_URL` — Your production domain (e.g. `https://opentakeout.vercel.app` or `https://opentakeout.org`)
+   - `NEXT_PUBLIC_GITHUB_REPO_URL` — `https://github.com/mathewar/opentakeout` (powers *"Suggest Policy Update (GitHub PR)"* links)
    - `NEXT_PUBLIC_ENABLE_USER_REPORTS=false` — Keep `false` for Phase 1 static mode.
-4. `vercel.json` automatically configures CORS and edge caching headers for `/api/v1/*` and `/api/og/*`.
+4. Click **Deploy**. Going forward, every push/merge to `main` auto-deploys to **Production**, and every Pull Request receives a live **Preview Deployment** alongside GitHub Actions CI (`.github/workflows/ci.yml`).
+5. `vercel.json` automatically configures `npm ci`, CORS, and edge caching headers for `/api/v1/*` and `/api/og/*`.
 
 ## Enabling Phase 2 Crowdsourced User Ratings
 

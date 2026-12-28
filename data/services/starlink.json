@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.starlink.com/legal/documents/DOC-1020-91087-64",
-    "dsar_portal_url": "https://www.starlink.com/account/home"
+    "privacy_policy_url": "https://starlink.com/privacy",
+    "dsar_portal_url": "https://www.starlink.com/legal/documents/DOC-1008-22119-60"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Email privacy@spacex.com (per Global Privacy Policy)",
+      "Verify Starlink Account Ownership",
+      "Wait for Manual Fulfillment"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Starlink footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Starlink's Global Privacy Policy explicitly directs users to **email `privacy@spacex.com`** to exercise data access and portability rights (no self-service takeout portal exists inside `starlink.com`).",
+      "Provide account verification details as requested by SpaceX privacy personnel.",
+      "Billing invoices can be downloaded individually as PDFs from the Starlink billing dashboard, while full CCPA reports follow the 45-day statutory window."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -55,52 +56,43 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Hardware Orders, Service Locations & Billing Invoices",
+        "category_name": "Subscriber Profile, Service Address, Hardware IDs & Billing",
         "status": "partial",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Requires manual email request to privacy@spacex.com."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Dish Telemetry & Network Diagnostics",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Starlink Privacy Policy & Rights Disclosure",
-        "url": "https://www.starlink.com/legal/documents/DOC-1020-91087-64"
+        "title": "Starlink Global Privacy Policy (Updated Jan 2026)",
+        "url": "https://starlink.com/privacy"
+      },
+      {
+        "title": "Starlink US State Privacy Notice (DOC-1008-22119-60)",
+        "url": "https://www.starlink.com/legal/documents/DOC-1008-22119-60"
       }
     ]
   }

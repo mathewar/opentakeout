@@ -11,75 +11,63 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.mercari.com/us/help_center/topics/account/policies/privacy/",
-    "dsar_portal_url": "https://www.mercari.com/us/help_center/topics/account/policies/privacy/"
+    "privacy_policy_url": "https://www.mercari.com/us/help_center/topics/account/policies/mercari-privacy-policy/",
+    "dsar_portal_url": "https://www.mercari.com/us/help_center/article/513/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Center",
-      "Data Access Request",
-      "Identity Document Verification"
+      "Mercari Help Center -> How to Access Your Data (Article 513)",
+      "Submit Personal Data Request Form",
+      "Account Verification"
     ],
     "steps_markdown": [
-      "Submit a data access request through Mercari's privacy portal.",
-      "Complete third-party identity verification (government photo ID upload requested for account verification)."
+      "Follow **Mercari Help Center — How to access your data** (`mercari.com/us/help_center/article/513/`) to submit a formal personal information access request.",
+      "Mercari also offers seller sales-report CSV downloads separately, while full buyer/seller account archives require submitting the privacy form."
     ],
-    "verification_method": "gov_id_required",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 600,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "PDF"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "partial",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Marketplace Listings, Messages & Transaction History",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Profile, Listings, Purchases, Sales & Chats",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "PDF"
+          "CSV",
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Marketplace Recommendation & Fraud Signals",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +77,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "GOV_ID_REQUIRED",
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Mercari Privacy Policy & Rights Disclosure",
-        "url": "https://www.mercari.com/us/help_center/topics/account/policies/privacy/"
+        "title": "Mercari Help — How to Access Your Data (Article 513)",
+        "url": "https://www.mercari.com/us/help_center/article/513/"
+      },
+      {
+        "title": "Mercari US Privacy Policy",
+        "url": "https://www.mercari.com/us/help_center/topics/account/policies/mercari-privacy-policy/"
+      },
+      {
+        "title": "Mercari US Personal Information Disclosures (CCPA)",
+        "url": "https://static.jp.mercari.com/us/en/personal_information"
       }
     ]
   }

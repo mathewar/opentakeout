@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.pandora.com/privacy",
-    "dsar_portal_url": "https://www.pandora.com/privacy"
+    "privacy_policy_url": "https://www.siriusxm.com/privacy-policy",
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/613d75ce-3c5b-4623-bcef-a0d3694b4214/072d9c72-9c02-45e8-b489-03bb23faf3c6"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Pandora / SiriusXM Privacy Policy",
+      "Pandora Privacy Web Form (OneTrust)",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Open Pandora's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Pandora does not provide a self-service station, thumbs-up, or playlist export button inside its app or website.",
+      "Submit an access/portability request through **Pandora's OneTrust Privacy Web Form** (operated under SiriusXM Holdings) and complete follow-up identity verification.",
+      "Expect up to 45 days for fulfillment; note that SiriusXM's CCPA disclosures (`siriusxm.com/ccpa`) gate statutory access requests by state."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
-    "typical_hours_max": 720,
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 504,
+    "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -54,52 +55,50 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Stations, Thumbs-Up History & Listener Profile",
+        "category_name": "Account Profile, Stations & Listening Summary (DSAR)",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default",
+        "notes": "No self-service CSV/JSON playlist export; handled via OneTrust DSAR."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Music Genome & Ad Targeting Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "PDF_FLAT_DUMP",
     "CONFIRMATION_EMAIL_TRAP",
     "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Pandora Privacy Policy & Rights Disclosure",
-        "url": "https://www.pandora.com/privacy"
+        "title": "Pandora OneTrust Privacy Request Webform",
+        "url": "https://privacyportal.onetrust.com/webform/613d75ce-3c5b-4623-bcef-a0d3694b4214/072d9c72-9c02-45e8-b489-03bb23faf3c6"
+      },
+      {
+        "title": "SiriusXM & Pandora Privacy Policy",
+        "url": "https://www.siriusxm.com/privacy-policy"
+      },
+      {
+        "title": "SiriusXM CCPA Disclosures (Updated Jul 2026)",
+        "url": "https://www.siriusxm.com/ccpa"
       }
     ]
   }

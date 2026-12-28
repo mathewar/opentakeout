@@ -11,30 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.hertz.com/us/en/privacy-policy",
-    "dsar_portal_url": "https://www.hertz.com/us/en/privacy-policy"
+    "privacy_policy_url": "https://www.hertz.com/rentacar/privacypolicy/index.jsp?targetPage=privacyPolicyView.jsp",
+    "dsar_portal_url": "https://www.hertz.com/rentacar/privacypolicy/index.jsp?targetPage=privacyPolicyView.jsp"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Notice",
-      "Manual Privacy Request Ticket"
+      "Hertz Privacy Policy",
+      "Submit CCPA Privacy Request Form",
+      "Driver's License / Identity Verification"
     ],
     "steps_markdown": [
-      "Locate the manual CCPA contact channel in Hertz's privacy notice and submit a written data request.",
-      "Requests routinely trigger 45-day statutory extension notices before partial delivery."
+      "Hertz provides no self-service CSV/JSON takeout inside Gold Plus Rewards account settings.",
+      "Submit a manual CCPA/state privacy request through the links in **Hertz's Privacy Policy** and complete identity verification.",
+      "Enforcement Note (Nov 2026): The **California Privacy Protection Agency (CPPA)** fined Hertz **$1.55 million** in November 2026 for CCPA violations and ordered Hertz to overhaul its privacy request practices."
     ],
     "verification_method": "gov_id_required",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "extended_over_45d",
-    "typical_hours_min": 1104,
-    "typical_hours_max": 1680,
-    "statutory_max_days_claimed": 90,
-    "download_link_expiry_hours": 24
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 720,
+    "typical_hours_max": 1080,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -48,58 +50,50 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "excluded",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Gold Plus Rewards Rentals & Receipt Archive",
-        "status": "excluded",
+        "category_name": "Rental History, Gold Plus Profile & Receipts (DSAR)",
+        "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "In-Vehicle Telematics & Ad-Sharing Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "SHORT_LINK_EXPIRY",
-    "CA_RESIDENTS_ONLY",
-    "GOV_ID_REQUIRED",
     "PDF_FLAT_DUMP",
+    "GOV_ID_REQUIRED",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Hertz Privacy Policy & Rights Disclosure",
-        "url": "https://www.hertz.com/us/en/privacy-policy"
+        "title": "CPPA Enforcement Order (Nov 17, 2026) — Hertz Fined $1.55M for CCPA Violations",
+        "url": "https://privacy.ca.gov/2026/11/vehicle-rental-services-company-hertz-to-pay-1-55-million-ccpa-fine-adjust-privacy-practices/"
+      },
+      {
+        "title": "Hertz Privacy Policy",
+        "url": "https://www.hertz.com/rentacar/privacypolicy/index.jsp?targetPage=privacyPolicyView.jsp"
       }
     ]
   }

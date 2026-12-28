@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.capitalone.com/privacy/",
-    "dsar_portal_url": "https://www.capitalone.com/privacy/california-privacy-rights/"
+    "privacy_policy_url": "https://www.capitalone.com/privacy/online-privacy-policy/",
+    "dsar_portal_url": "https://mydata.capitalone.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Footer: Privacy",
+      "Manage Your Data (mydata.capitalone.com)",
+      "Submit Subject Access Request"
     ],
     "steps_markdown": [
-      "Open Capital One's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Open Capital One's dedicated **Manage Your Data** portal at **mydata.capitalone.com**.",
+      "Select your state of residency (CCPA access rights apply to California residents) and verify your identity.",
+      "Note: Regulated credit card and bank account transactions are carved out under GLBA; download those separately via online banking CSV/QFX exports."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -32,7 +33,7 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
@@ -41,7 +42,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,35 +56,29 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Non-GLBA Personal Info Report & Account Activity CSV",
+        "category_name": "CCPA Non-GLBA Personal Information Report",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Consumer banking and card account records are governed by federal GLBA rather than CCPA."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Online Banking & Credit Card Transactions",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Rolling online statement window",
+        "notes": "Must be downloaded per account separately inside Capital One online banking."
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
@@ -94,12 +90,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Capital One Privacy Policy & Rights Disclosure",
-        "url": "https://www.capitalone.com/privacy/"
+        "title": "Capital One — Manage Your Data Portal",
+        "url": "https://mydata.capitalone.com/"
+      },
+      {
+        "title": "Capital One CCPA Disclosure",
+        "url": "https://www.capitalone.com/privacy/ccpa-disclosure/"
       }
     ]
   }

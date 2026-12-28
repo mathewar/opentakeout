@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.nytimes.com/privacy/privacy-policy",
-    "dsar_portal_url": "https://www.nytimes.com/privacy/manage-settings"
+    "privacy_policy_url": "https://help.nytimes.com/policies/10940941449492-The-New-York-Times-Company-Privacy-Policy",
+    "dsar_portal_url": "https://help.nytimes.com/115003007668-Manage-Account/29819361486740-Data-Subject-Requests"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "NYT Help Center -> Data Subject Requests",
+      "Submit Access / Portability Webform",
+      "Verify Account Email"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the The New York Times footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit **The New York Times Help Center — Data Subject Requests** (`help.nytimes.com`) and follow the link to submit an access/portability request.",
+      "Note: Saved Cooking recipes, Crossword/Wordle stats, and saved articles have no native self-service bulk JSON/CSV takeout tool.",
+      "NYT verifies ownership and fulfills DSRs within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "JSON",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +56,20 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Saved Articles, Cooking Recipes & Games Stats",
+        "category_name": "Subscriber Profile, Billing, Reading & Games Logs (DSAR)",
         "status": "partial",
         "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
+          "JSON",
+          "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Requires manual Data Subject Request; no self-service export for Cooking Recipe Box or Games stats."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Subscriber Propensity & Ad Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +79,20 @@
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "The New York Times Privacy Policy & Rights Disclosure",
-        "url": "https://www.nytimes.com/privacy/privacy-policy"
+        "title": "NYT Help Center — Data Subject Requests",
+        "url": "https://help.nytimes.com/115003007668-Manage-Account/29819361486740-Data-Subject-Requests"
+      },
+      {
+        "title": "The New York Times Company Privacy Policy",
+        "url": "https://help.nytimes.com/policies/10940941449492-The-New-York-Times-Company-Privacy-Policy"
       }
     ]
   }

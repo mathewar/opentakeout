@@ -12,74 +12,73 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.adobe.com/privacy/policy.html",
-    "dsar_portal_url": "https://account.adobe.com/privacy"
+    "dsar_portal_url": "https://www.adobe.com/privacy.html"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Adobe Privacy Center (adobe.com/privacy.html)",
+      "Your Privacy Choices",
+      "Submit Data Access Request"
     ],
     "steps_markdown": [
-      "Sign in to Adobe Creative Cloud and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Download Creative Cloud files and Lightroom libraries locally via **Creative Cloud Web / Lightroom Downloader** before canceling subscriptions.",
+      "To request a CCPA/CPRA personal data archive covering account logs, usage telemetry, and disclosures, open the **Adobe Privacy Center** (`adobe.com/privacy.html`) and submit an access request.",
+      "Note: Adobe's location-specific notice handles state privacy rights across CCPA and other US state laws with up to a 45-day fulfillment ceiling."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "structured_documented",
+    "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "CSV",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Lightroom Cloud Assets, Creative Cloud Files & Fonts",
+        "category_name": "Cloud Documents, Assets & Lightroom Originals",
+        "status": "partial",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Requires separate app/web downloads; proprietary PSD/AI/XD formats may lose editability outside Adobe."
+      },
+      {
+        "category_name": "Account Profile & Billing History (DSAR)",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Adobe Advertising & Analytics Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +88,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Adobe Creative Cloud Privacy Policy & Rights Disclosure",
+        "title": "Adobe Privacy Policy",
         "url": "https://www.adobe.com/privacy/policy.html"
+      },
+      {
+        "title": "Adobe Location-Specific Privacy Rights Notice (Jul 2026)",
+        "url": "https://www.adobe.com/privacy/location-specific-notice.html"
+      },
+      {
+        "title": "Adobe Privacy Center",
+        "url": "https://www.adobe.com/privacy.html"
       }
     ]
   }

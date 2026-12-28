@@ -11,31 +11,31 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.hotels.com/lp/b/privacy-policy",
-    "dsar_portal_url": "https://www.hotels.com/lp/b/privacy-policy"
+    "privacy_policy_url": "https://www.hotels.com/legal/privacy",
+    "dsar_portal_url": "https://www.hotels.com/legal/privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Hotels.com Privacy Statement",
+      "Contact Us -> Privacy Request Form",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Hotels.com footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit **Hotels.com's Privacy Statement** (`hotels.com/legal/privacy`) and open the **Expedia Group Privacy Request Form** under Contact Us.",
+      "Submit a request for a copy of your reservation history, One Key rewards, and profile data (no self-service CSV/JSON export exists in account settings)."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -50,57 +50,43 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Hotel Bookings & Reward Nights History",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Hotel Bookings, Receipts & One Key Rewards (DSAR)",
         "status": "included",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Expedia Group Ad & Ranking Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Hotels.com Privacy Policy & Rights Disclosure",
-        "url": "https://www.hotels.com/lp/b/privacy-policy"
+        "title": "Hotels.com Privacy Statement (Updated Dec 2026)",
+        "url": "https://www.hotels.com/legal/privacy"
       }
     ]
   }

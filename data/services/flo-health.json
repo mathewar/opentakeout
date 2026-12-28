@@ -12,37 +12,36 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://flo.health/privacy-policy",
-    "dsar_portal_url": "https://flo.health/privacy-policy"
+    "dsar_portal_url": "https://flo.health/privacy-portal"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Flo App -> Profile -> Privacy / Export Data",
+      "(or Flo Privacy Portal -> flo.health/privacy-portal)"
     ],
     "steps_markdown": [
-      "Open Flo Health's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Open the **Flo Privacy Portal** (`flo.health/privacy-portal`) or navigate in-app to access, export, or delete your cycle and symptom records.",
+      "Flo provides both a downloadable cycle summary report (PDF) and structured GDPR/CCPA personal data export upon request, alongside an optional **Anonymous Mode**."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "PDF"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +54,20 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Cycle Tracking Logs, Symptoms & Health Reports",
+        "category_name": "Cycle Logs, Symptoms & Health Entries",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Exportable via Flo Privacy Portal and in-app health report."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Prediction Model Parameters & Analytics",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,17 +77,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Flo Health Privacy Policy & Rights Disclosure",
+        "title": "Flo Privacy Portal (Updated Dec 2026)",
+        "url": "https://flo.health/privacy-portal"
+      },
+      {
+        "title": "Flo Health Privacy Policy",
         "url": "https://flo.health/privacy-policy"
+      },
+      {
+        "title": "Flo Consumer Health Data Privacy Notice",
+        "url": "https://flo.health/consumer-health-data-privacy-notice"
       }
     ]
   }

@@ -17,13 +17,14 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "privacy.apple.com",
+      "Request a copy of your data (or Transfer Apple Music Playlists)",
+      "Select Apple Media Services"
     ],
     "steps_markdown": [
-      "Sign in to your Apple Music account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to **Apple Data and Privacy** (`privacy.apple.com`) using your Apple Account with 2FA.",
+      "Select **Request a copy of your data** and check **Apple Media Services information** to receive structured **CSV/JSON** archives of your Apple Music library, playlists, and play history (up to 7 days).",
+      "Alternatively, use Apple's **Data Transfer Initiative (DTI)** tool on the same page to transfer Apple Music playlists directly to YouTube Music."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,44 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 48,
+    "typical_hours_max": 168,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": 336
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://support.apple.com/en-us/120030"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Playlists, Library Tracks & Listening History (CSV/JSON + DTI)",
+        "category_name": "Apple Music Playlists, Library & Play Activity",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service archive via privacy.apple.com plus direct playlist transfer to YouTube Music."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "category_name": "Recommendation Taste Embeddings",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +78,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Apple Music Privacy Policy & Rights Disclosure",
-        "url": "https://www.apple.com/legal/privacy/"
+        "title": "Apple Support — Transfer a Copy of Your Apple Music Playlists",
+        "url": "https://support.apple.com/en-us/120030"
+      },
+      {
+        "title": "Apple Support — Understand and Control Your Personal Information",
+        "url": "https://support.apple.com/en-us/102283"
       }
     ]
   }

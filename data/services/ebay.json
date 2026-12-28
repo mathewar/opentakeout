@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.ebay.com/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260",
-    "dsar_portal_url": "https://www.ebay.com/help/account/protecting-account/request-copy-personal-data?id=4815"
+    "dsar_portal_url": "https://ocswf.ebay.com/privacy"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "My eBay -> Account Settings -> Request Your eBay Data",
+      "(or ocswf.ebay.com/privacy)",
+      "Download Archive"
     ],
     "steps_markdown": [
-      "Sign in to eBay and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to eBay and open **My eBay -> Account Settings -> Request your eBay data** (or visit `ocswf.ebay.com/privacy`).",
+      "Submit your request; eBay verifies your session and compiles a downloadable archive of your profile, purchase/sale history, bids, and messages.",
+      "Sellers can also export structured transaction and order reports directly as CSV from **Seller Hub**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,21 +33,22 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
+      "CSV",
       "JSON",
-      "CSV"
+      "PDF"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developer.ebay.com/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
@@ -55,31 +57,21 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Buyer/Seller Orders, Bids & Messages",
+        "category_name": "Purchase History, Listings, Bids & Messages",
         "status": "included",
         "file_formats": [
+          "CSV",
           "JSON",
-          "CSV"
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service Request Your Personal Data portal documented in eBay Help."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Trust/Fraud Scoring & Ad Targeting Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +84,20 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "eBay Privacy Policy & Rights Disclosure",
-        "url": "https://www.ebay.com/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy?id=4260"
+        "title": "eBay Help — Requesting Your Personal Data",
+        "url": "https://www.ebay.com/help/account/requesting-personal-data/requesting-personal-data?id=5089"
+      },
+      {
+        "title": "eBay Privacy Request Portal (Access, Deletion, Opt-Out)",
+        "url": "https://ocswf.ebay.com/privacy"
+      },
+      {
+        "title": "eBay U.S. State Privacy Disclosures",
+        "url": "https://www.ebayinc.com/company/privacy-center/privacy-notice/state-privacy-disclosures/"
       }
     ]
   }

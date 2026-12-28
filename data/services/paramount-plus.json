@@ -1,7 +1,7 @@
 {
   "slug": "paramount-plus",
   "name": "Paramount+",
-  "parent_company": "Paramount Global",
+  "parent_company": "Paramount Skydance Corporation",
   "primary_domain": "paramountplus.com",
   "vertical": "streaming-media",
   "us_rank_tier": "top_100",
@@ -11,36 +11,38 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://privacy.paramount.com/policy",
-    "dsar_portal_url": "https://privacy.paramount.com/en/policy#additional-information-for-us-states"
+    "privacy_policy_url": "https://www.viacomcbsprivacy.com/policy",
+    "dsar_portal_url": "https://privacy.paramount.com/consumer"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Privacy Policy",
-      "Privacy Rights Webform",
-      "Request Categories / Specific Pieces"
+      "Paramount Skydance Privacy Rights Center",
+      "Privacy Rights Manager (privacy.paramount.com/consumer)",
+      "Access Request & Email Verification"
     ],
     "steps_markdown": [
-      "Open the Paramount+ Privacy Policy and follow the external privacy rights webform link.",
-      "Verify your email address and download the compiled PDF summary when delivered."
+      "Open the **Paramount Skydance Privacy Rights Manager** (`privacy.paramount.com/consumer`) via the Privacy Rights Center (`privacy.paramount.com/privacyrightscenter`).",
+      "Select **Access Information**, choose Paramount+, and confirm your request via email verification.",
+      "Note: Paramount+ publishes annual CCPA metrics (`viacomcbsprivacy.com/metrics/ccpa/`) but offers no self-service in-app watch-history export."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -54,51 +56,49 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Watchlist, Viewing Logs & Account Billing",
+        "category_name": "Account Profile, Subscription & Viewing Activity (DSAR)",
         "status": "partial",
         "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
+          "CSV",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Handled via Paramount Skydance Privacy Rights Manager."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Targeted Ad & Audience Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Paramount+ Privacy Policy & Rights Disclosure",
-        "url": "https://privacy.paramount.com/policy"
+        "title": "Paramount Skydance Privacy Rights Center",
+        "url": "https://privacy.paramount.com/privacyrightscenter"
+      },
+      {
+        "title": "Paramount Skydance Privacy Policy (Updated May 2026)",
+        "url": "https://www.viacomcbsprivacy.com/policy"
+      },
+      {
+        "title": "Paramount Skydance CCPA Metrics",
+        "url": "https://www.viacomcbsprivacy.com/metrics/ccpa/"
       }
     ]
   }

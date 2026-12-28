@@ -11,96 +11,91 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://docs.midjourney.com/docs/privacy-policy",
+    "privacy_policy_url": "https://docs.midjourney.com/hc/en-us/articles/32083472637453-Privacy-Policy",
     "dsar_portal_url": "https://www.midjourney.com/archive"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "midjourney.com",
+      "Account Settings (Privacy) / Archive",
+      "Select & Download"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Midjourney footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Sign in at **midjourney.com/archive** to batch-select and download generated images and prompt metadata directly from your web gallery.",
+      "For CCPA/CPRA personal data access requests covering account logs and billing records, use the privacy contact options documented in Midjourney's Privacy Policy.",
+      "Note that there is no single one-click full-account JSON takeout archive; batch archive downloads must be selected in chunks."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
-    "supports_selective_categories": false
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 1,
+    "typical_hours_max": 168,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "MEDIA_ORIGINAL",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "partial",
+    "layer_a_provided_content": "full",
     "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Generated Image Archive & Prompt Metadata",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Generated Images & Prompts",
         "status": "included",
         "file_formats": [
-          "CSV",
-          "PDF"
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Batch-downloadable via midjourney.com/archive."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Account & Subscription Records (DSAR)",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Requires manual privacy request under Midjourney Privacy Policy."
+      },
+      {
+        "category_name": "Ranking & Aesthetic Model Preference Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Midjourney Privacy Policy & Rights Disclosure",
-        "url": "https://docs.midjourney.com/docs/privacy-policy"
+        "title": "Midjourney Privacy Policy",
+        "url": "https://docs.midjourney.com/hc/en-us/articles/32083472637453-Privacy-Policy"
       }
     ]
   }

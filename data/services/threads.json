@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://help.instagram.com/515230437301944",
+    "privacy_policy_url": "https://www.meta.com/legal/privacy-policy/",
     "dsar_portal_url": "https://accountscenter.instagram.com/info_and_permissions/dyi/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Meta Accounts Center",
+      "Your information and permissions",
+      "Download your information -> Select Threads Profile"
     ],
     "steps_markdown": [
-      "Sign in to Threads and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Open **Meta Accounts Center -> Your information and permissions -> Download your information** (`accountscenter.instagram.com/info_and_permissions/dyi/`).",
+      "Select your **Threads** profile, choose **JSON** format (recommended over HTML), and start the export.",
+      "Download the generated ZIP file within **4 days (96 hours)** of notification."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,55 +32,56 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": 96
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.facebook.com/docs/threads"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Threads Posts, Replies, Likes & Follower Graph",
+        "category_name": "Threads Posts, Replies, Likes & Media",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Exportable via Meta Accounts Center DYI and accessible via Threads API."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Followers & Fediverse ActivityPub Graph",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "category_name": "Recommendation & Ad Signals",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null
       }
     ]
   },
@@ -88,16 +90,18 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [
-    "OMITS_INFERRED_DATA"
-  ],
+  "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Threads Privacy Policy & Rights Disclosure",
-        "url": "https://help.instagram.com/515230437301944"
+        "title": "Meta Privacy Progress — Accounts Center DYI",
+        "url": "https://www.meta.com/actions/privacy-progress/"
+      },
+      {
+        "title": "Meta Privacy Policy (Updated Dec 2026)",
+        "url": "https://www.meta.com/legal/privacy-policy/"
       }
     ]
   }

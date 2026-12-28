@@ -12,18 +12,17 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.myfitnesspal.com/privacy-policy",
-    "dsar_portal_url": "https://www.myfitnesspal.com/account/my-data"
+    "dsar_portal_url": "https://support.myfitnesspal.com/hc/en-us/articles/34887801585549-What-are-my-Privacy-Rights"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Reports -> Export Data (Premium CSV)",
+      "(or Privacy Rights Portal for Free CCPA DSAR)"
     ],
     "steps_markdown": [
-      "Sign in to MyFitnessPal and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Paid **MyFitnessPal Premium** subscribers can export nutrition, exercise, and progress CSVs directly from **Reports -> Export Data** (iOS, Android, or Web).",
+      "Free-tier users are paywalled out of instant CSV exports and must instead file a formal **Privacy Rights / CCPA Access Request** via MyFitnessPal Support (`support.myfitnesspal.com`)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,17 +31,17 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 1,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "structured_documented",
+    "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +49,24 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Food Diary, Macros, Weight & Exercise Logs",
+        "category_name": "Nutrition Diary, Progress & Exercise Logs",
         "status": "included",
         "file_formats": [
-          "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Instant self-service CSV export is paywalled behind Premium; free users must request via privacy DSAR."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Ad-Tech & Commercial Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,11 +79,19 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "MyFitnessPal Privacy Policy & Rights Disclosure",
+        "title": "MyFitnessPal Help — Export Your Nutrition, Progress, and Exercise Data (Aug 2026)",
+        "url": "https://support.myfitnesspal.com/hc/en-us/articles/360032273352-Export-your-nutrition-progress-and-exercise-data"
+      },
+      {
+        "title": "MyFitnessPal Help — What Are My Privacy Rights?",
+        "url": "https://support.myfitnesspal.com/hc/en-us/articles/34887801585549-What-are-my-Privacy-Rights"
+      },
+      {
+        "title": "MyFitnessPal Privacy Policy",
         "url": "https://www.myfitnesspal.com/privacy-policy"
       }
     ]

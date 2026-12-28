@@ -11,19 +11,19 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.chime.com/policies/chime/privacy-policy/",
-    "dsar_portal_url": "https://www.chime.com/policies/chime/privacy-policy/"
+    "privacy_policy_url": "https://www.chime.com/policies/",
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/5937394c-877a-4878-9ea1-329cdfe21a59/d98ad59c-8cb5-4ff2-82db-543e8d05103b"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Footer: U.S. Privacy Notice",
+      "Chime Privacy Hub (OneTrust Web Form)"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Chime footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Open the **Chime Privacy Hub** OneTrust webform linked from Chime's U.S. Privacy Notice (or email `privacy@chime.com` to combine multi-request inquiries).",
+      "Verify your email address via confirmation link to start processing.",
+      "Monthly checking and Credit Builder statements (issued via partner banks Bancorp / Stride) are downloadable as PDFs in the Chime app."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -33,15 +33,14 @@
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
-    "container_format": "ZIP",
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
     "file_formats": [
-      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -51,35 +50,26 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Checking Statements & Non-GLBA Profile Data",
+        "category_name": "Chime Privacy Hub Non-GLBA Disclosure",
         "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Partner bank deposit/loan records are separately governed by Bancorp Bank / Stride Bank GLBA privacy notices."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Monthly Checking & Credit Builder Statements",
+        "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "In-app statements are delivered as flat PDFs without bulk CSV export."
       }
     ]
   },
@@ -90,17 +80,22 @@
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
+    "PDF_FLAT_DUMP",
     "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Chime Privacy Policy & Rights Disclosure",
-        "url": "https://www.chime.com/policies/chime/privacy-policy/"
+        "title": "Chime Privacy Hub — OneTrust Request Portal",
+        "url": "https://privacyportal.onetrust.com/webform/5937394c-877a-4878-9ea1-329cdfe21a59/d98ad59c-8cb5-4ff2-82db-543e8d05103b"
+      },
+      {
+        "title": "Chime Policies and U.S. Privacy Notice",
+        "url": "https://www.chime.com/policies/"
       }
     ]
   }

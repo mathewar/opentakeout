@@ -11,38 +11,40 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://legal.yahoo.com/us/en/yahoo/privacy/index.html",
-    "dsar_portal_url": "https://privacy.yahoo.com/"
+    "privacy_policy_url": "https://legal.yahoo.com/us/en/yahoo/privacy/states/california/ccpa/index.html",
+    "dsar_portal_url": "https://guce.yahoo.com/privacy-dashboard?locale=en-US"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Yahoo Privacy Dashboard",
+      "Sign In & Authenticate",
+      "Download My Data"
     ],
     "steps_markdown": [
-      "Open Yahoo Mail's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Sign in to the **Yahoo Privacy Dashboard** (`guce.yahoo.com/privacy-dashboard?locale=en-US`) and authenticate your account.",
+      "Select **Download my data** and choose the Yahoo services (Yahoo Mail, Search, Finance, etc.) you want exported.",
+      "Note: Yahoo Mail also supports standard **IMAP** access for bulk local email export via third-party mail clients."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
-    "supports_selective_categories": false
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "CSV",
+      "MBOX"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +52,29 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Email Messages, Contacts & Yahoo Privacy Dashboard",
+        "category_name": "Yahoo Account Profile & Mail Archive",
         "status": "included",
+        "file_formats": [
+          "JSON",
+          "MBOX"
+        ],
+        "lookback_limit": null,
+        "notes": "Privacy Dashboard export plus IMAP access for complete mailbox backup."
+      },
+      {
+        "category_name": "Ad Interest Categories & CCPA Disclosures",
+        "status": "partial",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Yahoo Privacy Dashboard exposes ad interest segments alongside California CCPA controls."
       }
     ]
   },
@@ -88,18 +83,18 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
-    "OMITS_INFERRED_DATA"
-  ],
+  "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Yahoo Mail Privacy Policy & Rights Disclosure",
-        "url": "https://legal.yahoo.com/us/en/yahoo/privacy/index.html"
+        "title": "Yahoo Privacy Dashboard and Controls",
+        "url": "https://guce.yahoo.com/privacy-dashboard?locale=en-US"
+      },
+      {
+        "title": "Yahoo California Privacy Rights (CCPA)",
+        "url": "https://legal.yahoo.com/us/en/yahoo/privacy/states/california/ccpa/index.html"
       }
     ]
   }

@@ -11,23 +11,24 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.wellsfargo.com/privacy-security/",
-    "dsar_portal_url": "https://www.wellsfargo.com/privacy-security/california-consumer-privacy-notice/"
+    "privacy_policy_url": "https://www.wellsfargo.com/privacy-security/notice-of-data-collection/",
+    "dsar_portal_url": "https://www.wellsfargo.com/privacycenter/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Privacy, Cookies, Security & Legal",
+      "Privacy Center (wellsfargo.com/privacycenter/)",
+      "Request to Know"
     ],
     "steps_markdown": [
-      "Open Wells Fargo's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Submit a Request to Know online at **wellsfargo.com/privacycenter/** or by calling **1-844-774-9229**.",
+      "Wells Fargo's CCPA Notice states that US residents outside California may also submit requests through the same flow (subject to CCPA/GLBA exemptions).",
+      "Because consumer deposit and credit accounts are GLBA-exempt, download account transactions separately as CSV/QFX via Wells Fargo Online."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
@@ -41,7 +42,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,52 +56,47 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "CCPA Non-GLBA Report & Account Transaction Exports",
+        "category_name": "CCPA Non-GLBA Personal Data Report",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Wells Fargo explicitly carves out consumer bank accounts governed by GLBA from CCPA access responses."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Online Banking Activity Downloads",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Up to 18 months CSV; up to 7 years PDF statements"
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
     "PDF_FLAT_DUMP",
     "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Wells Fargo Privacy Policy & Rights Disclosure",
-        "url": "https://www.wellsfargo.com/privacy-security/"
+        "title": "Wells Fargo California Consumer Privacy Act Notice & Notice at Collection",
+        "url": "https://www.wellsfargo.com/privacy-security/notice-of-data-collection/"
+      },
+      {
+        "title": "Wells Fargo CCPA Annual Disclosure",
+        "url": "https://www.wellsfargo.com/privacy-security/california-consumer-privacy-notice/annual-disclosure/"
       }
     ]
   }

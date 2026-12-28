@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.etsy.com/legal/privacy/",
+    "privacy_policy_url": "https://www.etsy.com/legal/policy/united-states-regional-privacy-policy/1146293244010",
     "dsar_portal_url": "https://www.etsy.com/your/account/privacy"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Account Settings -> Privacy",
+      "Your Data -> Request Data for Download",
+      "Download ZIP"
     ],
     "steps_markdown": [
-      "Sign in to Etsy and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to Etsy and go to **Account Settings -> Privacy** (`etsy.com/your/account/privacy`).",
+      "Under **Download Data**, click **Request Data for Download** to compile your personal and shop data (orders, favorites, messages, reviews, listings) into downloadable structured files.",
+      "Shop owners can also export immediate CSVs of listings and order items from **Shop Manager -> Settings -> Options -> Download Data**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,11 +32,11 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.5,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
@@ -45,8 +46,8 @@
       "CSV"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.etsy.com/documentation/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
@@ -55,31 +56,20 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Orders, Favorites, Reviews & Shop Messages",
+        "category_name": "Personal Orders, Favorites, Messages & Shop Listings",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service Privacy settings download documented in Etsy Help."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Search Ranking & Offsite Ads Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +82,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Etsy Privacy Policy & Rights Disclosure",
-        "url": "https://www.etsy.com/legal/privacy/"
+        "title": "Etsy Help — How Do I Download My Etsy Data?",
+        "url": "https://help.etsy.com/hc/en-us/articles/360035753053-How-Do-I-Download-My-Etsy-Data"
+      },
+      {
+        "title": "Etsy United States Regional Privacy Policy (Oct 2026)",
+        "url": "https://www.etsy.com/legal/policy/united-states-regional-privacy-policy/1146293244010"
       }
     ]
   }

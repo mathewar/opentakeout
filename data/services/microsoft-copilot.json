@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://privacy.microsoft.com/en-us/privacystatement",
+    "privacy_policy_url": "https://www.microsoft.com/en-us/privacy/privacystatement",
     "dsar_portal_url": "https://account.microsoft.com/privacy"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "account.microsoft.com/privacy",
+      "Download your data",
+      "Create new archive (Copilot / Activity)"
     ],
     "steps_markdown": [
-      "Sign in to Microsoft Copilot and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to the **Microsoft Account Privacy Dashboard** (`account.microsoft.com/privacy`).",
+      "Open **Download your data** -> **Create new archive** and select Copilot activity history, search history, and account categories.",
+      "Download the generated ZIP archive containing structured JSON/CSV activity records once notified."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,11 +32,11 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 1,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
@@ -44,7 +45,7 @@
       "JSON",
       "CSV"
     ],
-    "has_data_dictionary_readme": false,
+    "has_data_dictionary_readme": true,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
@@ -52,34 +53,34 @@
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Copilot Activity History & Microsoft Privacy Dashboard",
+        "category_name": "Copilot Prompts & Conversation Activity",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Exportable via Microsoft Privacy Dashboard for personal Microsoft accounts."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Diagnostics & Activity History",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
+        "category_name": "Personalization & Interest Categories",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Ad/personalization preferences visible in dashboard; underlying model weights excluded."
       }
     ]
   },
@@ -88,16 +89,18 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [
-    "OMITS_INFERRED_DATA"
-  ],
+  "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Microsoft Copilot Privacy Policy & Rights Disclosure",
-        "url": "https://privacy.microsoft.com/en-us/privacystatement"
+        "title": "Microsoft Privacy Statement",
+        "url": "https://www.microsoft.com/en-us/privacy/privacystatement"
+      },
+      {
+        "title": "Microsoft Account Privacy Dashboard",
+        "url": "https://account.microsoft.com/privacy"
       }
     ]
   }

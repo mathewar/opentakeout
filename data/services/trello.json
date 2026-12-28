@@ -17,13 +17,14 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Board Menu (...)",
+      "Print, export, and share",
+      "Export as JSON"
     ],
     "steps_markdown": [
-      "Sign in to your Trello account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open any Trello board, open the **Board Menu (...)**, select **Print, export, and share**, and click **Export as JSON** (available on Free plans).",
+      "Note that **CSV export** is paywalled to Trello Premium/Enterprise workspaces, though the free **JSON** export and **Trello REST API** return complete structured board data.",
+      "For Atlassian account-level personal data requests, submit through Atlassian's Privacy Policy DSAR portal."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +33,53 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "JSON",
-      "CSV"
+      "CSV",
+      "PDF"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://developer.atlassian.com/cloud/trello/rest/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Boards, Cards, Checklists & Attachments (JSON)",
+        "category_name": "Boards, Lists, Cards & Checklists",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "JSON board export is free and immediate; CSV is restricted to paid workspaces."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Card Action History",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Latest 1,000 actions per board in UI JSON export",
+        "notes": "Standard JSON export caps action log history; older actions require paginated REST API queries."
+      },
+      {
+        "category_name": "Atlassian Product Telemetry & Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +88,21 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "TRUNCATED_HISTORY",
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Trello Privacy Policy & Rights Disclosure",
+        "title": "Atlassian Privacy Policy",
         "url": "https://www.atlassian.com/legal/privacy-policy"
+      },
+      {
+        "title": "Atlassian Support — Exporting Data from Trello",
+        "url": "https://support.atlassian.com/trello/docs/exporting-data-from-trello/"
       }
     ]
   }

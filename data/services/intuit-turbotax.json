@@ -17,13 +17,15 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "TurboTax",
+      "Intuit Account",
+      "Data & Privacy",
+      "Download"
     ],
     "steps_markdown": [
-      "Sign in to TurboTax and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to TurboTax and open **Intuit Account -> Data & Privacy -> Download** (`accounts.intuit.com/app/account-manager/myData`).",
+      "Select TurboTax (and optionally linked Credit Karma / QuickBooks accounts) to request a personal data archive.",
+      "You can also download prior-year tax returns directly as **PDF** copies or proprietary **`.tax`** files from **Your tax returns & documents**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -33,14 +35,15 @@
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
   "export_format": {
-    "primary_tier": "structured_documented",
+    "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
+      "PDF",
       "JSON",
       "CSV"
     ],
@@ -55,31 +58,23 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Filed Tax Returns (.tax / PDF) & Intuit Data Archive",
+        "category_name": "Filed Tax Returns & Prior-Year Documents",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "Up to 7 prior tax years online",
+        "notes": "Returns also export as proprietary .tax data files intended for TurboTax Desktop rather than open JSON/XML."
+      },
+      {
+        "category_name": "Intuit Account Personal Data Archive",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +87,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "TurboTax Privacy Policy & Rights Disclosure",
-        "url": "https://www.intuit.com/privacy/statement/"
+        "title": "TurboTax Support — Access and Manage Personal Data from Your Intuit Account",
+        "url": "https://ttlc.intuit.com/turbotax-support/en-us/help-article/account-management/access-manage-personal-data-intuit-account/L8nCbA0px_US_en_US"
+      },
+      {
+        "title": "TurboTax Support — Download Prior-Year Returns & .tax Data Files",
+        "url": "https://ttlc.intuit.com/turbotax-support/en-us/help-article/import-export-data-files/save-turbotax-online-return-tax-data-file/L4xwOG3LF_US_en_US"
       }
     ]
   }

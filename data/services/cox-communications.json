@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.cox.com/aboutus/policies/your-privacy-rights.html",
-    "dsar_portal_url": "https://www.cox.com/aboutus/policies/your-privacy-rights.html"
+    "privacy_policy_url": "https://www.cox.com/residential/support/billing-and-payment/articles/privacy.html",
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/f8f92a39-69a1-4fd9-b11e-c1a105cfb5ae/8a174ebc-2263-40fd-9491-dc861c2f21f1"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Cox Privacy Support",
+      "Cox OneTrust Privacy Webform",
+      "Respond to Follow-Up Verification"
     ],
     "steps_markdown": [
-      "Open Cox Communications's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Open the **Cox OneTrust Privacy Web Form** linked from Cox's Privacy Rights hub.",
+      "Submit your subscriber info and note Cox's explicit warning: you must respond to follow-up verification inquiries or the request is closed.",
+      "Fulfillment is manual and typically arrives near the statutory **31–45 day** ceiling as PDF/CSV summary disclosures."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
-    "typical_hours_max": 720,
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 720,
+    "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -54,52 +55,45 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Account Profile, Billing & Broadband Usage",
+        "category_name": "Account Profile, Billing & Service Summary",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "ISP / Cable Ad Targeting Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "PDF_FLAT_DUMP",
     "CONFIRMATION_EMAIL_TRAP",
     "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Cox Communications Privacy Policy & Rights Disclosure",
-        "url": "https://www.cox.com/aboutus/policies/your-privacy-rights.html"
+        "title": "Cox Communications Privacy Request Webform (OneTrust)",
+        "url": "https://privacyportal.onetrust.com/webform/f8f92a39-69a1-4fd9-b11e-c1a105cfb5ae/8a174ebc-2263-40fd-9491-dc861c2f21f1"
+      },
+      {
+        "title": "Cox Residential Privacy Support",
+        "url": "https://www.cox.com/residential/support/billing-and-payment/articles/privacy.html"
       }
     ]
   }

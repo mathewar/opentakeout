@@ -11,35 +11,37 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.wyze.com/pages/privacy-statement",
-    "dsar_portal_url": "https://www.wyze.com/pages/privacy-statement"
+    "privacy_policy_url": "https://www.wyze.com/policies/privacy-policy",
+    "dsar_portal_url": "https://www.wyze.com/pages/data-sharing-opt-out"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Policy",
-      "Contact Privacy Team / Web Ticket"
+      "Wyze Privacy Policy (wyze.com/policies/privacy-policy)",
+      "Submit CCPA / Consumer Health Access Request",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Submit a manual CCPA Right to Know request via Wyze's privacy contact form or privacy email.",
-      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+      "Wyze provides no one-click bulk archive download for camera clips, smart scale biometrics, or device event logs.",
+      "Submit a verifiable data access request via the privacy contact procedures in **Wyze's Privacy Policy** (`wyze.com/policies/privacy-policy`) and **Consumer Health Data Privacy Policy**."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "statutory_limit_31_to_45d",
-    "typical_hours_min": 744,
-    "typical_hours_max": 1080,
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -53,51 +55,52 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Smart Device Logs, Cam Plus Events & Order History",
+        "category_name": "Account Profile, Orders & Smart Scale / Device Records (DSAR)",
         "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Cloud Camera Event Clips",
+        "status": "partial",
         "file_formats": [
-          "PDF"
+          "MEDIA_ORIGINAL"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": "14-day rolling cloud retention",
+        "notes": "Clips must be saved manually per event before 14-day expiration."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "AI Detection & Marketing Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Wyze Privacy Policy & Rights Disclosure",
-        "url": "https://www.wyze.com/pages/privacy-statement"
+        "title": "Wyze Privacy Policy",
+        "url": "https://www.wyze.com/policies/privacy-policy"
+      },
+      {
+        "title": "Wyze Consumer Health Data Privacy Policy",
+        "url": "https://www.wyze.com/pages/consumer-health-data-privacy-policy"
       }
     ]
   }

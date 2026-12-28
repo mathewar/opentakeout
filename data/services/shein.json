@@ -11,35 +11,38 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://us.shein.com/Privacy-Security-Policy-a-282.html",
-    "dsar_portal_url": "https://us.shein.com/Privacy-Security-Policy-a-282.html"
+    "privacy_policy_url": "https://us.shein.com/Consumer-Privacy-Notice-s-101.html",
+    "dsar_portal_url": "https://us.shein.com/Consumer-Privacy-Notice-s-101.html"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Policy",
-      "Contact Privacy Team / Web Ticket"
+      "SHEIN Consumer Privacy Notice (us.shein.com)",
+      "Privacy Request Portal / Support Ticket",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Submit a manual CCPA Right to Know request via SHEIN's privacy contact form or privacy email.",
-      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+      "SHEIN does not provide a self-service order-history or personal-data JSON/CSV download button inside app or web account settings.",
+      "Follow the US consumer rights instructions in **SHEIN's US Consumer Privacy Notice** (`us.shein.com/Consumer-Privacy-Notice-s-101.html`, updated Nov 2026) to submit a verifiable access request.",
+      "Fulfillment is manual and subject to a 45-day statutory window."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "statutory_limit_31_to_45d",
-    "typical_hours_min": 744,
+    "typical_hours_min": 504,
     "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -53,51 +56,40 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Order Records, Saved Items & Browsing Logs",
+        "category_name": "Account Profile, Orders & Reviews (DSAR)",
         "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Behavioral Recommendation & Ad-Tech Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "SHEIN Privacy Policy & Rights Disclosure",
-        "url": "https://us.shein.com/Privacy-Security-Policy-a-282.html"
+        "title": "SHEIN US Consumer Privacy Notice (Updated Nov 2026)",
+        "url": "https://us.shein.com/Consumer-Privacy-Notice-s-101.html"
       }
     ]
   }

@@ -11,19 +11,18 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://us.etrade.com/l/f/privacy-statement",
-    "dsar_portal_url": "https://us.etrade.com/l/f/privacy-statement"
+    "privacy_policy_url": "https://www.morganstanley.com/disclosures/us-privacy-policy-and-notice",
+    "dsar_portal_url": "https://www.morganstanley.com/wealth-general/privacy-inquiries"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Morgan Stanley U.S. Privacy Policy",
+      "Privacy Inquiries Portal (E*TRADE from Morgan Stanley)"
     ],
     "steps_markdown": [
-      "Open E*TRADE's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Submit a CCPA/CPRA privacy access request through **Morgan Stanley Privacy Inquiries** (`morganstanley.com/wealth-general/privacy-inquiries`), selecting **E*TRADE from Morgan Stanley**.",
+      "For brokerage transactions and gains/losses (exempt under GLBA), sign in on `etrade.com` and export **CSV** spreadsheets directly from **Transactions** and **Gains & Losses**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -41,11 +40,12 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developer.etrade.com/home"
   },
   "completeness": {
     "layer_a_provided_content": "partial",
@@ -54,35 +54,28 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Trade Activity, Gains/Losses & CCPA Summary",
+        "category_name": "Morgan Stanley / E*TRADE CCPA Disclosure",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Subject to GLBA carve-out for personal financial services accounts."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Trade Activity, Positions & Tax Lots",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Rolling multi-year online history"
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
@@ -94,12 +87,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "E*TRADE Privacy Policy & Rights Disclosure",
-        "url": "https://us.etrade.com/l/f/privacy-statement"
+        "title": "Morgan Stanley — U.S. Privacy Policy and Notice (including E*TRADE)",
+        "url": "https://www.morganstanley.com/disclosures/us-privacy-policy-and-notice"
+      },
+      {
+        "title": "Morgan Stanley — Privacy Inquiries Portal",
+        "url": "https://www.morganstanley.com/wealth-general/privacy-inquiries"
       }
     ]
   }

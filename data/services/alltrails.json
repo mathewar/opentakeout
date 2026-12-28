@@ -11,19 +11,18 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.alltrails.com/privacy",
-    "dsar_portal_url": "https://www.alltrails.com/my/settings"
+    "privacy_policy_url": "https://privacy.alltrails.com/",
+    "dsar_portal_url": "https://privacy.alltrails.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "AllTrails Web -> Activity -> Download Route (GPX/JSON)",
+      "AllTrails Privacy Center (privacy.alltrails.com) -> Request Account Data"
     ],
     "steps_markdown": [
-      "Sign in to AllTrails and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "For individual hikes/activities, open your activity on **AllTrails Web** and export immediately as **GPX Track**, **JSON Track**, KML, or Excel (all members can export their own activities).",
+      "For a full account archive (profile, reviews, lists, photos, and all activities), submit a self-service request through the **AllTrails Privacy Center** (`privacy.alltrails.com`, powered by Transcend)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,15 +31,16 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 1,
+    "typical_hours_max": 72,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
+      "GPX",
       "JSON",
       "CSV"
     ],
@@ -55,31 +55,29 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Recorded Trail Activities (GPX), Lists & Reviews",
+        "category_name": "Recorded Activities & Custom Maps",
+        "status": "included",
+        "file_formats": [
+          "GPX",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "AllTrails Help (Dec 2026) documents free export of own activities in GPX/JSON/KML formats."
+      },
+      {
+        "category_name": "Full Account Archive (Privacy Center)",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Trail Recommendation Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +90,20 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "AllTrails Privacy Policy & Rights Disclosure",
-        "url": "https://www.alltrails.com/privacy"
+        "title": "AllTrails Privacy Center",
+        "url": "https://privacy.alltrails.com/"
+      },
+      {
+        "title": "AllTrails Support — Downloading and Exporting Files (Dec 2026)",
+        "url": "https://support.alltrails.com/hc/en-us/articles/37230403315476-Downloading-and-exporting-files-from-AllTrails"
+      },
+      {
+        "title": "AllTrails Support — Request a Copy of Your Account Data",
+        "url": "https://support.alltrails.com/hc/en-us/articles/18177547076116-How-to-request-a-copy-of-your-AllTrails-account-data"
       }
     ]
   }

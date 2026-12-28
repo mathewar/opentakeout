@@ -15,33 +15,33 @@
     "dsar_portal_url": "https://turo.com/us/en/policies/privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Center",
-      "Data Access Request",
-      "Identity Document Verification"
+      "Turo Privacy Policy (turo.com/us/en/policies/privacy)",
+      "Submit Privacy Rights Request",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Submit a data access request through Turo's privacy portal.",
-      "Complete third-party identity verification (government photo ID upload requested for account verification)."
+      "Turo does not offer a self-service guest trip archive download (though hosts can export earnings CSVs from the Host dashboard).",
+      "To request a full CCPA/CPRA personal data archive (including trip logs, messages, and driver-license verification records), follow the request portal instructions in **Turo's Privacy Policy** (updated Dec 2026)."
     ],
-    "verification_method": "gov_id_required",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 600,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
+      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -49,37 +49,25 @@
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "partial",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Vehicle Trips, Host/Guest Messages & Verification Logs",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Profile, Trip Bookings, Host Earnings & Messages",
         "status": "included",
         "file_formats": [
-          "JSON",
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Risk, Telematics & Insurance Scoring Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,17 +77,15 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "GOV_ID_REQUIRED",
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Turo Privacy Policy & Rights Disclosure",
+        "title": "Turo Privacy Policy (Updated Dec 2026)",
         "url": "https://turo.com/us/en/policies/privacy"
       }
     ]

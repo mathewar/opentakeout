@@ -17,24 +17,26 @@
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Notice",
-      "Manual Privacy Request Ticket"
+      "ADT Legal -> Privacy Policy",
+      "Submit CCPA / State Privacy Request (Webform or Toll-Free Phone)",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Locate the manual CCPA contact channel in ADT's privacy notice and submit a written data request.",
-      "Requests routinely trigger 45-day statutory extension notices before partial delivery."
+      "ADT provides no self-service export tool inside the ADT+ app or MyADT portal for alarm monitoring logs, billing history, or camera clips.",
+      "Submit a verifiable consumer request via the privacy webform or phone line listed in **ADT's Privacy Policy** (`adt.com/about-adt/legal/privacy-policy`).",
+      "ADT verifies request details against existing customer records and claims the full **45-day** statutory window (extendable to 90 days)."
     ],
-    "verification_method": "gov_id_required",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "extended_over_45d",
-    "typical_hours_min": 1104,
-    "typical_hours_max": 1680,
-    "statutory_max_days_claimed": 90,
-    "download_link_expiry_hours": 24
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 720,
+    "typical_hours_max": 1080,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -48,58 +50,50 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "excluded",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Security Monitoring Logs, Contracts & Account Records",
-        "status": "excluded",
+        "category_name": "Account Profile, Monitoring & Billing Disclosure (DSAR)",
+        "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default",
+        "notes": "Flat PDF disclosure via manual privacy queue."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Security Telemetry & Marketing Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "SHORT_LINK_EXPIRY",
-    "CA_RESIDENTS_ONLY",
-    "GOV_ID_REQUIRED",
     "PDF_FLAT_DUMP",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "ADT Privacy Policy & Rights Disclosure",
+        "title": "ADT Privacy Policy",
         "url": "https://www.adt.com/about-adt/legal/privacy-policy"
+      },
+      {
+        "title": "ADT+ App Privacy Policy",
+        "url": "https://www.adt.com/adt-plus-app/privacy-policy"
       }
     ]
   }

@@ -12,74 +12,74 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.canva.com/policies/privacy-policy/",
-    "dsar_portal_url": "https://www.canva.com/settings/your-account"
+    "dsar_portal_url": "https://www.canva.com/trust/privacy/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
       "Account Settings",
-      "Privacy Center",
+      "Your Account / Privacy",
       "Download Your Data"
     ],
     "steps_markdown": [
-      "Sign in to Canva and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to Canva and navigate to **Account Settings -> Privacy** (or Canva Trust Center) to request a personal account data download.",
+      "Individual designs can also be exported manually as PNG, JPG, PDF, SVG, or MP4, though there is no single bulk ZIP export for editable native Canva project templates.",
+      "Canva notifies you by email when the personal data archive is compiled for download."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "structured_documented",
+    "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "MEDIA_ORIGINAL",
+      "PDF"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Uploaded Assets, Design Exports & Account Profile",
+        "category_name": "Account Profile & Billing History",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Provided via Canva personal data download request."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Uploaded Media & Designs",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL",
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Editable design layouts remain proprietary to Canva; exports are flattened media or PDF files."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "AI Magic Studio & Behavioral Profiling",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +89,20 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Canva Privacy Policy & Rights Disclosure",
+        "title": "Canva Privacy Policy (Updated Dec 2026)",
         "url": "https://www.canva.com/policies/privacy-policy/"
+      },
+      {
+        "title": "Canva Trust Center — Privacy",
+        "url": "https://www.canva.com/trust/privacy/"
       }
     ]
   }

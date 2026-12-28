@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://docs.roku.com/published/userprivacypolicy/en/us",
-    "dsar_portal_url": "https://my.roku.com/account/privacy"
+    "privacy_policy_url": "https://docs.roku.com/published/userprivacypolicy",
+    "dsar_portal_url": "https://docs.roku.com/published/usstatelawprivacynotice-tables"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Roku Privacy Policy / US State Law Notice",
+      "Roku Privacy Choices Webform",
+      "Verify Roku Account Email"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Roku footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Roku does not offer a self-service export button inside `my.roku.com` for ACR (Automatic Content Recognition) viewing telemetry or app usage logs.",
+      "Follow the intake instructions in **Roku's Privacy Policy** (`docs.roku.com/published/userprivacypolicy`) and **US State Law Privacy Notice** to submit a verifiable consumer access request.",
+      "Statutory access disclosures are state-gated to US privacy-law states and processed within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -55,52 +56,46 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Device Telemetry, Channel Subscriptions & ACR Settings",
+        "category_name": "Roku Account, Billing & Channel Activity (DSAR)",
         "status": "partial",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Smart TV ACR Viewing Telemetry & Ad Profiles",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Automatic Content Recognition and ad-targeting inferences are disclosed as collected/shared but omitted from self-service exports."
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
     "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Roku Privacy Policy & Rights Disclosure",
-        "url": "https://docs.roku.com/published/userprivacypolicy/en/us"
+        "title": "Roku Privacy Policy (Updated Nov 2026)",
+        "url": "https://docs.roku.com/published/userprivacypolicy"
+      },
+      {
+        "title": "Roku US State Law Privacy Notice Tables (Nov 2026)",
+        "url": "https://docs.roku.com/published/usstatelawprivacynotice-tables"
       }
     ]
   }

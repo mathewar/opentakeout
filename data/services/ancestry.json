@@ -12,37 +12,39 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.ancestry.com/c/legal/privacystatement",
-    "dsar_portal_url": "https://www.ancestry.com/account/profile"
+    "dsar_portal_url": "https://www.ancestry.com/account/signin"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "DNA Settings -> Download DNA Data (TXT/ZIP)",
+      "Tree Settings -> Export Tree (GEDCOM)",
+      "Privacy Center -> Download Personal Data"
     ],
     "steps_markdown": [
-      "Sign in to Ancestry and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Download your **raw DNA genotyping file** directly from **DNA Settings -> Download DNA Data** (requires re-authentication and secondary email confirmation).",
+      "Export your family trees in standard open **GEDCOM** format via **Tree Settings -> Export Tree**.",
+      "For CCPA/CPRA account personal data disclosures beyond DNA/trees, submit a request through Ancestry's Privacy Statement portal."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": false,
-    "confirmation_window_hours": null,
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "TSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +57,29 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Raw DNA Data, Family Trees (GEDCOM) & Records",
+        "category_name": "Raw DNA Genotyping Data & Family Trees (GEDCOM)",
+        "status": "included",
+        "file_formats": [
+          "TSV",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Self-service raw DNA text/TSV download and GEDCOM tree export."
+      },
+      {
+        "category_name": "Account Profile & Subscription Records",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Ethnicity Algorithm & Research Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +89,20 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Ancestry Privacy Policy & Rights Disclosure",
-        "url": "https://www.ancestry.com/c/legal/privacystatement"
+        "title": "AncestryDNA Informed Consent & Privacy Disclosures",
+        "url": "https://www.ancestrycdn.com/dnasample-consent/en/4aef6e1af1e03d89197768436c45ab1a.html"
+      },
+      {
+        "title": "Ancestry Privacy Policy CCPA Analysis (Jan 2026)",
+        "url": "https://terms.law/Privacy-Watchdog/dna-testing/ancestry/"
       }
     ]
   }

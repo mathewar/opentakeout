@@ -12,37 +12,38 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.bestbuy.com/site/help-topics/privacy-policy/pcmcat204400050062.c?id=pcmcat204400050062",
-    "dsar_portal_url": "https://www.bestbuy.com/us-privacy-hub"
+    "dsar_portal_url": "https://www.bestbuy.com/site/privacy-policy/state-privacy-rights/pcmcat204400050063.c?id=pcmcat204400050063"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Best Buy Privacy Hub",
+      "State Privacy Rights -> Access My Information",
+      "Verify BestBuy.com Account"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Best Buy footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit **Best Buy's State Privacy Rights Hub** (`bestbuy.com/site/privacy-policy/state-privacy-rights/...`) to initiate an Access / Right to Know request.",
+      "Best Buy does not offer a self-service CSV/JSON order-history download inside My Best Buy account settings.",
+      "Statutory access disclosures follow a 45-day ceiling and are scoped to qualifying US state privacy laws."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,56 +51,48 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Purchase Receipts, Geek Squad & My Best Buy History",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "My Best Buy Profile, Purchase History & Geek Squad Records",
         "status": "included",
         "file_formats": [
-          "CSV",
-          "PDF"
+          "PDF",
+          "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Best Buy Ads & Retail Media Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
     "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Best Buy Privacy Policy & Rights Disclosure",
+        "title": "Best Buy State Privacy Rights (Updated Jul 2026)",
+        "url": "https://www.bestbuy.com/site/privacy-policy/state-privacy-rights/pcmcat204400050063.c?id=pcmcat204400050063"
+      },
+      {
+        "title": "Best Buy Privacy Policy Hub (Jan 2026)",
         "url": "https://www.bestbuy.com/site/help-topics/privacy-policy/pcmcat204400050062.c?id=pcmcat204400050062"
       }
     ]

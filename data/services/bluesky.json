@@ -12,18 +12,18 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://bsky.social/about/support/privacy-policy",
-    "dsar_portal_url": "https://bsky.app/settings/account"
+    "dsar_portal_url": "https://bsky.network/blog/repo-export/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Settings -> Account -> Export my data",
+      "(or AT Protocol XRPC com.atproto.sync.getRepo)"
     ],
     "steps_markdown": [
-      "Sign in to your Bluesky account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open **Settings -> Account -> Export my data** in Bluesky (or call `com.atproto.sync.getRepo` directly against your Personal Data Server).",
+      "Download your cryptographically signed **CAR repository archive** containing every post, follow, like, list, and profile record in open **AT Protocol** format — plus full PDS migration support without losing your handle or social graph.",
+      "Direct messages (private chats) are stored outside the public ATProto repo and require a privacy request per `bsky.social/about/support/privacy-policy`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +32,45 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "JSON",
-      "CSV"
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://atproto.com/specs/repository"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "AT Protocol Repository (CAR), Posts, Media & Follows",
+        "category_name": "AT Protocol Repository (Posts, Follows, Likes, Blocks)",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Open cryptographic CAR/JSON repository export plus live server-to-server PDS portability."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Uploaded Media Blobs",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Retrievable directly via com.atproto.sync.listBlobs and getBlob."
       }
     ]
   },
@@ -93,12 +81,16 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Bluesky Privacy Policy & Rights Disclosure",
-        "url": "https://bsky.social/about/support/privacy-policy"
+        "title": "AT Protocol — Download and Parse Repository Exports",
+        "url": "https://bsky.network/blog/repo-export/"
+      },
+      {
+        "title": "AT Protocol Repository Specification",
+        "url": "https://atproto.com/specs/repository"
       }
     ]
   }

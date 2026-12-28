@@ -12,18 +12,17 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://vimeo.com/privacy",
-    "dsar_portal_url": "https://vimeo.com/settings/account/privacy"
+    "dsar_portal_url": "https://help.vimeo.com/hc/en-us/articles/17645666862609-Is-Vimeo-compliant-with-the-CCPA-and-other-US-state-privacy-laws"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Vimeo Library -> Download Original Videos",
+      "Vimeo API / Privacy Help Center -> Submit CCPA Access Request"
     ],
     "steps_markdown": [
-      "Sign in to Vimeo and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Creators can download original uploaded video files at any time from **Vimeo Library** or bulk-extract metadata and source links via the **Vimeo REST API**.",
+      "For CCPA/CPRA personal data reports (account records, billing, viewer history), submit a request through the privacy channels documented in **Vimeo's US State Privacy Compliance Help**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,54 +31,53 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 1,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
+      "MEDIA_ORIGINAL",
       "JSON",
       "CSV"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developer.vimeo.com/api/reference"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Uploaded Videos, Metadata & Channel Analytics",
+        "category_name": "Uploaded Original Video Files & Metadata",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Direct downloads plus full Vimeo REST API."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account, Billing & Analytics CSVs",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Marketing & Profiling Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +90,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Vimeo Privacy Policy & Rights Disclosure",
-        "url": "https://vimeo.com/privacy"
+        "title": "Vimeo Help — CCPA and US State Privacy Law Compliance",
+        "url": "https://help.vimeo.com/hc/en-us/articles/17645666862609-Is-Vimeo-compliant-with-the-CCPA-and-other-US-state-privacy-laws"
+      },
+      {
+        "title": "Vimeo Privacy Help Center",
+        "url": "https://help.vimeo.com/hc/en-us/sections/12397318942993-Privacy"
       }
     ]
   }

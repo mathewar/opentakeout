@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://tripadvisor.mediaroom.com/us-privacy-policy",
-    "dsar_portal_url": "https://tripadvisor.mediaroom.com/us-privacy-policy"
+    "privacy_policy_url": "https://tripadvisor.mediaroom.com/US-privacy-policy",
+    "dsar_portal_url": "https://privacyportal-cdn.onetrust.com/dsarwebform/da774af3-e615-4e8c-8a28-3d13e98367c5/31a9cb36-8e8d-465a-977a-3fe628929deb.html"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Tripadvisor Privacy Statement",
+      "Tripadvisor OneTrust DSAR Webform",
+      "Verify Email"
     ],
     "steps_markdown": [
-      "Open Tripadvisor's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Open the **Tripadvisor OneTrust Privacy Request Form** linked from `tripadvisor.mediaroom.com/US-privacy-policy`.",
+      "Submit an Access / Right to Know request for your reviews, forum posts, saved trips, and booking history.",
+      "Complete email verification and wait up to 45 days for compilation."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 24,
-    "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +51,24 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Published Reviews, Travel Photos & Saved Trips",
+        "category_name": "Reviews, Photos, Forum Posts & Saved Trips (DSAR)",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Traveler Interest & Ad Targeting Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -94,12 +83,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Tripadvisor Privacy Policy & Rights Disclosure",
-        "url": "https://tripadvisor.mediaroom.com/us-privacy-policy"
+        "title": "Tripadvisor US Privacy and Cookies Statement",
+        "url": "https://tripadvisor.mediaroom.com/US-privacy-policy"
+      },
+      {
+        "title": "Tripadvisor OneTrust DSAR Webform",
+        "url": "https://privacyportal-cdn.onetrust.com/dsarwebform/da774af3-e615-4e8c-8a28-3d13e98367c5/31a9cb36-8e8d-465a-977a-3fe628929deb.html"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "slug": "fitbit",
   "name": "Fitbit",
-  "parent_company": "Alphabet Inc.",
+  "parent_company": "Alphabet Inc. (Google LLC)",
   "primary_domain": "fitbit.com",
   "vertical": "health-fitness",
   "us_rank_tier": "top_100",
@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://policies.google.com/privacy",
+    "privacy_policy_url": "https://support.google.com/product-documentation/answer/14815921?hl=en",
     "dsar_portal_url": "https://takeout.google.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Google Takeout (takeout.google.com)",
+      "Select Fitbit",
+      "Create Export (ZIP: JSON / CSV)"
     ],
     "steps_markdown": [
-      "Sign in to your Fitbit account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Because Fitbit accounts migrated to Google Accounts, open **Google Takeout** (`takeout.google.com`), deselect all, and check **Fitbit**.",
+      "Choose your archive size and delivery destination (download link or Google Drive/Dropbox/OneDrive transfer) and click **Create export**.",
+      "Download the ZIP archive containing structured **JSON** and **CSV** files for sleep, heart rate, steps, workouts, and GPS data (or query via the **Fitbit Web API**)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,9 +32,9 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
     "download_link_expiry_hours": 168
   },
@@ -46,43 +47,32 @@
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://dev.fitbit.com/build/reference/web-api/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Heart Rate, Sleep, Steps & GPS Logs via Google Takeout",
+        "category_name": "Heart Rate, Sleep Stages, Steps, SpO2 & Workouts",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Exported via Google Takeout with comprehensive JSON/CSV structure."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Readiness & Wellness Inferences",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -93,12 +83,16 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Fitbit Privacy Policy & Rights Disclosure",
-        "url": "https://policies.google.com/privacy"
+        "title": "Google Help — Fitbit Privacy Policy (Updated Feb 2026)",
+        "url": "https://support.google.com/product-documentation/answer/14815921?hl=en"
+      },
+      {
+        "title": "Google Health & Data Privacy (Fitbit)",
+        "url": "https://safety.google/intl/en_us/products/health/"
       }
     ]
   }

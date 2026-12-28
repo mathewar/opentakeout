@@ -11,78 +11,61 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.apple.com/legal/privacy/",
+    "privacy_policy_url": "https://www.apple.com/legal/privacy/data/en/health-app/",
     "dsar_portal_url": "https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "iPhone Health App",
+      "Tap Profile Picture (Top Right)",
+      "Export All Health Data"
     ],
     "steps_markdown": [
-      "Sign in to your Apple Health account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open the **Health** app on your iPhone, tap your **profile picture** in the upper-right corner, and tap **Export All Health Data**.",
+      "iOS compiles an immediate local ZIP archive containing structured **XML** health records, **GPX** workout routes, ECG CSVs, and clinical records (CDA) with zero cloud round-trip.",
+      "Note: Export must be initiated on iPhone (no web portal because Apple Health data is end-to-end encrypted on device / iCloud)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.15,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
+      "XML",
+      "GPX",
       "CSV"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://developer.apple.com/documentation/healthkit"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "On-Device Health Records, Workouts & ECGs (XML/GPX)",
+        "category_name": "Biometrics, Workouts, Sleep & Clinical Records",
         "status": "included",
         "file_formats": [
-          "JSON",
+          "XML",
+          "GPX",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Complete on-device XML/GPX export documented in Apple Support and Health App Privacy Notice (Dec 2026)."
       }
     ]
   },
@@ -91,14 +74,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Apple Health Privacy Policy & Rights Disclosure",
-        "url": "https://www.apple.com/legal/privacy/"
+        "title": "Apple Legal — Health App & Privacy (Dec 2026)",
+        "url": "https://www.apple.com/legal/privacy/data/en/health-app/"
+      },
+      {
+        "title": "Apple Support — Share Your Health Data on iPhone (XML Export)",
+        "url": "https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios"
       }
     ]
   }

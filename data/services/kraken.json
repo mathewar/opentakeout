@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.kraken.com/legal/privacy",
-    "dsar_portal_url": "https://support.kraken.com/hc/en-us/articles/208267878-How-to-export-your-account-history"
+    "dsar_portal_url": "https://support.kraken.com/articles/document-center"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Profile Icon",
+      "Statements (Document Center)",
+      "Export Statement"
     ],
     "steps_markdown": [
-      "Sign in to your Kraken account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in on Kraken or Kraken Pro, click your **Profile icon -> Statements**, and click **Export Statement**.",
+      "Pick specific export types (**Account Statement**, **Trades**, **Ledgers**, or **Balances**), filter by date range, assets, and columns, and choose **CSV** (or PDF).",
+      "Check back in the **On-demand statements** list (Kraken notes it does not send email alerts when ready) and download within **14 days**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,62 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 168,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": 336
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "PDF"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://docs.kraken.com/api/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Full Trade & Ledger History (CSV + REST API)",
+        "category_name": "Trades History & Execution Details",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Kraken publishes an official field-by-field Trades History CSV guide; supports date, asset, and column filters."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Ledger History (Deposits, Withdrawals, Fees, Staking)",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
+        "category_name": "Historical Balance Snapshots",
+        "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Internal Risk / Marketing Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +96,24 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Kraken Privacy Policy & Rights Disclosure",
-        "url": "https://www.kraken.com/legal/privacy"
+        "title": "Kraken Support — Download or Request Documents on Kraken Pro",
+        "url": "https://support.kraken.com/articles/document-center"
+      },
+      {
+        "title": "Kraken Support — Export Your Account History",
+        "url": "https://support.kraken.com/articles/208267878-how-to-export-your-account-history"
+      },
+      {
+        "title": "Kraken Support — Trades History CSV Field Documentation",
+        "url": "https://support.kraken.com/articles/360001184886-how-to-interpret-trades-history-fields"
       }
     ]
   }

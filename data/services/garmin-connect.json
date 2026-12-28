@@ -17,13 +17,14 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "garmin.com/account/datamanagement",
+      "Export Your Data",
+      "Request Data Export (or Per-Activity FIT/GPX/CSV)"
     ],
     "steps_markdown": [
-      "Sign in to your Garmin Connect account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "For individual workouts, open any activity in **Garmin Connect Web**, click the gear icon, and export original **FIT**, **GPX**, **TCX**, or **CSV** splits immediately.",
+      "For a complete lifetime archive of all Garmin Connect biometric, sleep, and activity records, visit **Garmin Account Data Management** (`garmin.com/en-US/account/datamanagement/exportdata/`) and click **Request Data Export**.",
+      "Garmin emails a secure download link typically within 24–48 hours containing original FIT files and structured JSON summaries."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,58 +32,57 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 1,
+    "typical_hours_max": 48,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
+      "FIT",
+      "GPX",
       "JSON",
       "CSV"
     ],
-    "has_data_dictionary_readme": true,
-    "has_direct_portability_api": true,
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Original FIT/GPX Workouts, Sleep & Biometric Telemetry",
+        "category_name": "Original Device FIT Activities, GPS Tracks & Splits",
         "status": "included",
         "file_formats": [
-          "JSON",
+          "FIT",
+          "GPX",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Per-activity instant export plus full Account Data Management bulk archive."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Sleep, HRV, Body Battery & Wellness Telemetry",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Training Readiness & VO2 Max Derived Metrics",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -93,11 +93,15 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Garmin Connect Privacy Policy & Rights Disclosure",
+        "title": "Garmin Support — How Do I Export Data Out of Garmin Connect?",
+        "url": "https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8"
+      },
+      {
+        "title": "Garmin Connect Privacy Policy",
         "url": "https://www.garmin.com/en-US/privacy/connect/"
       }
     ]

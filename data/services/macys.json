@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://customerservice-macys.com/articles/privacy-notice",
-    "dsar_portal_url": "https://customerservice-macys.com/articles/privacy-notice"
+    "privacy_policy_url": "https://www.macys.com/customer-service/articles/macys-and-macyscom-notice-of-privacy-practices-2",
+    "dsar_portal_url": "https://www.macys.com/customer-service/articles/highlights-of-macys-inc-notice-of-privacy-practices"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Macy's Notice of Privacy Practices",
+      "Submit Privacy Rights Request Form",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Open Macy's's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Open **Macy's Notice of Privacy Practices** (`macys.com/customer-service/articles/macys-and-macyscom-notice-of-privacy-practices-2`, updated Jan 2026) and launch the Privacy Rights intake form.",
+      "Submit an Access / Right to Know request for your Star Rewards and macys.com purchase records.",
+      "Fulfillment is manual, state-gated under US privacy laws, and delivered within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
-    "typical_hours_max": 720,
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 504,
+    "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "pdf_only",
@@ -54,52 +55,44 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Star Rewards Purchases & Online Order Records",
+        "category_name": "Star Rewards Profile & Purchase Disclosure (DSAR)",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Macy's Media Network Ad Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
     "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Macy's Privacy Policy & Rights Disclosure",
-        "url": "https://customerservice-macys.com/articles/privacy-notice"
+        "title": "Macy's and macys.com Notice of Privacy Practices",
+        "url": "https://www.macys.com/customer-service/articles/macys-and-macyscom-notice-of-privacy-practices-2"
+      },
+      {
+        "title": "Highlights of Macy's Privacy Practices (Updated Jan 2026)",
+        "url": "https://www.macys.com/customer-service/articles/highlights-of-macys-inc-notice-of-privacy-practices"
       }
     ]
   }

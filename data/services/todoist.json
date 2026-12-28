@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://todoist.com/privacy",
-    "dsar_portal_url": "https://app.todoist.com/app/settings/backups"
+    "privacy_policy_url": "https://doist.com/privacy",
+    "dsar_portal_url": "https://todoist.com/help/articles/export-a-project-as-a-csv-file-or-url"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Project Menu (...)",
+      "Export as CSV",
+      "(or Settings -> Backups / REST API)"
     ],
     "steps_markdown": [
-      "Sign in to your Todoist account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open any Todoist project, click the **three-dots menu (...)**, and select **Export as CSV**.",
+      "Note that official CSV exports only include **active (uncompleted) tasks**; completed task history requires using the documented **Todoist REST / Sync API** or Pro automatic backups.",
+      "For formal CCPA/GDPR personal data archives, submit a request through Doist's privacy contact listed in `doist.com/privacy`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +33,47 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.15,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://developer.todoist.com/rest/v2/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Projects, Tasks, Comments & Automated CSV Backups",
+        "category_name": "Active Projects & Tasks",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Per-project CSV export is free and instant."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Completed Task History & Automatic Backups",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Standard project CSV omits completed tasks; full activity requires Todoist API or paid backups."
       }
     ]
   },
@@ -91,14 +82,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "TRUNCATED_HISTORY"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Todoist Privacy Policy & Rights Disclosure",
-        "url": "https://todoist.com/privacy"
+        "title": "Doist Privacy Policy",
+        "url": "https://doist.com/privacy"
+      },
+      {
+        "title": "Todoist Developer API Documentation",
+        "url": "https://developer.todoist.com/rest/v2/"
       }
     ]
   }
