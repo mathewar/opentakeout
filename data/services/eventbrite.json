@@ -1,0 +1,115 @@
+{
+  "slug": "eventbrite",
+  "name": "Eventbrite",
+  "parent_company": "Eventbrite, Inc.",
+  "primary_domain": "eventbrite.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://privacy.eventbrite.com/policies",
+    "dsar_portal_url": "https://privacy.eventbrite.com/about",
+    "export_portal_name": "Eventbrite Privacy Center"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "privacy.eventbrite.com/about",
+      "Make a Privacy Request",
+      "Download My Data (Transcend Portal)"
+    ],
+    "steps_markdown": [
+      "Visit the automated **Eventbrite Privacy Center** (`privacy.eventbrite.com/about`) powered by Transcend.",
+      "Click **Make a Privacy Request**, authenticate with your Eventbrite account or email, and select **Download My Data**.",
+      "Download your compiled structured ZIP archive (typically delivered within 1–7 days) containing attendee orders, saved events, and organizer records; organizers can also export CSV attendee reports directly."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://www.eventbrite.com/platform/api"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Event Tickets, Order History & Organizer Event Listings",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Automated Transcend export covers attendee orders and organizer event records; Eventbrite REST API also provides programmatic JSON access."
+      },
+      {
+        "category_name": "Followed Organizers, Saved Events & Account Metadata",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes profile fields, saved bookmarks, and organizer follow lists."
+      },
+      {
+        "category_name": "Event Discovery & Interest Recommendation Profiles",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Explicit category preferences are included while real-time feed ranking weights remain partial."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Eventbrite Privacy Center",
+        "url": "https://privacy.eventbrite.com/about"
+      },
+      {
+        "title": "Eventbrite Privacy Policies Summary",
+        "url": "https://privacy.eventbrite.com/policies"
+      },
+      {
+        "title": "Eventbrite Security Guide",
+        "url": "https://www.eventbrite.com/security/"
+      }
+    ]
+  }
+}

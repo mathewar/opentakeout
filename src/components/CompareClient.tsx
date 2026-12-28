@@ -32,6 +32,8 @@ const PRESETS: Array<{ label: string; slugs: string[] }> = [
   { label: "Cloud & Photos", slugs: ["google-photos", "icloud-photos", "dropbox", "microsoft-onedrive"] },
   { label: "Email Providers", slugs: ["gmail", "icloud-mail", "outlook-com", "proton-mail"] },
   { label: "Dating Apps", slugs: ["hinge", "tinder", "bumble", "grindr"] },
+  { label: "Healthcare & Insurance", slugs: ["epic-mychart", "cvs", "geico", "progressive"] },
+  { label: "Reading & Learning", slugs: ["goodreads", "kindle", "duolingo", "coursera"] },
   { label: "Social Platforms", slugs: ["instagram", "tiktok", "x", "reddit"] },
   { label: "Fitness & Wearables", slugs: ["strava", "whoop", "peloton", "garmin-connect"] },
 ];

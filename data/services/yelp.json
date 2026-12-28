@@ -1,0 +1,111 @@
+{
+  "slug": "yelp",
+  "name": "Yelp",
+  "parent_company": "Yelp Inc.",
+  "primary_domain": "yelp.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.yelp-support.com/article/How-do-I-make-a-data-rights-request?l=en_US",
+    "dsar_portal_url": "https://www.yelp-support.com/article/How-can-I-access-my-Yelp-data?l=en_US"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Yelp Account Settings",
+      "Privacy Settings",
+      "Download Your Data"
+    ],
+    "steps_markdown": [
+      "Sign in to your **Yelp** account on the web and navigate to **Account Settings -> Privacy Settings** to launch Yelp's self-service **Data Download Tool**.",
+      "Submit your request and wait a few days for Yelp to email your secure download link.",
+      "Download the ZIP archive containing your authored reviews, uploaded photos, bookmarks, check-ins, and direct messages in structured JSON/HTML."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 120,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Authored Reviews, Tips, Photos & Videos",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Complete archive of user-authored reviews (including unrecommended/filtered reviews), business tips, and original uploaded photos."
+      },
+      {
+        "category_name": "Bookmarks, Collections, Check-Ins, Reservations & Messages",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes saved business collections, friend list, check-ins, and quotes/messages exchanged with local businesses."
+      },
+      {
+        "category_name": "Recommendation Software Trust Scores & Ad Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Yelp's automated review-recommendation trust scores and ad-targeting inferences are excluded."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Yelp Support Center: How can I access my Yelp data?",
+        "url": "https://www.yelp-support.com/article/How-can-I-access-my-Yelp-data?l=en_US"
+      },
+      {
+        "title": "Yelp Support Center: How do I make a data rights request?",
+        "url": "https://www.yelp-support.com/article/How-do-I-make-a-data-rights-request?l=en_US"
+      }
+    ]
+  }
+}

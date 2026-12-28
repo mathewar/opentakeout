@@ -1,0 +1,116 @@
+{
+  "slug": "epic-mychart",
+  "name": "Epic MyChart",
+  "parent_company": "Epic Systems Corporation",
+  "primary_domain": "mychart.org",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.mychart.org/l/en-us/",
+    "dsar_portal_url": "https://www.mychart.org/l/en-us/login/",
+    "export_portal_name": "MyChart Download / FHIR Patient Access"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Health System MyChart Portal",
+      "Menu -> Sharing Hub -> Download Formal Copy / Visit Summary",
+      "Or Connect SMART on FHIR App (Apple Health / Open@Epic)"
+    ],
+    "steps_markdown": [
+      "Sign in to your healthcare provider's **MyChart** portal (or link organizations via `mychart.org`).",
+      "Open **Menu -> Sharing Hub -> Download a copy of your record** to immediately export a structured **C-CDA XML** and human-readable **PDF** ZIP archive of visits, medications, allergies, and lab results.",
+      "For continuous machine-readable portability under the federal **21st Century Cures Act**, connect any **SMART on FHIR R4** app (such as Apple Health Records) using Open@Epic patient OAuth."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.5,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "XML",
+      "JSON",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://open.epic.com/Tutorial/PatientAuthentication"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "USCDI Clinical Summary, Labs, Medications, Immunizations & Clinical Notes",
+        "status": "included",
+        "file_formats": [
+          "XML",
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Exported immediately as HL7 C-CDA XML + PDF via Sharing Hub and as structured FHIR R4 JSON via patient-authorized apps."
+      },
+      {
+        "category_name": "Appointments, Billing Statements & Patient-Provider Messages",
+        "status": "included",
+        "file_formats": [
+          "PDF",
+          "XML"
+        ],
+        "lookback_limit": null,
+        "notes": "Formal EHI export requests through the provider's HIM department cover full Designated Record Set records beyond standard visit summaries."
+      },
+      {
+        "category_name": "Full DICOM Medical Imaging & Health-System Specific Extensions",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Radiology reports are included instantly, while raw DICOM imaging files often require a separate health-system HIM request."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Open@Epic: Patient Authentication & SMART on FHIR API Documentation",
+        "url": "https://open.epic.com/Tutorial/PatientAuthentication"
+      },
+      {
+        "title": "Epic Share Everywhere FAQ",
+        "url": "https://shareeverywhere.epic.com/FAQ"
+      },
+      {
+        "title": "Epic Patient Experience & MyChart Overview",
+        "url": "https://www.epic.com/software/patient-experience/"
+      }
+    ]
+  }
+}

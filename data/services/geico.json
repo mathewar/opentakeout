@@ -1,0 +1,109 @@
+{
+  "slug": "geico",
+  "name": "GEICO",
+  "parent_company": "Berkshire Hathaway Inc.",
+  "primary_domain": "geico.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.geico.com/privacy/",
+    "dsar_portal_url": "https://www.geico.com/privacy/"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "geico.com/privacy",
+      "Notice of Collection for California Residents",
+      "Submit Privacy Request"
+    ],
+    "steps_markdown": [
+      "Visit **geico.com/privacy** to access GEICO's CCPA privacy request workflow (policy and claims records are largely carved out under GLBA/insurance exemptions).",
+      "Complete identity verification using policy/account details and wait up to 45 days for a compiled personal information disclosure.",
+      "Policyholders can separately download individual policy declaration pages and billing statements as flat PDFs inside **My Account** (`geico.com/account`)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Policy Declarations, Billing Statements & Claims Documents",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Delivered as flat PDF documents; many core insurance underwriting records are treated as GLBA-exempt from CCPA portability."
+      },
+      {
+        "category_name": "Non-Exempt Website & Quote Inquiry Personal Information",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "12 months",
+        "notes": "CCPA Right to Know disclosures cover non-GLBA marketing and web-quote records."
+      },
+      {
+        "category_name": "DriveEasy Telematics Driving Scores & Actuarial Risk Models",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Raw telematics trip logs and proprietary actuarial risk/pricing scores are not exportable in structured formats."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "PDF_FLAT_DUMP",
+    "CA_RESIDENTS_ONLY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "GEICO Privacy Request and Policies",
+        "url": "https://www.geico.com/privacy/"
+      },
+      {
+        "title": "GEICO Legal & Security Disclosures",
+        "url": "https://www.geico.com/legal/"
+      }
+    ]
+  }
+}

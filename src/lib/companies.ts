@@ -199,6 +199,12 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     displayName: "Match Group, Inc.",
     primaryDomain: "mtch.com",
   },
+  "Recruit Holdings Co., Ltd.": {
+    slug: "recruit-holdings",
+    shortName: "Recruit Holdings",
+    displayName: "Recruit Holdings Co., Ltd.",
+    primaryDomain: "indeed.com",
+  },
 };
 
 export function slugifyCompanyName(parentCompany: string): string {

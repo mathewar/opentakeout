@@ -1,0 +1,111 @@
+{
+  "slug": "progressive",
+  "name": "Progressive",
+  "parent_company": "The Progressive Corporation",
+  "primary_domain": "progressive.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.progressive.com/privacy/privacy-data-request/",
+    "dsar_portal_url": "https://privacyrequest.progressive.com/",
+    "export_portal_name": "Progressive Privacy Web Form"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "progressive.com/privacy/privacy-data-request",
+      "privacyrequest.progressive.com (California Residents)",
+      "Complete Web Form & Verify Identity"
+    ],
+    "steps_markdown": [
+      "Visit **privacyrequest.progressive.com** (explicitly scoped to California residents under the CCPA, with broad GLBA carve-outs for insurance policy records).",
+      "Submit your identifying details and wait up to 45 days for Progressive to process non-exempt personal information disclosures.",
+      "Individual insurance policy documents and billing statements must be downloaded one by one as flat PDFs from your Progressive online account."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Non-Exempt California CCPA Personal Information Disclosures",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "12 months",
+        "notes": "Progressive's Privacy Web Form explicitly notes that not all personal information maintained is subject to CCPA due to GLBA/insurance exemptions."
+      },
+      {
+        "category_name": "Policy Declarations, Claims & Billing Statements",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Available only as flat PDF downloads per policy period rather than structured CSV/JSON archives."
+      },
+      {
+        "category_name": "Snapshot Telematics Driving Telemetry & Underwriting Scores",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Raw Snapshot driving-event telemetry and actuarial pricing models are not exportable in portable formats."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "PDF_FLAT_DUMP",
+    "CA_RESIDENTS_ONLY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Progressive California Privacy Notice and Rights",
+        "url": "https://www.progressive.com/privacy/privacy-data-request/"
+      },
+      {
+        "title": "Progressive Privacy Web Form",
+        "url": "https://privacyrequest.progressive.com/"
+      }
+    ]
+  }
+}

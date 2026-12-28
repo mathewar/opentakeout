@@ -1,0 +1,109 @@
+{
+  "slug": "redfin",
+  "name": "Redfin",
+  "parent_company": "Redfin Corporation",
+  "primary_domain": "redfin.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.redfin.com/about/privacy-policy",
+    "dsar_portal_url": "https://www.redfin.com/about/privacy-policy"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "redfin.com/about/privacy-policy",
+      "Your Privacy Rights -> Data Access Request",
+      "Privacy Webform / Support Verification"
+    ],
+    "steps_markdown": [
+      "Redfin does not provide an automated one-click Download My Data button inside account settings.",
+      "Submit a personal data access request via the privacy request process linked in `redfin.com/about/privacy-policy`.",
+      "Complete email/account verification and wait up to 30–45 days for Redfin to deliver your saved homes, searches, and brokerage activity summary."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Favorites, Saved Searches, Notes & Tour History",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Redfin also allows CSV download of active map search results, while full personal account data requires a manual DSAR."
+      },
+      {
+        "category_name": "Agent Communications & Brokerage Records",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Real estate brokerage transaction documents are governed by state brokerage retention rules and provided separately from web telemetry."
+      },
+      {
+        "category_name": "Home Valuation Interest Models & Ad Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Inferred buyer-readiness scores and ad-targeting profiles are excluded from consumer exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Redfin Privacy Policy",
+        "url": "https://www.redfin.com/about/privacy-policy"
+      },
+      {
+        "title": "Redfin Targeted Advertising and Privacy Choices",
+        "url": "https://www.redfin.com/about/privacy/cookie"
+      }
+    ]
+  }
+}

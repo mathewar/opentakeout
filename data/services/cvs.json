@@ -1,0 +1,114 @@
+{
+  "slug": "cvs",
+  "name": "CVS",
+  "parent_company": "CVS Health Corporation",
+  "primary_domain": "cvs.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.cvs.com/retail/help/privacy_policy",
+    "dsar_portal_url": "https://www.cvs.com/retail/help/ca_notice_collection"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "cvs.com/retail/help/privacy_policy",
+      "Your Privacy Choices / State Privacy Rights",
+      "Submit Retail Data Request (Separate from HIPAA Pharmacy Records)"
+    ],
+    "steps_markdown": [
+      "CVS separates retail **ExtraCare** / `cvs.com` shopping data (subject to CCPA/state privacy webform requests) from HIPAA-governed **CVS Pharmacy** prescription records.",
+      "Submit a personal information access request via the webform linked in `cvs.com/retail/help/privacy_policy` or by calling CVS Privacy.",
+      "Wait up to 30–45 days for fulfillment; prescription histories can be printed/exported as PDF summaries directly from your CVS Pharmacy account."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "PDF",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "ExtraCare Loyalty & Retail Purchase History",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Retail order and ExtraCare loyalty transaction records fulfilled via CVS's consumer privacy portal."
+      },
+      {
+        "category_name": "Pharmacy Prescription & Immunization History",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "24 months online",
+        "notes": "HIPAA-exempt from CCPA; online pharmacy portal exports flat PDF summaries with older records requiring a separate HIPAA request."
+      },
+      {
+        "category_name": "ExtraCare Targeted Coupon & Health-Interest Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Proprietary shopper-segmentation models and retail media targeting audiences are omitted."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "CVS Retail Privacy Policy (Updated Dec 2026)",
+        "url": "https://www.cvs.com/retail/help/privacy_policy"
+      },
+      {
+        "title": "CVS California Notice at Collection of Personal Information",
+        "url": "https://www.cvs.com/retail/help/ca_notice_collection"
+      },
+      {
+        "title": "CVS Health Enterprise Privacy Policy",
+        "url": "https://www.cvshealth.com/privacy-policy.html"
+      }
+    ]
+  }
+}

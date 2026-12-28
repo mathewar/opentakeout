@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-28-everyday-us-clusters-235",
+    "date": "2026-12-28",
+    "service_slug": "epic-mychart",
+    "service_name": "Epic MyChart",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "A",
+    "summary": "Expanded OpenTakeout to 235 verified everyday US products across 3 major blind-spot clusters: Local/Real Estate/Events (Zillow, Redfin, Yelp, OpenTable, Ticketmaster, Eventbrite, StubHub, Google Maps), Healthcare/Pharmacies/Insurance (Epic MyChart, CVS, Walgreens, GoodRx, Zocdoc, GEICO, Progressive, State Farm), and Jobs/Education/Reading (Indeed, Glassdoor, Duolingo, Goodreads, Kindle, Coursera).",
+    "impact_points": null,
+    "source_url": "https://open.epic.com/Tutorial/PatientAuthentication"
+  },
+  {
     "id": "2026-12-28-dating-apps-expansion",
     "date": "2026-12-28",
     "service_slug": "hinge",

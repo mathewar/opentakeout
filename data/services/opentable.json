@@ -1,0 +1,109 @@
+{
+  "slug": "opentable",
+  "name": "OpenTable",
+  "parent_company": "Booking Holdings Inc.",
+  "primary_domain": "opentable.com",
+  "vertical": "travel-mobility",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://help.opentable.com/s/article/How-do-I-opt-out-of-sharing-my-data-and-information",
+    "dsar_portal_url": "https://help.opentable.com/s/contactsupport"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "help.opentable.com",
+      "Privacy Rights Request / Contact Support",
+      "Email Verification"
+    ],
+    "steps_markdown": [
+      "OpenTable provides privacy opt-out toggles in **My Profile -> Preferences**, but no one-click self-service reservation archive download button.",
+      "Submit a formal CCPA/GDPR data access request via **OpenTable Help for Diners** (`help.opentable.com/s/contactsupport`) or the Privacy Rights link in OpenTable's Privacy Policy.",
+      "Complete email verification and wait up to 30–45 days for OpenTable to compile your reservation, review, and dining-points history."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Dining Reservation History, Saved Restaurants & Reviews",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes past and upcoming reservations, dietary notes, saved lists, and diner reviews."
+      },
+      {
+        "category_name": "OpenTable Dining Points & Experience Payments",
+        "status": "included",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Covers loyalty point redemptions and prepaid dining experience receipts."
+      },
+      {
+        "category_name": "Restaurant-Side Guest Notes & Taste Recommendations",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Private restaurant-entered guestbook tags and algorithmic dining recommendation profiles are excluded."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "OpenTable Help: How do I opt out of sharing my data and information?",
+        "url": "https://help.opentable.com/s/article/How-do-I-opt-out-of-sharing-my-data-and-information"
+      },
+      {
+        "title": "OpenTable Support: GDPR/CCPA Privacy FAQ",
+        "url": "https://support.opentable.com/s/article/GDPR-FAQ"
+      }
+    ]
+  }
+}

@@ -42,6 +42,7 @@ describe("Company Rollup & Unbundling Integrity", () => {
       "gmail",
       "google-drive",
       "google-gemini",
+      "google-maps",
       "google-nest",
       "google-photos",
       "youtube",
@@ -63,7 +64,7 @@ describe("Company Rollup & Unbundling Integrity", () => {
     expect(apple!.sharedPortals[0]?.name).toBe("Apple Data and Privacy");
   });
 
-  it("aggregates Microsoft (including Outlook.com) and Proton (Drive + Mail) accurately", () => {
+  it("aggregates Microsoft, Proton, Match Group, Amazon, Booking, and Recruit Holdings accurately", () => {
     const microsoft = rollups.find((c) => c.slug === "microsoft");
     expect(microsoft).toBeDefined();
     expect(microsoft!.products.map((p) => p.record.slug)).toContain("outlook-com");
@@ -85,6 +86,20 @@ describe("Company Rollup & Unbundling Integrity", () => {
       "plenty-of-fish",
       "tinder",
     ]);
+
+    const recruit = rollups.find((c) => c.slug === "recruit-holdings");
+    expect(recruit).toBeDefined();
+    expect(recruit!.products.map((p) => p.record.slug).sort()).toEqual([
+      "glassdoor",
+      "indeed",
+    ]);
+
+    const amazon = rollups.find((c) => c.slug === "amazon");
+    expect(amazon).toBeDefined();
+    expect(amazon!.productCount).toBe(8);
+    expect(amazon!.products.map((p) => p.record.slug)).toEqual(
+      expect.arrayContaining(["goodreads", "kindle"])
+    );
   });
 
   it("computes exact grade distributions and score bounds without synthetic grades", () => {

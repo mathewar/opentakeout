@@ -1,0 +1,112 @@
+{
+  "slug": "coursera",
+  "name": "Coursera",
+  "parent_company": "Coursera, Inc.",
+  "primary_domain": "coursera.org",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.coursera.org/about/terms",
+    "dsar_portal_url": "https://www.coursera.org/account-settings"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "coursera.org -> Profile Menu",
+      "Settings -> Account",
+      "Learner Data Report -> Send Report"
+    ],
+    "steps_markdown": [
+      "Sign in at **coursera.org** and open **Settings -> Account** (`coursera.org/account-settings`).",
+      "Scroll to the **Learner Data Report** section and click **Send Report**.",
+      "Coursera emails a compiled download link (typically within minutes to 24 hours; limited to one request per 24 hours) containing enrollment history, grades, discussion posts, and account data."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Course Enrollments, Quiz/Assignment Submissions & Certificates",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Learner Data Report exports course progress, grades, and forum posts; earned certificates download individually as verifiable PDFs."
+      },
+      {
+        "category_name": "Coursera Plus Subscriptions & Financial Aid Records",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes billing history, subscription status, and linked identity verification records."
+      },
+      {
+        "category_name": "Skill-Graph Benchmarks & Coursera Coach AI Recommendations",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Proprietary skill-scoring models and AI course recommendation weights are omitted from the Learner Data Report."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Coursera Support Center: Learner Data Report Instructions",
+        "url": "https://www.coursera.support/s/question/0D51U00003BlXQcSAN/how-to-access-old-course-content?language=en_US"
+      },
+      {
+        "title": "Coursera Terms of Use & Privacy Notice Reference",
+        "url": "https://www.coursera.org/about/terms"
+      }
+    ]
+  }
+}

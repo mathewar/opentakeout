@@ -1,0 +1,115 @@
+{
+  "slug": "google-maps",
+  "name": "Google Maps",
+  "parent_company": "Alphabet Inc.",
+  "primary_domain": "maps.google.com",
+  "vertical": "travel-mobility",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://policies.google.com/privacy",
+    "dsar_portal_url": "https://takeout.google.com/",
+    "export_portal_name": "Google Takeout"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "takeout.google.com (Saved Places, Reviews & Maps)",
+      "Phone Settings / Maps App -> Location & Privacy",
+      "Export Timeline Data (On-Device JSON)"
+    ],
+    "steps_markdown": [
+      "For **Saved Places**, **Reviews**, **Labeled Places**, and **Maps activity**, sign in at **takeout.google.com**, click **Deselect all**, and select **Maps**, **Maps (your places)**, and **Saved**.",
+      "Because Google migrated **Timeline (Location History)** on-device for privacy, export your full Timeline directly as `location-history.json` on **Android** (`Settings -> Location -> Location services -> Timeline -> Export Timeline data`) or **iOS** (`Google Maps -> Profile -> Settings -> Location & Privacy -> Export Timeline data`).",
+      "Both exports produce open, machine-readable JSON/GeoJSON/CSV files with no confirmation trap."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 6,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developers.google.com/data-portability"
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "full",
+    "datasets": [
+      {
+        "category_name": "Saved Places, Custom Lists, Starred Locations & Reviews",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Exportable via Google Takeout as GeoJSON (`Saved Places.json`), per-list CSV files, and original review photos."
+      },
+      {
+        "category_name": "On-Device Location History & Timeline Visits/Routes",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Exported directly from your Android or iPhone device as `location-history.json` after Google's on-device Timeline migration."
+      },
+      {
+        "category_name": "Maps Search History & Place Personalization Activity",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Included in Google Takeout's My Activity -> Maps module."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Google Maps Help: Manage and Export Your Google Maps Timeline",
+        "url": "https://support.google.com/maps/answer/6258979?hl=en&co=GENIE.Platform%3DiOS"
+      },
+      {
+        "title": "Google Help: How to download your Google data (Takeout)",
+        "url": "https://support.google.com/accounts/answer/3024190"
+      },
+      {
+        "title": "Google Developers: Data Portability API",
+        "url": "https://developers.google.com/data-portability"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "glassdoor",
+  "name": "Glassdoor",
+  "parent_company": "Recruit Holdings Co., Ltd.",
+  "primary_domain": "glassdoor.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://hrtechprivacy.com/brands/glassdoor",
+    "dsar_portal_url": "https://hrtechprivacy.com/brands/glassdoor"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "hrtechprivacy.com/brands/glassdoor",
+      "Your Privacy Rights -> Automated Privacy Tool",
+      "Verify Email & Request Copy"
+    ],
+    "steps_markdown": [
+      "Open the **Glassdoor Privacy Policy** (`hrtechprivacy.com/brands/glassdoor`) and navigate to Glassdoor's automated privacy request webform.",
+      "Note that Glassdoor syncs profile data with sister Recruit Holdings brand **Indeed**, so separate affiliate requests may be required for complete coverage.",
+      "Verify your email address and wait up to 14–30 days for your compiled review, salary submission, bowl/community post, and profile archive."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Authored Company Reviews, Salary Reports, Interview Notes & Bowl Posts",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes user-submitted employer reviews, compensation reports, and community posts."
+      },
+      {
+        "category_name": "Job Applications, Saved Employers & Synced Profile Metadata",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Covers Glassdoor profile attributes; synced Indeed profile fields may require a separate request on Indeed."
+      },
+      {
+        "category_name": "Content Moderation Risk Scores & Cross-Brand Ad Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Proprietary review-authenticity scoring and targeted recruiting segments are omitted."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Glassdoor Privacy Policy (HR Tech Privacy Center)",
+        "url": "https://hrtechprivacy.com/brands/glassdoor"
+      },
+      {
+        "title": "Glassdoor Privacy Policy PDF Archive (Indeed Profile Sync Disclosure)",
+        "url": "https://hrtechprivacy.com/wp-content/uploads/2025/11/Glassdoor-Privacy-Policy-Sept-2025-1.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "goodrx",
+  "name": "GoodRx",
+  "parent_company": "GoodRx Holdings, Inc.",
+  "primary_domain": "goodrx.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://support.goodrx.com/hc/en-us/articles/4411678336539-California-Consumer-Privacy-Notice",
+    "dsar_portal_url": "https://support.goodrx.com/hc/en-us/articles/4411678336539-California-Consumer-Privacy-Notice"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "GoodRx U.S. Multi-State Privacy Notice",
+      "GoodRx Data Privacy Request Portal",
+      "Verify Identity & Submit Access Request"
+    ],
+    "steps_markdown": [
+      "Open the **GoodRx U.S. Multi-State Privacy Notice** (`support.goodrx.com`) and follow the link to the **GoodRx Data Privacy Request Portal**.",
+      "Select **Access / Know Personal Information** (including saved prescriptions, coupon lookups, and GoodRx Care telehealth records where applicable) and verify your email/phone.",
+      "Wait up to 30–45 days for GoodRx to deliver your compiled personal information report."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Saved Medications, Coupon Lookups & Account Profile",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes saved drug lists, pharmacy preferences, and GoodRx Gold subscription details."
+      },
+      {
+        "category_name": "GoodRx Care Telehealth Consultation Records",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Clinical telehealth records are handled under separate health-data access procedures."
+      },
+      {
+        "category_name": "Health Condition Inferences & Historical Ad-Partner Disclosures",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Inferred health segments are not exported as raw consumer datasets (GoodRx previously settled FTC enforcement over third-party health-data ad sharing)."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "GoodRx U.S. Multi-State Privacy Notice (Updated Dec 2026)",
+        "url": "https://support.goodrx.com/hc/en-us/articles/4411678336539-California-Consumer-Privacy-Notice"
+      },
+      {
+        "title": "GoodRx Support Privacy Portal Reference",
+        "url": "https://support.goodrx.com/hc/en-us/articles/4411678336539"
+      }
+    ]
+  }
+}
