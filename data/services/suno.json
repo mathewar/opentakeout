@@ -1,0 +1,112 @@
+{
+  "slug": "suno",
+  "name": "Suno",
+  "parent_company": "Suno, Inc.",
+  "primary_domain": "suno.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://suno.com/privacy",
+    "dsar_portal_url": "https://help.suno.com/en/articles/2409921",
+    "export_portal_name": "Suno Bulk ZIP Download & Privacy Center"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "suno.com -> Library -> Select Songs -> Download ZIP (MP3 / WAV / Video)",
+      "Suno Studio -> Export -> WAV / MIDI Stems",
+      "suno.com/privacy -> Privacy Center / privacy@suno.com (Full Account DSAR)"
+    ],
+    "steps_markdown": [
+      "To export your generated music catalog immediately, open your **Suno Library**, select multiple songs, and download them together as a **ZIP archive** (`MP3`, `WAV`, or video); **Suno Studio** also exports `WAV` audio clips and `MIDI` tracks.",
+      "To export full account metadata not bundled in song downloads—such as **Interactive Chat Information**, full prompt/lyric history, playlists, activity logs, and personalization profiles—submit an access/portability request through Suno's **Privacy Center** or email `privacy@suno.com`.",
+      "Paid tiers unlock full WAV stem export and commercial ownership rights, whereas free-tier exports are more restricted."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.1,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "MEDIA_ORIGINAL",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Generated Songs, Audio Clips, WAV/MP3 Tracks & MIDI Stems",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Creators can multi-select songs in Suno to download as a ZIP archive (MP3/WAV/video) and export WAV/MIDI clips directly from Suno Studio."
+      },
+      {
+        "category_name": "Prompts, Authored Lyrics, Interactive Chat History & Playlists",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "No one-click full-catalog JSON/CSV dump of all prompts, lyrics, and playlist structures; full metadata export requires a Privacy Center / privacy@suno.com request."
+      },
+      {
+        "category_name": "Creative Taste & Personalization Profiles",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Privacy Notice states users can view, edit, or disable personalization profiles where offered, while model training logs and derived behavioral signals are not self-service exportable."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Suno Privacy Notice",
+        "url": "https://suno.com/privacy"
+      },
+      {
+        "title": "Suno Help Center: How do I download songs? (ZIP MP3/WAV)",
+        "url": "https://help.suno.com/en/articles/2409921"
+      },
+      {
+        "title": "Suno Help Center: Exporting from Studio (WAV & MIDI)",
+        "url": "https://help.suno.com/en/articles/13925249"
+      }
+    ]
+  }
+}

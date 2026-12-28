@@ -1,0 +1,117 @@
+{
+  "slug": "cursor",
+  "name": "Cursor",
+  "parent_company": "Anysphere, Inc.",
+  "primary_domain": "cursor.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://cursor.com/privacy",
+    "dsar_portal_url": "https://trust.cursor.com/",
+    "export_portal_name": "Cursor Settings, Local Storage & Privacy Support"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_buried",
+    "navigation_path": [
+      "Local Workspace / Git & .cursorrules (Direct Local Access)",
+      "cursor.com/dashboard -> Settings & Usage Logs",
+      "cursor.com/privacy -> Privacy Support Email (Cloud Profile & Inputs DSAR)"
+    ],
+    "steps_markdown": [
+      "Your **source code and project rules** (`.cursor/rules`, `.cursorrules`, Git history) stay locally on your machine in standard open files, and enabling **Privacy Mode** enforces zero code retention on Cursor's servers.",
+      "Usage summaries and enterprise audit/analytics logs are accessible through the **Cursor Web Dashboard** (`cursor.com/dashboard`), while local Agent/Composer chat histories live in Cursor's local SQLite workspace storage rather than a clean one-click Markdown/JSON export button.",
+      "To request a portable copy of **cloud-retained account data, Inputs/Suggestions, Feedback, or billing history**, submit an access and portability request via Cursor's Privacy Policy contact (`cursor.com/privacy` / `trust.cursor.com`)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "SQLite"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Local Codebases, .cursor/rules & Project Configuration",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Source code and custom project rules remain 100% local on the developer's machine in open text/Git formats; Privacy Mode guarantees zero cloud code retention."
+      },
+      {
+        "category_name": "Agent/Composer Chat Histories & Local Workspace State",
+        "status": "partial",
+        "file_formats": [
+          "SQLite",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Chat histories are stored locally in VS Code/Cursor SQLite state databases with no built-in one-click bulk Markdown/JSON archive exporter for individual developers."
+      },
+      {
+        "category_name": "Cloud Usage Metrics, Billing History & Non-Private-Mode Inputs/Feedback",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Team/enterprise admins can export usage/audit logs via dashboard/API; individual users must contact privacy support for a full cloud DSAR package."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Cursor (Anysphere) Privacy Policy",
+        "url": "https://cursor.com/privacy"
+      },
+      {
+        "title": "Cursor Security & Privacy Mode Documentation",
+        "url": "https://cursor.com/security"
+      },
+      {
+        "title": "Cursor Trust Center",
+        "url": "https://trust.cursor.com/"
+      }
+    ]
+  }
+}

@@ -11,7 +11,7 @@
     "slug": "social-messaging",
     "name": "Social Networks, Dating & Messaging",
     "shortName": "Social & Dating",
-    "targetCount": 28,
+    "targetCount": 30,
     "description": "Social platforms, dating apps, local review networks, forums, messaging apps, and creator networks storing authored posts, matches, reviews, photos, direct messages, and social graphs.",
     "lockInProfile": "Very high network and intimacy lock-in: follower graphs, match/DM history, authored reviews, archived photos/videos, and behavioral ad or compatibility profiles."
   },
@@ -19,7 +19,7 @@
     "slug": "ai-productivity",
     "name": "AI, Work, Jobs & Learning",
     "shortName": "AI, Work & Ed",
-    "targetCount": 24,
+    "targetCount": 26,
     "description": "Consumer AI assistants, knowledge bases, job search platforms, online learning apps, and workspace tools storing prompts, resumes, courses, and saved AI memory.",
     "lockInProfile": "Rapidly rising lock-in: multi-year conversation threads, resumes and job applications, learning streaks, custom instructions, and structured workspaces."
   },
@@ -43,7 +43,7 @@
     "slug": "health-fitness",
     "name": "Healthcare, Pharmacy & Fitness",
     "shortName": "Health & Fit",
-    "targetCount": 25,
+    "targetCount": 26,
     "description": "Patient EHR portals, retail pharmacies, telehealth schedulers, wearable trackers, workout apps, and wellness platforms storing clinical, prescription, and biometric telemetry.",
     "lockInProfile": "High longitudinal lock-in: FHIR/C-CDA medical records, prescription histories, GPS workout tracks (GPX/FIT), heart-rate/sleep time-series, and nutrition logs."
   },
@@ -59,7 +59,7 @@
     "slug": "travel-mobility",
     "name": "Travel, Dining & Mobility",
     "shortName": "Travel & Maps",
-    "targetCount": 22,
+    "targetCount": 23,
     "description": "Maps and navigation apps, rideshare apps, dining reservation networks, home-sharing platforms, airlines, hotels, and travel booking aggregators.",
     "lockInProfile": "Moderate-to-high lock-in: location timelines, saved places, dining histories, trip itineraries, receipt archives, and loyalty point ledgers."
   },

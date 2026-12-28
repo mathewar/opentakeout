@@ -1,0 +1,115 @@
+{
+  "slug": "equinox",
+  "name": "Equinox",
+  "parent_company": "Equinox Media LLC",
+  "primary_domain": "equinox.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.equinoxplus.com/privacy",
+    "dsar_portal_url": "https://www.equinox.com/privacyrequest",
+    "export_portal_name": "Equinox Privacy Request Webform"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "equinox.com -> Footer -> Privacy Policy",
+      "equinox.com/privacyrequest (DSAR Webform)",
+      "EQX+ App (Invoices & Check-In Visits Only)"
+    ],
+    "steps_markdown": [
+      "For **membership invoices and club check-in visits**, open the **EQX+ app** to download billing and visit history directly.",
+      "For a full copy of personal, biometric, and wellness data, submit a request through the **Equinox Privacy Request Webform** (`equinox.com/privacyrequest`) or call `+1-332-214-7190` with your name, email, and phone number for identity matching.",
+      "Note: Equinox's Privacy Policy explicitly restricts US access and portability rights to residents of comprehensive privacy states (CA, CO, CT, DE, IN, IA, KY, MD, MN, MT, NE, NH, NJ, OR, RI, TN, TX, UT, VA)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Membership Invoices, Club Check-Ins & Class/Spa Bookings",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Membership invoices and club check-in visits can be downloaded via the EQX+ app; full commercial purchase records are available via the DSAR webform."
+      },
+      {
+        "category_name": "Biometric Scans, Equifit Assessments, Biomarkers & Wearable Syncs",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Equinox collects body scans, facial geometry, Equifit assessments, personal trainer notes, lab/biomarker reviews, and synced Oura/Garmin/Fitbit/Apple Health metrics, but provides no self-service structured JSON/FIT/GPX workout export."
+      },
+      {
+        "category_name": "Cross-Device Advertising Inferences & Behavioral Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Privacy Policy discloses combining online/offline activity to build inferences and sharing them with ad/analytics partners, without a self-service export of inferred segments."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CA_RESIDENTS_ONLY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Equinox Media Privacy Policy (U.S. Privacy Rights & Webform)",
+        "url": "https://www.equinoxplus.com/privacy"
+      },
+      {
+        "title": "Equinox Account & Check-In History FAQ",
+        "url": "https://www.equinox.com/faq"
+      },
+      {
+        "title": "Equinox Do Not Sell or Share My Personal Information",
+        "url": "https://www.equinox.com/dnsrequest"
+      }
+    ]
+  }
+}

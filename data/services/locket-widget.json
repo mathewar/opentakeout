@@ -1,0 +1,114 @@
+{
+  "slug": "locket-widget",
+  "name": "Locket Widget",
+  "parent_company": "Locket Labs, Inc.",
+  "primary_domain": "locket.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://locket.camera/privacy",
+    "dsar_portal_url": "https://help.locket.com/en/articles/14291054-can-i-download-or-request-a-copy-of-my-data",
+    "export_portal_name": "Locket In-App Data Archive"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Locket App -> Profile Photo (Top Right)",
+      "Privacy & Safety -> Privacy and Data",
+      "Request an archive of your data -> Submit Request"
+    ],
+    "steps_markdown": [
+      "Open the **Locket** mobile app, tap your **profile photo** in the upper right corner, and scroll to **Privacy & Safety -> Privacy and Data**.",
+      "Tap **Request an archive of your data**, enter your email address, and tap **Submit Request**.",
+      "Locket emails a download copy of your archive—including account details and photos/videos you have shared—within **48 hours** (identity verification may be requested)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 2,
+    "typical_hours_max": 48,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
+    "datasets": [
+      {
+        "category_name": "Shared Locket Photos, Videos & Captions",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "In-app archive request includes photos and videos you shared on Locket alongside account details."
+      },
+      {
+        "category_name": "Account Profile (Name, Phone, Email & Birthday)",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account profile metadata is packaged into the 48-hour emailed archive."
+      },
+      {
+        "category_name": "Close-Friends Graph, Reactions & Locket Gold Billing Metadata",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Locket Help Center documents that other account-associated data is included, though no public schema or selective category picker is published and App Store/Play Store subscription records live with Apple/Google."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Locket Help Center: Can I download or request a copy of my data?",
+        "url": "https://help.locket.com/en/articles/14291054-can-i-download-or-request-a-copy-of-my-data"
+      },
+      {
+        "title": "Locket Privacy Policy",
+        "url": "https://locket.camera/privacy"
+      },
+      {
+        "title": "Locket Terms of Service",
+        "url": "https://locket.camera/terms"
+      }
+    ]
+  }
+}
