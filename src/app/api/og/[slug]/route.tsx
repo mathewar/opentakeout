@@ -64,7 +64,7 @@ export async function GET(
       : record.governance.geographic_parity === "state_gated_only"
         ? "State-Gated"
         : "Blocked";
-  const crTierLabel = `CR Tier ${score.crTier} / 5`;
+  const crTierLabel = `Tier ${score.crTier} / 5`;
   const canonicalPath = `opentakeout.org/service/${record.slug}`;
 
   return new ImageResponse(

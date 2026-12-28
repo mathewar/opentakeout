@@ -1,8 +1,8 @@
 # OpenTakeout — US Data Portability Index
 
-A *Consumer Reports*-style public ratings index evaluating the real-world CCPA/CPRA data export ("takeout") experience across the **Top 200 consumer apps and websites in the United States**.
+An independent, fact-based public ratings index evaluating the real-world CCPA/CPRA data export ("takeout") experience across **200+ major consumer products in the United States**.
 
-- **Deterministic Grading (`A`–`F` + `0–100`):** Raw JSON records in `data/services/*.json` never store hand-assigned grades. Every letter grade, 5-step Consumer Reports rating circle, hard-cap override, and *"Path to an A"* vendor engineering checklist is computed at build time by a pure, unit-tested TypeScript engine (`src/engine/scorer.ts`).
+- **Deterministic Grading (`A`–`F` + `0–100`):** Raw JSON records in `data/services/*.json` never store hand-assigned grades. Every letter grade, 5-step rating circle, hard-cap override, and *"Path to an A"* vendor engineering checklist is computed at build time by a pure, unit-tested TypeScript engine (`src/engine/scorer.ts`).
 - **Actionable Utility:** Direct takeout portal deep links, post-login navigation paths, file format inventories, and dark-pattern warnings (`CONFIRMATION_EMAIL_TRAP`, `PDF_FLAT_DUMP`, `CA_RESIDENTS_ONLY`, `GOV_ID_REQUIRED`, etc.).
 - **Open Dataset Dogfooding:** Every build compiles machine-readable exports at `/api/v1/index.json`, `/api/v1/index.csv`, and `/api/v1/schema.json` (CC-BY-4.0).
 - **Phase 2 Ready (Crowdsourced Ratings):** Clean repository interfaces (`src/lib/repository.ts`), Supabase PostgreSQL migration (`supabase/migrations/001_user_reports.sql`), SLA drift calculator (`src/schema/report.ts`), and feature-flagged UI drawer (`NEXT_PUBLIC_ENABLE_USER_REPORTS=false` by default).

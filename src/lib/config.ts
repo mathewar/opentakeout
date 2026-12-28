@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "OpenTakeout",
   subtitle: "US Data Portability Index",
   description:
-    "Consumer Reports-style ratings evaluating real-world CCPA/CPRA data export ('takeout') experiences across 200+ major US consumer products.",
+    "Independent, fact-based ratings evaluating real-world CCPA/CPRA data export ('takeout') experiences across 200+ major US consumer products.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://opentakeout.org",
   githubRepoUrl:
     process.env.NEXT_PUBLIC_GITHUB_REPO_URL || "https://github.com/mathewar/opentakeout",
