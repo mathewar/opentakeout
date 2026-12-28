@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { serviceRepository } from "@/lib/repository";
 import { getCompanySlug } from "@/lib/companies";
+import seededNominationsRaw from "../../../data/nominations.json";
 import {
   NominateClient,
   type ExistingProductRef,
+  type SeededNomination,
 } from "@/components/NominateClient";
 
 export const metadata: Metadata = {
@@ -25,6 +27,8 @@ export default function NominatePage() {
       score: entry.score.compositeScore,
     }));
 
+  const seededNominations = seededNominationsRaw as SeededNomination[];
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 border-b border-[#dfdbd2] pb-6">
@@ -37,14 +41,17 @@ export default function NominatePage() {
         <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[#4a4843]">
           Help expand OpenTakeout beyond our initial consumer baseline into{" "}
           <strong className="text-[#141413]">
-            B2B SaaS, regional banks, healthcare portals, and long-tail consumer apps
+            rising consumer apps, B2B SaaS, regional banks, and healthcare portals
           </strong>
-          . Every nomination is reviewed publicly in Git with deterministic, source-backed
-          scoring.
+          . Every nomination is tracked publicly in GitHub Issues with deterministic,
+          source-backed scoring.
         </p>
       </div>
 
-      <NominateClient existingProducts={existingProducts} />
+      <NominateClient
+        existingProducts={existingProducts}
+        seededNominations={seededNominations}
+      />
     </div>
   );
 }

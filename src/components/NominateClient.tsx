@@ -8,12 +8,14 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Flame,
   PlusCircle,
   Sparkles,
+  ThumbsUp,
 } from "lucide-react";
 import type { LetterGrade } from "@/schema/score";
 import { getNominationIssueUrl } from "@/lib/config";
-import { GradeBadge } from "./GradeBadge";
+import { GradeBadge, ServiceMonogram } from "./GradeBadge";
 
 export interface ExistingProductRef {
   slug: string;
@@ -25,8 +27,23 @@ export interface ExistingProductRef {
   score: number;
 }
 
+export interface SeededNomination {
+  slug: string;
+  productName: string;
+  parentCompany: string;
+  domain: string;
+  sector: string;
+  privacyPolicyUrl: string;
+  exportPortalUrl: string;
+  lockInNotes: string;
+  githubIssueNumber: number;
+  githubIssueUrl: string;
+  nominatedDate: string;
+}
+
 interface NominateClientProps {
   existingProducts: ExistingProductRef[];
+  seededNominations: SeededNomination[];
 }
 
 const EXPANSION_SECTORS = [
@@ -56,7 +73,10 @@ function slugifyProduct(name: string): string {
   );
 }
 
-export function NominateClient({ existingProducts }: NominateClientProps) {
+export function NominateClient({
+  existingProducts,
+  seededNominations,
+}: NominateClientProps) {
   const [productName, setProductName] = useState("");
   const [parentCompany, setParentCompany] = useState("");
   const [domain, setDomain] = useState("");
@@ -65,6 +85,17 @@ export function NominateClient({ existingProducts }: NominateClientProps) {
   const [exportPortalUrl, setExportPortalUrl] = useState("");
   const [lockInNotes, setLockInNotes] = useState("");
   const [copiedJson, setCopiedJson] = useState(false);
+
+  function loadIntoBuilder(nom: SeededNomination) {
+    setProductName(nom.productName);
+    setParentCompany(nom.parentCompany);
+    setDomain(nom.domain);
+    setSector(nom.sector);
+    setPrivacyPolicyUrl(nom.privacyPolicyUrl);
+    setExportPortalUrl(nom.exportPortalUrl);
+    setLockInNotes(nom.lockInNotes);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   const normalizedName = productName.trim().toLowerCase();
   const normalizedDomain = domain
@@ -163,7 +194,88 @@ export function NominateClient({ existingProducts }: NominateClientProps) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
+    <div className="space-y-8">
+      {/* Seeded Rising-App Nominations Queue */}
+      {seededNominations.length > 0 && (
+        <section className="rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
+          <div className="flex flex-col justify-between gap-2 border-b border-[#ece8df] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0f4c5c]">
+                <Flame className="h-3.5 w-3.5" />
+                <span>Open Nomination Queue ({seededNominations.length})</span>
+              </div>
+              <h2 className="mt-1 font-serif text-xl font-bold text-[#141413]">
+                Rising Apps Currently Queued for Deep Audit
+              </h2>
+              <p className="mt-1 text-xs text-[#57534e]">
+                Upvote an existing nomination on GitHub to prioritize it next, or click{" "}
+                <strong className="text-[#141413]">Load into PR Stub</strong> to start an
+                audit pull request.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {seededNominations.map((nom) => (
+              <div
+                key={nom.slug}
+                className="flex flex-col justify-between rounded-sm border border-[#ece8df] bg-[#faf9f6] p-4"
+              >
+                <div>
+                  <div className="flex items-start gap-2.5">
+                    <ServiceMonogram
+                      name={nom.productName}
+                      domain={nom.domain}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[#141413]">
+                        {nom.productName}
+                      </div>
+                      <div className="truncate text-[11px] text-[#6e6a62]">
+                        {nom.parentCompany} ·{" "}
+                        <span className="font-mono">{nom.domain}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5">
+                    <span className="inline-block rounded-sm border border-[#dfdbd2] bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#4a4843]">
+                      {nom.sector.replace(/^(Consumer|Expansion):\s*/, "")}
+                    </span>
+                  </div>
+
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#57534e]">
+                    {nom.lockInNotes}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#ece8df] pt-3 text-xs">
+                  <a
+                    href={nom.githubIssueUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-sm bg-[#141413] px-2.5 py-1 font-mono text-[11px] font-semibold text-white hover:bg-[#0f4c5c] transition-colors"
+                  >
+                    <ThumbsUp className="h-3 w-3" />
+                    <span>Upvote #{nom.githubIssueNumber}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => loadIntoBuilder(nom)}
+                    className="font-mono text-[11px] font-semibold text-[#0f4c5c] hover:underline"
+                  >
+                    Load into PR Stub
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-12">
       {/* Main Nomination Form */}
       <div className="space-y-5 rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:col-span-7">
         <div className="border-b border-[#ece8df] pb-3">
@@ -447,6 +559,7 @@ export function NominateClient({ existingProducts }: NominateClientProps) {
             <code>{prJsonStub}</code>
           </pre>
         </div>
+      </div>
       </div>
     </div>
   );

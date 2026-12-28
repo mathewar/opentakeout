@@ -1,4 +1,5 @@
 import { serviceRepository } from "./repository";
+import seededNominations from "../../data/nominations.json";
 
 /**
  * Extracts a clean lowercase hostname suitable for favicon lookup.
@@ -50,7 +51,7 @@ let cachedAllowedHosts: Set<string> | null = null;
 
 /**
  * Strict SSRF allowlist derived solely from our compiled OpenTakeout dataset
- * (all indexed product primary domains + all company rollup domains).
+ * (all indexed product primary domains, company rollup domains, and queued nominations).
  */
 export function getAllowedFaviconHosts(): Set<string> {
   if (cachedAllowedHosts) return cachedAllowedHosts;
@@ -62,6 +63,10 @@ export function getAllowedFaviconHosts(): Set<string> {
   }
   for (const company of serviceRepository.getAllCompanies()) {
     const host = normalizeFaviconHost(company.primaryDomain);
+    if (host) hosts.add(host);
+  }
+  for (const nom of seededNominations) {
+    const host = normalizeFaviconHost(nom.domain);
     if (host) hosts.add(host);
   }
   cachedAllowedHosts = hosts;
