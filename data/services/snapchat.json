@@ -17,13 +17,14 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Snapchat Settings (or accounts.snapchat.com)",
+      "My Data",
+      "Select Categories & Format (JSON/HTML) -> Submit"
     ],
     "steps_markdown": [
-      "Sign in to Snapchat and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in at **accounts.snapchat.com** (or in-app **Settings -> My Data**) and verify your account.",
+      "Toggle individual data categories (Memories, Chat History, Friends, Location History, Snap History), select **JSON** or **HTML**, and submit.",
+      "Download the ZIP archive from the email link once compilation finishes."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,18 +32,19 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.5,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -51,35 +53,37 @@
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Memories, Saved Chats, Friends & Snap History",
+        "category_name": "Saved Snaps, Memories & Chat Logs",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Memories require separate scripted download links included inside the archive."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Friends, Location & Account Activity",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
+        "category_name": "Ad Interest & Demographic Inferences",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Includes lifestyle/interest categories exported in Download My Data."
       }
     ]
   },
@@ -88,16 +92,18 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [
-    "OMITS_INFERRED_DATA"
-  ],
+  "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Snapchat Privacy Policy & Rights Disclosure",
-        "url": "https://values.snap.com/privacy/privacy-policy"
+        "title": "Snapchat Support — How Do I Download My Data from Snapchat?",
+        "url": "https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat"
+      },
+      {
+        "title": "Snap US State Privacy Notice (Jul 2026)",
+        "url": "https://values.snap.com/privacy/privacy-policy/us-state-privacy-notice"
       }
     ]
   }

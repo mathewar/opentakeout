@@ -12,35 +12,37 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.hilton.com/en/p/global-privacy-statement/",
-    "dsar_portal_url": "https://www.hilton.com/en/p/global-privacy-statement/"
+    "dsar_portal_url": "https://www.hilton.com/en/hilton-honors/personal-data-requests/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Privacy Policy",
-      "Privacy Rights Webform",
-      "Request Categories / Specific Pieces"
+      "Hilton Personal Data Requests Portal (hilton.com/en/hilton-honors/personal-data-requests/)",
+      "Select Data Access Request",
+      "Verify Honors Account"
     ],
     "steps_markdown": [
-      "Open the Hilton Honors Privacy Policy and follow the external privacy rights webform link.",
-      "Verify your email address and download the compiled PDF summary when delivered."
+      "Open the dedicated **Hilton Personal Data Requests Portal** (`hilton.com/en/hilton-honors/personal-data-requests/`).",
+      "Submit your Hilton Honors number and email address to request your stay history, points ledger, and guest preferences.",
+      "Hilton processes data requests asynchronously within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -49,55 +51,47 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "excluded",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Stay History, Folios & Loyalty Points",
-        "status": "partial",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Hilton Honors Profile, Past Stays, Folios & Points",
         "status": "included",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Dedicated Personal Data Requests portal documented in Hilton Global Privacy Statement (Aug 2026)."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Guest Valuation & Marketing Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Hilton Honors Privacy Policy & Rights Disclosure",
+        "title": "Hilton Honors — Personal Data Requests Portal",
+        "url": "https://www.hilton.com/en/hilton-honors/personal-data-requests/"
+      },
+      {
+        "title": "Hilton Global Privacy Statement (Updated Aug 2026)",
         "url": "https://www.hilton.com/en/p/global-privacy-statement/"
       }
     ]

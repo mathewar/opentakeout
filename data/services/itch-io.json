@@ -17,25 +17,25 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Account Settings (itch.io/user/settings)",
+      "Data Export Tool",
+      "Download Archive"
     ],
     "steps_markdown": [
-      "Sign in to your itch.io account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to itch.io and open **Account Settings** (`itch.io/user/settings`) to access the built-in **Data Export tool** documented in the Privacy Policy.",
+      "Purchased DRM-free games and creator project files can also be downloaded directly or via the `butler` CLI tool and itch.io API."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
     "typical_hours_min": 0.05,
     "typical_hours_max": 0.25,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
@@ -44,45 +44,34 @@
       "JSON",
       "CSV"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://itch.io/docs/api/overview"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Purchased Game Builds, Collections & Creator Analytics",
+        "category_name": "Account Profile, Purchases & Library Collections",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service Data Export tool in account settings."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Creator Pages, Comments & Analytics",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -91,13 +80,15 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "itch.io Privacy Policy & Rights Disclosure",
+        "title": "itch.io Privacy Policy (Updated Mar 2026)",
         "url": "https://itch.io/docs/legal/privacy-policy"
       }
     ]

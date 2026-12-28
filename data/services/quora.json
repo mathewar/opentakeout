@@ -12,37 +12,37 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.quora.com/about/privacy",
-    "dsar_portal_url": "https://www.quora.com/contact"
+    "dsar_portal_url": "https://help.quora.com/hc/en-us/sections/360000158766-Privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "quora.com/contact (or privacy@quora.com)",
+      "Select 'I want a copy of my data'",
+      "Manual Verification"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Quora footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Quora does not expose a self-service export button in Account Settings.",
+      "Visit **quora.com/contact** (documented in Quora Help Center Privacy section) and select the data access option, or email `privacy@quora.com` from your registered address.",
+      "Quora manually verifies requests and fulfills them within the statutory 45-day CCPA window."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
+    "primary_tier": "html_only",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "HTML"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -51,35 +51,23 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Authored Questions, Answers & Comments",
+        "category_name": "Questions, Answers, Comments & Profile",
         "status": "partial",
         "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
+          "HTML"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Manual request required; archive lacks documented JSON/CSV schema."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Feed Ranking & Ad Personalization Signals",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +77,20 @@
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Quora Privacy Policy & Rights Disclosure",
-        "url": "https://www.quora.com/about/privacy"
+        "title": "Quora Help Center — Privacy Section",
+        "url": "https://help.quora.com/hc/en-us/sections/360000158766-Privacy"
+      },
+      {
+        "title": "Quora Help — Platform Policies & Contact Form",
+        "url": "https://help.quora.com/hc/en-us/articles/360000470706-Platform-Policies"
       }
     ]
   }

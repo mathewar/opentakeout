@@ -12,74 +12,67 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.whatsapp.com/legal/privacy-policy",
-    "dsar_portal_url": "https://faq.whatsapp.com/526463418847093"
+    "dsar_portal_url": "https://faq.whatsapp.com/236979282604093"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "WhatsApp Mobile App",
+      "Settings -> Account",
+      "Request account info -> Request report"
     ],
     "steps_markdown": [
-      "Sign in to WhatsApp and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Open WhatsApp on your phone and go to **Settings -> Account -> Request account info -> Request report** (supports optional automatic monthly reports).",
+      "Wait approximately **3 days** for WhatsApp to compile your account settings, contacts, group names, and profile metadata in a ZIP containing **JSON** and **HTML**.",
+      "Note: Because messages are **end-to-end encrypted** and not stored on WhatsApp servers, chat history is NOT inside the Account Info report — individual chats must be exported one-by-one via **Chat -> Export Chat** (TXT + media)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
+    "typical_hours_min": 48,
+    "typical_hours_max": 72,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Account Info Report & Local Chat Exports",
+        "category_name": "Account Settings, Profile, Contacts & Groups Metadata",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service Request Account Info report ready in ~3 days."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "End-to-End Encrypted Message History",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Excluded from server archive due to E2EE; only exportable per-chat manually on device as TXT/media."
       }
     ]
   },
@@ -89,15 +82,19 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "OMITS_INFERRED_DATA"
+    "NO_SELECTIVE_EXPORT"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "WhatsApp Privacy Policy & Rights Disclosure",
-        "url": "https://www.whatsapp.com/legal/privacy-policy"
+        "title": "WhatsApp Help Center — Privacy at a Glance (Request Account Info)",
+        "url": "https://faq.whatsapp.com/236979282604093"
+      },
+      {
+        "title": "WhatsApp Help Center — Data Retention & E2EE Guidelines",
+        "url": "https://faq.whatsapp.com/444002211197967"
       }
     ]
   }

@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.li.me/legal/privacy-policy/",
-    "dsar_portal_url": "https://www.li.me/legal/privacy-policy/"
+    "privacy_policy_url": "https://www.li.me/legal/privacy-policy",
+    "dsar_portal_url": "https://lime-privacy.li.me/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Lime Privacy Request Center (lime-privacy.li.me)",
+      "Submit Data Access Request",
+      "Verify Identity"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Lime footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit the **Lime Privacy Request Center** (`lime-privacy.li.me`) or email `privacy@li.me` as documented in **Lime's Privacy Notice**.",
+      "Verify your account identity to request your scooter/e-bike trip history, GPS route records, and payment receipts.",
+      "Lime fulfills verifiable consumer requests within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "CSV",
-      "PDF"
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,57 +51,48 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Scooter/Bike Trip GPS Logs & Receipts",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Ride Logs, GPS Trip Coordinates & Billing Records",
         "status": "included",
         "file_formats": [
           "CSV",
-          "PDF"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Requested via lime-privacy.li.me."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Rider Safety & Pricing Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Lime Privacy Policy & Rights Disclosure",
-        "url": "https://www.li.me/legal/privacy-policy/"
+        "title": "Lime Privacy Notice",
+        "url": "https://www.li.me/legal/privacy-policy"
+      },
+      {
+        "title": "Lime California Privacy Notice",
+        "url": "https://www.li.me/legal/privacy-policy/california"
       }
     ]
   }

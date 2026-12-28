@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.ecobee.com/en-us/legal/privacy-policy/",
-    "dsar_portal_url": "https://www.ecobee.com/home/ecobeeLogin.jsp"
+    "privacy_policy_url": "https://www.ecobee.com/en-us/privacy-policy/",
+    "dsar_portal_url": "https://www.ecobee.com/en-us/privacy-policy/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "ecobee Web Portal (ecobee.com)",
+      "Home IQ -> Download Data",
+      "Select Date Range -> Download CSV"
     ],
     "steps_markdown": [
-      "Sign in to ecobee and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to the **ecobee Web Portal** (`ecobee.com`), open **Home IQ**, and click **Download Data**.",
+      "Select a date range (in up to 31-day chunks across the trailing ~15–18 months) to download 5-minute interval thermostat, humidity, and HVAC runtime logs immediately as **CSV**.",
+      "For formal CCPA account disclosures beyond Home IQ telemetry, contact ecobee per `ecobee.com/en-us/privacy-policy/`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,17 +32,16 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
-      "JSON",
       "CSV"
     ],
     "has_data_dictionary_readme": false,
@@ -49,37 +49,25 @@
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
+    "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Thermostat Runtime Telemetry, Sensor CSVs & Home IQ",
+        "category_name": "5-Minute Thermostat, Sensor & HVAC Runtime Logs",
         "status": "included",
         "file_formats": [
-          "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Trailing ~15–18 months (31-day download chunks)",
+        "notes": "Self-service Home IQ CSV download on ecobee web portal."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "eco+ Energy Optimization Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +77,16 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "ecobee Privacy Policy & Rights Disclosure",
-        "url": "https://www.ecobee.com/en-us/legal/privacy-policy/"
+        "title": "ecobee Privacy Notice & Legal",
+        "url": "https://www.ecobee.com/en-us/privacy-policy/"
       }
     ]
   }

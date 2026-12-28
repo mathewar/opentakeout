@@ -12,18 +12,18 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.box.com/legal/privacypolicy",
-    "dsar_portal_url": "https://www.box.com/legal/privacypolicy"
+    "dsar_portal_url": "https://www.box.com/trust/privacy/cpra"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Box Web App",
+      "Select Folders -> Download (ZIP)",
+      "Box Content API / Privacy Notice"
     ],
     "steps_markdown": [
-      "Sign in to your Box account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to Box and select any files or folders to download original-format ZIP archives directly, or use **Box Drive** / **Box Content API** for automated full-account syncing.",
+      "For CCPA/CPRA personal data access requests covering account metadata and telemetry, submit a request via the **Box Privacy Notice** / CPRA Trust Center."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -34,55 +34,51 @@
     "typical_speed_bucket": "instant_under_15m",
     "typical_hours_min": 0.05,
     "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
+      "MEDIA_ORIGINAL",
       "JSON",
       "CSV"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://developer.box.com/reference/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Stored Files, Box Notes & Content API",
+        "category_name": "Stored Files, Versions & Box Notes",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Direct download and comprehensive Box REST API."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Activity & Sharing Metadata",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Marketing & Analytics Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +87,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Box Privacy Policy & Rights Disclosure",
+        "title": "Box Privacy Notice",
         "url": "https://www.box.com/legal/privacypolicy"
+      },
+      {
+        "title": "Box Trust — CPRA Privacy Rights",
+        "url": "https://www.box.com/trust/privacy/cpra"
       }
     ]
   }

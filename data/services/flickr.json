@@ -17,72 +17,67 @@
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Flickr Account Settings",
+      "Your Flickr Data",
+      "Request my Flickr data"
     ],
     "steps_markdown": [
-      "Sign in to your Flickr account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to Flickr and open **Account Settings -> Your Flickr Data -> Request my Flickr data** (available to both Free and Pro accounts).",
+      "Flickr compiles chunked ZIP archives containing your **original-resolution photos/videos** plus structured **JSON** files for albums, comments, favorites, tags, and profile metadata.",
+      "Developers can also query full photo metadata programmatically via the **Flickr REST API**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 1,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "MEDIA_ORIGINAL",
+      "JSON"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://www.flickr.com/services/api/"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Original Resolution Photos, EXIF & Album JSON",
+        "category_name": "Original Photos & Videos",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Full original resolution media packaged into downloadable ZIP chunks."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Albums, Comments, Tags, EXIF & Social Graph",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Structured JSON metadata accompanies media archives."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "category_name": "Ad Targeting Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +86,21 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Flickr Privacy Policy & Rights Disclosure",
+        "title": "Flickr Privacy Policy",
         "url": "https://www.flickr.com/help/privacy"
+      },
+      {
+        "title": "Flickr Account Settings — Your Flickr Data",
+        "url": "https://www.flickr.com/account"
       }
     ]
   }

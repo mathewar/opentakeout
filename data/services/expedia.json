@@ -12,30 +12,31 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.expedia.com/legal/privacy",
-    "dsar_portal_url": "https://www.expedia.com/legal/privacy"
+    "dsar_portal_url": "https://legal.expediagroup.com/privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Expedia Privacy Statement (expedia.com/legal/privacy)",
+      "Contact Us -> Privacy Request Form",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Expedia footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Open **Expedia's Privacy Statement** (`expedia.com/legal/privacy`) or **Expedia Group Legal Center** (`legal.expediagroup.com/privacy`) and launch the Privacy Request Form.",
+      "Submit a request for a copy of your personal data and One Key booking history (Expedia does not provide a bulk CSV/JSON itinerary export inside account settings).",
+      "Expedia processes requests asynchronously within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -50,57 +51,47 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
+    "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Itineraries, One Key Rewards & Traveler Profile",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Flight/Hotel/Car Bookings, One Key Rewards & Profile (DSAR)",
         "status": "included",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Cross-Brand Expedia Pricing & Ad Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Expedia Privacy Policy & Rights Disclosure",
+        "title": "Expedia Privacy Statement (Updated Dec 2026)",
         "url": "https://www.expedia.com/legal/privacy"
+      },
+      {
+        "title": "Expedia Group Legal Center — Privacy",
+        "url": "https://legal.expediagroup.com/privacy"
       }
     ]
   }

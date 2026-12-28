@@ -1,7 +1,7 @@
 {
   "slug": "niantic",
   "name": "Niantic (Pokémon GO)",
-  "parent_company": "Niantic, Inc.",
+  "parent_company": "Scopely, Inc. (Niantic Games / Scopely Explore)",
   "primary_domain": "nianticlabs.com",
   "vertical": "gaming",
   "us_rank_tier": "top_100",
@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://nianticlabs.com/privacy",
-    "dsar_portal_url": "https://nianticlabs.com/privacy"
+    "privacy_policy_url": "https://explore.scopely.com/privacy",
+    "dsar_portal_url": "https://explore.scopely.com/privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "In-App Settings -> Help -> Privacy Request",
+      "(or explore.scopely.com/privacy)",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Niantic (Pokémon GO) footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Note on 2026 corporate structure: Pokémon GO, Pikmin Bloom, and Monster Hunter Now transitioned to **Scopely Explore** (`explore.scopely.com/privacy`), while Niantic Spatial operates separately (`nianticspatial.com/en/privacy`).",
+      "Submit a CCPA/CPRA data access request via in-app Help support or the **Scopely Explore Privacy Policy** request form.",
+      "Expect manual verification and multi-week fulfillment up to the 45-day statutory window."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "CSV",
-      "PDF"
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +56,28 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Player Activity, Location Logs & In-App Purchases",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Trainer Profile, Purchases & Gameplay Logs",
         "status": "included",
         "file_formats": [
           "CSV",
-          "PDF"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Fulfilled via Scopely Explore / Niantic Games DSAR workflow."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Geolocation & Wayspot Contribution History",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Spatial Mapping & Behavioral Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +87,20 @@
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Niantic (Pokémon GO) Privacy Policy & Rights Disclosure",
-        "url": "https://nianticlabs.com/privacy"
+        "title": "Scopely Explore Privacy Policy (Pokémon GO / Former Niantic Games)",
+        "url": "https://explore.scopely.com/privacy"
+      },
+      {
+        "title": "Niantic Spatial Privacy Policy",
+        "url": "https://nianticspatial.com/en/privacy"
       }
     ]
   }

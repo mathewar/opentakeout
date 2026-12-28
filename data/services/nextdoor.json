@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://legal.nextdoor.com/us-privacy-policy/",
-    "dsar_portal_url": "https://nextdoor.com/settings/privacy/"
+    "privacy_policy_url": "https://help.nextdoor.com/s/article/Privacy-Policy-2026?language=en_US",
+    "dsar_portal_url": "https://help.nextdoor.com/s/article/How-to-download-your-personal-information?language=en_GB"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "nextdoor.com (Web Only)",
+      "Settings -> Privacy",
+      "Download Your Data"
     ],
     "steps_markdown": [
-      "Open Nextdoor's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Sign in to your account on **nextdoor.com** (web browser required) and navigate to **Settings -> Privacy -> Download your personal information**.",
+      "Submit your request; Nextdoor compiles your posts, comments, messages, and profile data into a downloadable archive.",
+      "California and US privacy-state disclosures (identifiers, geolocation, browsing activity, and inferences) are detailed in Nextdoor's 2026 Privacy Notices."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +51,34 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Neighborhood Posts, Replies & Direct Messages",
+        "category_name": "Neighborhood Posts, Replies & Messages",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service web download documented in Nextdoor Help Center."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Geolocation & Neighborhood Verification Metadata",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Inferences & Targeted Advertising Profiles",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Disclosed in Nextdoor's California Privacy Notice as collected, but omitted from raw export."
       }
     ]
   },
@@ -89,17 +88,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Nextdoor Privacy Policy & Rights Disclosure",
-        "url": "https://legal.nextdoor.com/us-privacy-policy/"
+        "title": "Nextdoor Privacy Policy 2026",
+        "url": "https://help.nextdoor.com/s/article/Privacy-Policy-2026?language=en_US"
+      },
+      {
+        "title": "Nextdoor Help — Download Your Personal Information",
+        "url": "https://help.nextdoor.com/s/article/How-to-download-your-personal-information?language=en_GB"
+      },
+      {
+        "title": "Nextdoor Privacy Notice for U.S. Privacy States (Dec 2026)",
+        "url": "https://help.nextdoor.com/s/article/Privacy-Notice-Privacy-States-2026"
       }
     ]
   }

@@ -11,37 +11,38 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.aa.com/i18n/customer-service/support/privacy-policy.jsp",
-    "dsar_portal_url": "https://www.aa.com/i18n/customer-service/support/privacy-policy.jsp"
+    "privacy_policy_url": "https://www.aa.com/web/i18n/customer-service/support/privacy-policy.html",
+    "dsar_portal_url": "https://privacyportal.aa.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "American Airlines Privacy Portal (privacyportal.aa.com)",
+      "Request Flight Data / AAdvantage History",
+      "Verify Identity"
     ],
     "steps_markdown": [
-      "Open American Airlines's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Visit the dedicated **American Airlines Privacy Portal** (`privacyportal.aa.com`) — explicitly built to request flight data and AAdvantage history.",
+      "Enter your AAdvantage number and verification details; American Airlines compiles your historical flight and loyalty records within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
-    "supports_selective_categories": false
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": true
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -49,57 +50,47 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "excluded",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "AAdvantage Activity & Ticket Reservations",
-        "status": "partial",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Flight Data, PNR Records & AAdvantage Loyalty History",
         "status": "included",
         "file_formats": [
-          "PDF"
+          "PDF",
+          "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Dedicated privacyportal.aa.com portal for flight & AAdvantage data."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Revenue Management & Marketing Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
-    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "American Airlines Privacy Policy & Rights Disclosure",
-        "url": "https://www.aa.com/i18n/customer-service/support/privacy-policy.jsp"
+        "title": "American Airlines Privacy Portal",
+        "url": "https://privacyportal.aa.com/"
+      },
+      {
+        "title": "American Airlines Privacy Policy (Updated Mar 2026)",
+        "url": "https://www.aa.com/web/i18n/customer-service/support/privacy-policy.html"
       }
     ]
   }

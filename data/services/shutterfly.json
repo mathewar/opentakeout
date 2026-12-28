@@ -11,38 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.shutterfly.com/privacy-policy/",
-    "dsar_portal_url": "https://www.shutterfly.com/privacy-policy/"
+    "privacy_policy_url": "https://www.shutterflyinc.com/privacy/",
+    "dsar_portal_url": "https://www.shutterfly.com/ccpa-form/?view=requestInfoForm"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Shutterfly Privacy Notice",
+      "CCPA Request Info Form (or privacy@shutterfly.com)",
+      "Verify Identity"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Shutterfly footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "To request a CCPA/CPRA personal data report, submit the **Shutterfly CCPA Request Info Form** (`shutterfly.com/ccpa-form/?view=requestInfoForm`) or email `privacy@shutterfly.com` with subject **Data Request**.",
+      "Watch out: Shutterfly warns that **deletion requests permanently erase your entire photo library**, and bulk photo downloads from the web library require selecting albums manually (no one-click full-library takeout)."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "CSV",
-      "PDF"
+      "PDF",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -51,35 +52,33 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Uploaded Photo Albums & Print Order History",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Order History & Account Profile (DSAR)",
         "status": "included",
         "file_formats": [
           "CSV",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Fulfilled via CCPA webform or privacy@shutterfly.com."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Uploaded Photo Libraries & Projects",
+        "status": "partial",
+        "file_formats": [
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "No single-click full-library takeout; custom photobook layouts are non-portable."
+      },
+      {
+        "category_name": "Commercial & Ad Profiling Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +88,24 @@
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Shutterfly Privacy Policy & Rights Disclosure",
-        "url": "https://www.shutterfly.com/privacy-policy/"
+        "title": "Shutterfly Privacy Notice (Updated Nov 2026)",
+        "url": "https://www.shutterflyinc.com/privacy/"
+      },
+      {
+        "title": "Shutterfly CCPA Request Information Form",
+        "url": "https://www.shutterfly.com/ccpa-form/?view=requestInfoForm"
+      },
+      {
+        "title": "Shutterfly Support — Data Privacy Rights",
+        "url": "https://support.shutterfly.com/s/article/permanently-deleting-a-shutterfly-account"
       }
     ]
   }

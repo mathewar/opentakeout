@@ -11,37 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.costco.com/privacy-policy.html",
-    "dsar_portal_url": "https://www.costco.com/privacy-policy.html"
+    "privacy_policy_url": "https://www.costco.com/f/-/privacy-policy",
+    "dsar_portal_url": "https://www.costco.com/u/-/privacyoptout"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Privacy Policy",
-      "Privacy Rights Webform",
-      "Request Categories / Specific Pieces"
+      "Costco Your Privacy Rights (costco.com/f/-/privacy-policy)",
+      "Your Privacy Choices (costco.com/u/-/privacyoptout)",
+      "Provide Costco Membership Number"
     ],
     "steps_markdown": [
-      "Open the Costco Privacy Policy and follow the external privacy rights webform link.",
-      "Verify your email address and download the compiled PDF summary when delivered."
+      "Visit **Costco Your Privacy Choices** (`costco.com/u/-/privacyoptout`) linked from `costco.com/f/-/privacy-policy`.",
+      "Provide your **Costco Membership Number** (Costco notes this is the fastest way to match both warehouse and Costco.com profiles) to request access to your personal information.",
+      "Note: Costco does not offer a self-service bulk CSV export of itemized warehouse receipts inside the web portal."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -49,56 +51,49 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "excluded",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Warehouse & Costco.com Membership Purchase History",
-        "status": "partial",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Membership Profile, Warehouse & Online Receipts (DSAR)",
         "status": "included",
         "file_formats": [
-          "PDF"
+          "PDF",
+          "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": "12-month CCPA disclosure default"
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Consumer Health / Pharmacy & Marketing Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Costco Privacy Policy & Rights Disclosure",
-        "url": "https://www.costco.com/privacy-policy.html"
+        "title": "Costco Wholesale — Your Privacy Rights (Updated Oct 2026)",
+        "url": "https://www.costco.com/f/-/privacy-policy"
+      },
+      {
+        "title": "Costco Wholesale — Your Privacy Choices Portal (Oct 2026)",
+        "url": "https://www.costco.com/u/-/privacyoptout"
       }
     ]
   }

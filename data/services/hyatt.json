@@ -11,37 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.hyatt.com/en-US/info/privacy-policy-global",
-    "dsar_portal_url": "https://www.hyatt.com/en-US/info/privacy-policy-global"
+    "privacy_policy_url": "https://world.hyatt.com/content/gp/en/privacy/guest-policy.html",
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/9c6a75e1-7924-4576-b3ba-d5ec88c9ad5e/ea73bd36-874b-43be-9a60-8aa08097c800"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Hyatt Privacy Policy for Guests",
+      "Hyatt OneTrust Privacy Request Portal",
+      "Verify World of Hyatt Account"
     ],
     "steps_markdown": [
-      "Open World of Hyatt's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Open the **Hyatt Privacy Request Portal** (OneTrust form linked from `world.hyatt.com/content/gp/en/privacy.html`).",
+      "Submit an Access / Portability request with your World of Hyatt membership details and confirm via email.",
+      "Hyatt processes requests manually within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -49,57 +51,48 @@
   },
   "completeness": {
     "layer_a_provided_content": "partial",
-    "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "excluded",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Guest Stays, Reservations & Loyalty Balance",
-        "status": "partial",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "World of Hyatt Stays, Points & Guest Preferences (DSAR)",
         "status": "included",
         "file_formats": [
-          "PDF"
+          "PDF",
+          "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Marketing & Guest Segmentation Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "World of Hyatt Privacy Policy & Rights Disclosure",
-        "url": "https://www.hyatt.com/en-US/info/privacy-policy-global"
+        "title": "Hyatt Privacy Policy for Guests",
+        "url": "https://world.hyatt.com/content/gp/en/privacy/guest-policy.html"
+      },
+      {
+        "title": "Hyatt Privacy Request Portal (OneTrust)",
+        "url": "https://privacyportal.onetrust.com/webform/9c6a75e1-7924-4576-b3ba-d5ec88c9ad5e/ea73bd36-874b-43be-9a60-8aa08097c800"
       }
     ]
   }

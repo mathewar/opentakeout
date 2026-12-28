@@ -15,34 +15,34 @@
     "dsar_portal_url": "https://www.sonos.com/en-us/legal/privacy"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Sonos Privacy Statement (sonos.com/en-us/legal/privacy)",
+      "Submit Privacy Rights Request",
+      "Verify Sonos Account"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Sonos footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Sonos does not offer a self-service export button inside the Sonos app or web portal for speaker telemetry, Sonos Radio listening history, or account logs.",
+      "Submit a data access / portability request through the privacy rights link or `privacy@sonos.com` documented in the **Sonos Privacy Statement** (updated Sep 2026)."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "JSON",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,51 +55,37 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Registered Speakers, Household Config & Diagnostic Logs",
+        "category_name": "Sonos Account Profile, Registered Hardware & Orders (DSAR)",
         "status": "partial",
         "file_formats": [
-          "CSV",
-          "PDF"
+          "JSON",
+          "CSV"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Speaker Usage Diagnostics & Listening Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Sonos Privacy Policy & Rights Disclosure",
+        "title": "Sonos, Inc. Privacy Statement (Updated Sep 2026)",
         "url": "https://www.sonos.com/en-us/legal/privacy"
       }
     ]

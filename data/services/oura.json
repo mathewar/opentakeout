@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://ouraring.com/privacy-policy",
-    "dsar_portal_url": "https://cloud.ouraring.com/"
+    "dsar_portal_url": "https://membership.ouraring.com/data-export"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Oura Membership Hub (membership.ouraring.com)",
+      "My Account -> Data Export",
+      "Download CSV / JSON (or Oura API v2)"
     ],
     "steps_markdown": [
-      "Sign in to your Oura Ring account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to **Oura Membership Hub** (`membership.ouraring.com`) and open **Data Export** to download your sleep, readiness, heart rate, and activity history in **CSV** or **JSON**.",
+      "Developers and users can also access their full personal biometric stream programmatically via the **Oura API v2** (`cloud.ouraring.com/v2/docs`) using a Personal Access Token.",
+      "Oura also offers PDF Shareable Reports in-app for clinicians."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -35,54 +36,44 @@
     "typical_hours_min": 0.05,
     "typical_hours_max": 0.25,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "CSV",
+      "PDF"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://support.ouraring.com/hc/en-us/articles/4415266939155-The-Oura-API"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
+    "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Sleep, Readiness, HRV & Activity Logs (CSV/JSON + API)",
+        "category_name": "Sleep Stages, HRV, Temperature & Activity Streams",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service Membership Hub export plus full Oura API v2."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Readiness & Resilience Scores",
         "status": "partial",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -93,12 +84,16 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Oura Ring Privacy Policy & Rights Disclosure",
-        "url": "https://ouraring.com/privacy-policy"
+        "title": "Oura Member Care — Export & Share Your Oura Data (Oct 2026)",
+        "url": "https://support.ouraring.com/hc/en-us/articles/360025441594-Export-Share-Your-Oura-Data"
+      },
+      {
+        "title": "Oura Member Care — The Oura API (Oct 2026)",
+        "url": "https://support.ouraring.com/hc/en-us/articles/4415266939155-The-Oura-API"
       }
     ]
   }

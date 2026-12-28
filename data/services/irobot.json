@@ -11,35 +11,38 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.irobot.com/en_US/privacy-policy.html",
-    "dsar_portal_url": "https://www.irobot.com/en_US/privacy-policy.html"
+    "privacy_policy_url": "https://www.irobot.com/en_US/legal/privacy-policy.html",
+    "dsar_portal_url": "https://www.irobot.com/en_US/legal/privacy-policy.html"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Policy",
-      "Contact Privacy Team / Web Ticket"
+      "iRobot Privacy Policy (irobot.com/en_US/legal/privacy-policy.html)",
+      "Submit Portable Copy / CCPA Access Request",
+      "Account Validation"
     ],
     "steps_markdown": [
-      "Submit a manual CCPA Right to Know request via iRobot (Roomba)'s privacy contact form or privacy email.",
-      "Respond to manual verification follow-up; fulfillment typically runs near the 31–45 day statutory ceiling."
+      "iRobot offers no self-service export button inside the iRobot Home app for home floorplan maps or cleaning logs.",
+      "Follow the verifiable consumer request instructions in **iRobot's Privacy Policy** (updated Nov 2026) to request a portable copy of your personal information.",
+      "iRobot requires account validation and processes requests manually within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "statutory_limit_31_to_45d",
-    "typical_hours_min": 744,
-    "typical_hours_max": 1080,
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
+      "JSON",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -53,51 +56,39 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Cleaning Mission Logs, Smart Maps & Robot Telemetry",
+        "category_name": "Account Profile, Connected Robots & Cleaning History (DSAR)",
         "status": "partial",
         "file_formats": [
+          "JSON",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Smart Home Spatial Floorplan Maps",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Proprietary visual/spatial home maps are not exportable in open formats."
       }
     ]
   },
   "governance": {
-    "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
-    "covers_all_sub_brands": false
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "CA_RESIDENTS_ONLY",
-    "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "iRobot (Roomba) Privacy Policy & Rights Disclosure",
-        "url": "https://www.irobot.com/en_US/privacy-policy.html"
+        "title": "iRobot US Privacy Policy (Updated Nov 2026)",
+        "url": "https://www.irobot.com/en_US/legal/privacy-policy.html"
       }
     ]
   }

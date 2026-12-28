@@ -15,27 +15,28 @@
     "dsar_portal_url": "https://privacy.patreon.com/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Patreon Privacy Center (privacy.patreon.com)",
+      "Your Privacy Choices / Data Request",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Open Patreon's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Visit the **Patreon Privacy Center** (`privacy.patreon.com`) or Account Settings to submit an export request for your personal account data.",
+      "Creators can also export patron relationship lists and payout ledgers directly as **CSV** from the **Audience / Relationship Manager** dashboard.",
+      "Note: Patreon has no single one-click bulk archive for all creator posts + attachments; post content requires manual or API export."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -45,41 +46,39 @@
       "CSV"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://docs.patreon.com/"
   },
   "completeness": {
-    "layer_a_provided_content": "full",
+    "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Memberships, Pledge Receipts & Creator Messages",
+        "category_name": "Account Profile, Pledge History & Creator CSV Lists",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Audience CSV export is instant for creators; personal DSAR covers member pledges."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Published Creator Posts & Hosted Media",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "No single-click bulk post/media ZIP export."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Recommendation & Discovery Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,16 +88,15 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Patreon Privacy Policy & Rights Disclosure",
+        "title": "Patreon Privacy Policy & Center (Updated May 2026)",
         "url": "https://privacy.patreon.com/"
       }
     ]

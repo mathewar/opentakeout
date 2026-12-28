@@ -15,15 +15,16 @@
     "dsar_portal_url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Workspace Settings & Administration",
+      "Workspace Settings",
+      "Import/Export Data -> Export"
     ],
     "steps_markdown": [
-      "Sign in to Slack and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Workspace Owners/Admins can navigate to **Workspace Settings -> Import/Export Data -> Export** to generate a ZIP archive containing structured **JSON** files (and TXT metadata).",
+      "Note a major tier restriction: **Free and Pro plans only export public channels**; private channels and direct messages require **Business+ or Enterprise Grid** approval.",
+      "End users inside an employer workspace must route CCPA access requests through their Workspace Primary Owner, as Slack acts as a service provider/processor for customer data."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,55 +32,51 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 24,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "JSON"
     ],
-    "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://api.slack.com/"
   },
   "completeness": {
-    "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Workspace Channels, Messages & Shared Files",
+        "category_name": "Public Channel Messages & User Directory",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "90 days on Free workspaces; lifetime on paid plans",
+        "notes": "Free plan message history is hidden/truncated beyond 90 days."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Direct Messages & Private Channels",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Unavailable in standard Free/Pro self-service exports; requires Business+ or Enterprise Grid."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Workspace Telemetry & AI Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +86,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Slack Privacy Policy & Rights Disclosure",
-        "url": "https://slack.com/trust/privacy/privacy-policy"
+        "title": "Slack Help — Export Your Workspace Data",
+        "url": "https://slack.com/help/articles/201658943-Export-your-workspace-data"
+      },
+      {
+        "title": "Slack Help — How to Read Slack Data Exports",
+        "url": "https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports"
+      },
+      {
+        "title": "Slack CCPA FAQ",
+        "url": "https://slack.com/trust/compliance/ccpa-faq"
       }
     ]
   }

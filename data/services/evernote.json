@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://evernote.com/privacy",
-    "dsar_portal_url": "https://help.evernote.com/hc/en-us/articles/209005557-Export-notes-and-notebooks-as-ENEX-or-HTML"
+    "privacy_policy_url": "https://evernote.com/privacy/regional",
+    "dsar_portal_url": "https://help.evernote.com/hc/en-us/articles/209005557-Export-Notes-and-Notebooks-as-ENEX-or-HTML"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Evernote Desktop App (Required)",
+      "Notebooks",
+      "More Actions (...) -> Export Notebook"
     ],
     "steps_markdown": [
-      "Sign in to Evernote and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Install and sign in to the **Evernote Desktop App** (Evernote Help explicitly notes that **exporting is not available on Evernote Web**).",
+      "Right-click a notebook and select **Export notebook**, choosing **ENEX** (Evernote XML), **HTML**, or **PDF**.",
+      "Repeat per notebook for full account migration, or submit a CCPA/GDPR account data request via Evernote's Regional Privacy Notice contact channel."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,18 +32,20 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.05,
+    "typical_hours_max": 0.5,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "XML",
+      "HTML",
+      "PDF",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +53,35 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Notebooks, Attachments & Note Metadata (ENEX/HTML)",
+        "category_name": "Notes, Notebooks & Embedded Attachments",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "XML",
+          "HTML",
+          "PDF",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Exportable as ENEX (XML) or HTML, but restricted strictly to the desktop client (no web export)."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Account Activity & Sync Logs",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "XML"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Marketing & Analytics Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -92,12 +94,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Evernote Privacy Policy & Rights Disclosure",
-        "url": "https://evernote.com/privacy"
+        "title": "Evernote Help — Export Notes and Notebooks as ENEX or HTML",
+        "url": "https://help.evernote.com/hc/en-us/articles/209005557-Export-Notes-and-Notebooks-as-ENEX-or-HTML"
+      },
+      {
+        "title": "Evernote Region-Specific Privacy Information (CCPA)",
+        "url": "https://evernote.com/privacy/regional"
       }
     ]
   }

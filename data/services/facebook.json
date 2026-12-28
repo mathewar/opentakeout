@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.facebook.com/privacy/policy/",
+    "privacy_policy_url": "https://www.meta.com/legal/privacy-policy/",
     "dsar_portal_url": "https://accountscenter.facebook.com/info_and_permissions/dyi/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Settings & Privacy -> Settings",
+      "Meta Accounts Center -> Your information and permissions",
+      "Export your information"
     ],
     "steps_markdown": [
-      "Sign in to Facebook and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Open **Settings -> Meta Accounts Center -> Your information and permissions -> Export your information** (`accountscenter.facebook.com/info_and_permissions/dyi/`).",
+      "Choose your Facebook profile, select **Download to device** (or **Transfer to external service** such as Google Photos/Dropbox), pick date range, and switch format from HTML to **JSON**.",
+      "Re-enter your password to download the ZIP archive once notified; **Meta download links expire in 4 days (96 hours)**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,18 +32,19 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
+    "typical_speed_bucket": "same_day_under_24h",
+    "typical_hours_min": 0.25,
+    "typical_hours_max": 24,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": 96
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -51,35 +53,37 @@
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "partial",
-    "layer_d_inferred_and_ai": "excluded",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
     "datasets": [
       {
-        "category_name": "Posts, Photos, Messenger Chats & Off-Facebook Activity",
+        "category_name": "Posts, Photos, Videos, Comments & Messenger",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Selective category & date-range export plus direct DTI photo/video transfer."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Friends Graph, Off-Facebook Activity & Login Logs",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
+        "category_name": "Advertiser Audiences & Ad Interests",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Exports ad topic labels and advertiser list uploads, but omits raw ML ranking weights."
       }
     ]
   },
@@ -88,16 +92,22 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [
-    "OMITS_INFERRED_DATA"
-  ],
+  "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Facebook Privacy Policy & Rights Disclosure",
-        "url": "https://www.facebook.com/privacy/policy/"
+        "title": "Meta Privacy Progress — Download & Access Your Information",
+        "url": "https://www.meta.com/actions/privacy-progress/"
+      },
+      {
+        "title": "Meta United States Regional Privacy Notice",
+        "url": "https://www.meta.com/legal/united-states/"
+      },
+      {
+        "title": "Meta Help Center — Privacy Rights Requests",
+        "url": "https://help.meta.com/support/privacy/"
       }
     ]
   }

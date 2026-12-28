@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://asana.com/terms#privacy-statement",
-    "dsar_portal_url": "https://asana.com/guide/help/faq/security"
+    "privacy_policy_url": "https://asana.com/terms/privacy-statement",
+    "dsar_portal_url": "https://help.asana.com/s/article/project-importing-and-exporting"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Project Header Dropdown",
+      "Export / Print",
+      "JSON or CSV (or REST API)"
     ],
     "steps_markdown": [
-      "Sign in to your Asana account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open any Asana project, click the project header dropdown, and select **Export / Print -> JSON** or **CSV**.",
+      "Note that per-project CSV exports flatten nested subtasks and omit some comment/attachment metadata; **JSON** or the **Asana REST API** preserves full task graphs.",
+      "For CCPA/CPRA personal data requests beyond workspace projects, contact Asana's privacy team via the Privacy Statement portal."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +33,52 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.15,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "JSON",
       "CSV"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://developers.asana.com/docs"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Projects, Tasks & Workspaces (JSON/CSV + API)",
+        "category_name": "Project Tasks, Fields & Descriptions",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service JSON and CSV exports documented per project."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Full Organization Export & Attachments",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Full domain-wide JSON export is gated to Enterprise/Admin console; personal users export per project or via API."
+      },
+      {
+        "category_name": "Inferred Analytics & Telemetry",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +87,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Asana Privacy Policy & Rights Disclosure",
-        "url": "https://asana.com/terms#privacy-statement"
+        "title": "Asana Help — How to Import & Export Projects",
+        "url": "https://help.asana.com/s/article/project-importing-and-exporting"
+      },
+      {
+        "title": "Asana Privacy & Security Help Center",
+        "url": "https://help.asana.com/s/article/privacy-and-security"
       }
     ]
   }

@@ -11,37 +11,37 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.noom.com/privacy-policy/",
-    "dsar_portal_url": "https://www.noom.com/privacy-policy/"
+    "privacy_policy_url": "https://www.noom.com/noom-privacy-policy/",
+    "dsar_portal_url": "https://www.noom.com/noom-privacy-policy/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Email support@noom.com from Account Email",
+      "Request CCPA Data Export",
+      "Manual Verification"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Noom footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Noom does not provide a self-service export tool inside the app for meal logs, weight history, or coaching chats.",
+      "Noom's Privacy Notices explicitly instruct users to **email `support@noom.com` using the email address tied to your Noom account** to request a data export.",
+      "Expect manual processing within up to 45 days under CCPA."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_speed_bucket": "statutory_limit_31_to_45d",
+    "typical_hours_min": 504,
+    "typical_hours_max": 1080,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
-    "container_format": "ZIP",
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
     "file_formats": [
-      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -51,56 +51,47 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Weight Logs, Meal Tracking & Coaching Messages",
+        "category_name": "Food Logs, Weight, Health Intake & Coaching Summary",
         "status": "partial",
         "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
           "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Manual support@noom.com email request; no self-service CSV/JSON takeout."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Behavioral Psychology & Ad Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
+    "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Noom Privacy Policy & Rights Disclosure",
-        "url": "https://www.noom.com/privacy-policy/"
+        "title": "Noom Privacy Policy",
+        "url": "https://www.noom.com/noom-privacy-policy/"
+      },
+      {
+        "title": "Noom Shop & Consumer Health Privacy Notices (support@noom.com export)",
+        "url": "https://www.noom.com/shop-privacy-policy/"
       }
     ]
   }

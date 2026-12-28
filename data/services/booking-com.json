@@ -12,22 +12,23 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.booking.com/content/privacy.html",
-    "dsar_portal_url": "https://www.booking.com/content/privacy.html"
+    "dsar_portal_url": "https://www.booking.com/content/dsar.html"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "booking.com/content/dsar.html",
+      "Select 'Request a copy of my personal data'",
+      "Verify Email Address"
     ],
     "steps_markdown": [
-      "Open Booking.com's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Open Booking.com's dedicated **Data Subject Request Portal** (`booking.com/content/dsar.html`).",
+      "Select **Request a copy of your personal data**, authenticate via email confirmation, and submit.",
+      "Booking.com compiles your reservation history, Genius loyalty status, reviews, and messages into a downloadable archive."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
@@ -35,14 +36,15 @@
     "typical_hours_min": 24,
     "typical_hours_max": 168,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "CSV",
+      "PDF"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +57,21 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Hotel/Flight Reservations, Reviews & Saved Trips",
+        "category_name": "Hotel/Flight Reservations, Messages & Reviews",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Dedicated self-service DSAR portal at booking.com/content/dsar.html."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Pricing & Personalization Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -94,11 +86,15 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Booking.com Privacy Policy & Rights Disclosure",
+        "title": "Booking.com — Data Subject Request Portal",
+        "url": "https://www.booking.com/content/dsar.html"
+      },
+      {
+        "title": "Booking.com Privacy & Cookie Statement",
         "url": "https://www.booking.com/content/privacy.html"
       }
     ]

@@ -11,37 +11,39 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.arlo.com/en-us/about/privacy-policy/",
-    "dsar_portal_url": "https://www.arlo.com/en-us/about/privacy-policy/"
+    "privacy_policy_url": "https://us.arlo.com/pages/privacy-notice",
+    "dsar_portal_url": "https://us.arlo.com/pages/privacy-pledge"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Privacy Policy",
-      "Privacy Rights Webform",
-      "Request Categories / Specific Pieces"
+      "Arlo Privacy Notice (us.arlo.com/pages/privacy-notice)",
+      "Submit Privacy Request Form",
+      "Verify Account"
     ],
     "steps_markdown": [
-      "Open the Arlo Privacy Policy and follow the external privacy rights webform link.",
-      "Verify your email address and download the compiled PDF summary when delivered."
+      "Camera video clips can be downloaded individually from the Arlo app/web Library (rolling 30-day cloud retention on Arlo Secure plans).",
+      "For a CCPA/CPRA personal data report covering account metadata and telemetry, submit a manual request through **Arlo's Privacy Notice / Privacy Pledge** (`us.arlo.com/pages/privacy-notice`)."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
-    "typical_hours_min": 240,
+    "typical_hours_min": 168,
     "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "pdf_only",
-    "container_format": "PDF",
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
     "file_formats": [
-      "PDF"
+      "CSV",
+      "PDF",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,51 +56,52 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Camera Library Metadata, Devices & Subscription Logs",
+        "category_name": "Account Profile, Device Logs & Subscription History (DSAR)",
         "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Cloud Video Clips",
+        "status": "partial",
         "file_formats": [
-          "PDF"
+          "MEDIA_ORIGINAL"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": "30 days (Arlo Secure rolling retention)",
+        "notes": "No single-click bulk library takeout; clips expire after 30 days."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Smart Object & Face Recognition Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "PDF_FLAT_DUMP",
-    "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
+    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Arlo Privacy Policy & Rights Disclosure",
-        "url": "https://www.arlo.com/en-us/about/privacy-policy/"
+        "title": "Arlo Privacy Notice",
+        "url": "https://us.arlo.com/pages/privacy-notice"
+      },
+      {
+        "title": "Arlo Privacy Pledge",
+        "url": "https://us.arlo.com/pages/privacy-pledge"
       }
     ]
   }

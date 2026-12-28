@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://cronometer.com/privacy/",
-    "dsar_portal_url": "https://cronometer.com/"
+    "dsar_portal_url": "https://support.cronometer.com/hc/en-us/articles/360018760151-Account-Settings"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Cronometer Web App",
+      "Account -> Account Data",
+      "Export Data (CSV)"
     ],
     "steps_markdown": [
-      "Sign in to your Cronometer account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Sign in to Cronometer on the web and go to **Account -> Account Data -> Export Data**.",
+      "Choose your date range and select specific datasets (**Daily Nutrition**, **Servings**, **Exercises**, **Biometrics**, **Notes**) to download immediate **CSV** files (available on Free accounts).",
+      "For formal CCPA/GDPR full-account disclosures, follow the instructions in `cronometer.com/privacy/`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +33,44 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
-    "has_data_dictionary_readme": true,
-    "has_direct_portability_api": true,
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "not_applicable",
     "datasets": [
       {
-        "category_name": "Daily Nutrition, Servings, Biometrics & Notes (CSV)",
+        "category_name": "Daily Nutrition, Servings, Exercises & Biometrics",
         "status": "included",
         "file_formats": [
-          "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Free, immediate self-service CSV export with custom date ranges."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Custom Recipes & Food Database Entries",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -93,11 +81,15 @@
   },
   "friction_flags": [],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Cronometer Privacy Policy & Rights Disclosure",
+        "title": "Cronometer Support — Account Settings & CSV Data Export (Jun 2026)",
+        "url": "https://support.cronometer.com/hc/en-us/articles/360018760151-Account-Settings"
+      },
+      {
+        "title": "Cronometer Privacy Policy",
         "url": "https://cronometer.com/privacy/"
       }
     ]

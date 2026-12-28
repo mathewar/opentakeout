@@ -12,30 +12,31 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/",
-    "dsar_portal_url": "https://privacychoices.thewaltdisneycompany.com/"
+    "dsar_portal_url": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/your-us-state-privacy-rights/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "The Walt Disney Privacy Center",
+      "Your US State Privacy Rights",
+      "Submit Data Access Request Form"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Disney+ footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit **The Walt Disney Privacy Center** (`privacy.thewaltdisneycompany.com/en/current-privacy-policy/your-us-state-privacy-rights/`) and open the US State Privacy Rights intake form.",
+      "Disney+ has no self-service CSV/JSON watch-history export button inside account settings.",
+      "Note that statutory access rights in Disney's US State Privacy Rights notice are scoped to residents of qualifying US privacy states (California, Virginia, Colorado, etc.) with a 45-day ceiling."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -55,52 +56,44 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Profiles, Watchlist & Streaming Activity Logs",
+        "category_name": "Account Profile, Billing & Watch History (DSAR)",
         "status": "partial",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Fulfilled via Walt Disney Company Privacy Center webform."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Cross-Brand Disney Advertising & Recommendation Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
     "NO_SELECTIVE_EXPORT",
-    "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Disney+ Privacy Policy & Rights Disclosure",
-        "url": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/"
+        "title": "The Walt Disney Company — Your US State Privacy Rights (Dec 2026)",
+        "url": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/your-us-state-privacy-rights/"
+      },
+      {
+        "title": "The Walt Disney Privacy Center",
+        "url": "https://privacy.thewaltdisneycompany.com/en/"
       }
     ]
   }

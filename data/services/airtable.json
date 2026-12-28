@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.airtable.com/company/privacy",
-    "dsar_portal_url": "https://support.airtable.com/docs/downloading-airtable-data"
+    "dsar_portal_url": "https://www.airtable.com/company/privacy-choices"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Open Base",
+      "Grid View Menu (...)",
+      "Download CSV (or REST API)"
     ],
     "steps_markdown": [
-      "Sign in to your Airtable account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Open any Airtable base and select the **View menu (...)** -> **Download CSV** for instant table-by-table structured exports.",
+      "For programmatic full-base backups including attachment URLs and metadata, use the documented **Airtable Web API** (`api.airtable.com`).",
+      "For CCPA/CPRA account-level personal data disclosure requests, submit through **Airtable Your Privacy Choices** (`airtable.com/company/privacy-choices`)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +33,53 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
-    "has_data_dictionary_readme": true,
+    "has_data_dictionary_readme": false,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://airtable.com/developers/web/api/introduction"
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Structured Bases, Views & Records (CSV + REST API)",
+        "category_name": "Base Tables & Records",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "View-level CSV download is instant; full schema and attachments are accessible via Airtable Web API."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Comment History & Revision Audit Logs",
         "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Revision history retention depends on workspace billing tier."
+      },
+      {
+        "category_name": "Inferred Usage & Marketing Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Not included in self-service base exports."
       }
     ]
   },
@@ -91,14 +88,24 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Airtable Privacy Policy & Rights Disclosure",
+        "title": "Airtable Privacy Policy",
         "url": "https://www.airtable.com/company/privacy"
+      },
+      {
+        "title": "Airtable Your Privacy Choices",
+        "url": "https://www.airtable.com/company/privacy-choices"
+      },
+      {
+        "title": "Airtable Security Practices — Exporting Data via CSV and API",
+        "url": "https://support.airtable.com/articles/5866376664-airtable-security-practices"
       }
     ]
   }

@@ -11,38 +11,40 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://bumble.com/en-us/privacy",
-    "dsar_portal_url": "https://bumble.com/en-us/help/how-can-i-request-my-data"
+    "privacy_policy_url": "https://bumble.com/privacy-policy/en-us",
+    "dsar_portal_url": "https://support.bumble.com/hc/en-us/articles/28783199493917-Requesting-your-data"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Privacy Center",
-      "Data Access Request",
-      "Identity Document Verification"
+      "Bumble Support Contact Form (or App -> Contact & FAQ)",
+      "Request My Data (SAR)",
+      "Identity Verification"
     ],
     "steps_markdown": [
-      "Submit a data access request through Bumble's privacy portal.",
-      "Complete third-party identity verification (government photo ID upload requested for account verification)."
+      "Open the **Bumble Support** article (`Requesting your data`) or navigate in-app to **Profile -> Settings -> Contact & FAQ -> Contact us -> Request my data**.",
+      "Submit a Subject Access Request (SAR) and complete Bumble's identity verification steps.",
+      "Wait up to **30–45 days** for Bumble to deliver your compiled account, swipe, and conversation archive."
     ],
-    "verification_method": "gov_id_required",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 600,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 72
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "PDF"
+      "HTML",
+      "CSV",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +57,21 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Profile Details, Match Counts & Chat History",
-        "status": "partial",
-        "file_formats": [
-          "JSON",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Profile Info, Photos, Messages & Swipe Totals",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "PDF"
+          "HTML",
+          "CSV",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Requires manual Support SAR ticket rather than instant self-service download."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Biometric Photo-Verification Templates & Ranking Scores",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,18 +81,20 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "GOV_ID_REQUIRED",
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Bumble Privacy Policy & Rights Disclosure",
-        "url": "https://bumble.com/en-us/privacy"
+        "title": "Bumble Support — Requesting Your Data (Updated Oct 2026)",
+        "url": "https://support.bumble.com/hc/en-us/articles/28783199493917-Requesting-your-data"
+      },
+      {
+        "title": "Bumble US Privacy Policy",
+        "url": "https://bumble.com/privacy-policy/en-us"
       }
     ]
   }

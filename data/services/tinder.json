@@ -11,38 +11,40 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://policies.tinder.com/privacy/us/en",
+    "privacy_policy_url": "https://policies.tinder.com/privacy",
     "dsar_portal_url": "https://account.gotinder.com/data"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "account.gotinder.com/data",
+      "Sign In & Verify",
+      "Submit Download My Data Request"
     ],
     "steps_markdown": [
-      "Sign in to Tinder and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Visit Tinder's self-service **Download My Data** portal (`account.gotinder.com/data`) and sign in with your Tinder account.",
+      "Submit your request and wait for the email titled **\"Your Tinder privacy request\"**.",
+      "Download the ZIP archive containing your profile, photos, match/message history, swipe counts, and usage logs in JSON/HTML."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 24,
+    "typical_hours_max": 72,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
-      "CSV"
+      "HTML",
+      "MEDIA_ORIGINAL"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,49 +57,45 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Swipe Usage Stats, Messages & Uploaded Photos",
+        "category_name": "Profile Details, Photos, Messages & Swipe Usage",
         "status": "included",
         "file_formats": [
           "JSON",
-          "CSV"
+          "HTML",
+          "MEDIA_ORIGINAL"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service archive documented in Tinder Help Center (Jul 2026)."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Match Score / Algorithmic Ranking & Cross-Brand Ban Flags",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Tinder's Privacy Policy notes Match Group cross-brand safety sharing, but internal matching scores are excluded."
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": true
+    "covers_all_sub_brands": false
   },
   "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Tinder Privacy Policy & Rights Disclosure",
-        "url": "https://policies.tinder.com/privacy/us/en"
+        "title": "Tinder Help — Requesting a Copy of Your Personal Data (Jul 2026)",
+        "url": "https://www.help.tinder.com/hc/en-us/articles/115005626726-Requesting-a-copy-of-your-personal-data"
+      },
+      {
+        "title": "Tinder CCPA Privacy Notice Addendum",
+        "url": "https://policies.tinder.com/ccpa-addendum/intl/en/"
       }
     ]
   }

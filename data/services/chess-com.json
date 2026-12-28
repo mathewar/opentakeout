@@ -12,18 +12,18 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.chess.com/legal/privacy",
-    "dsar_portal_url": "https://www.chess.com/news/view/published-data-api"
+    "dsar_portal_url": "https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy & Data",
-      "Export Your Data"
+      "Chess.com Game Archive (Export PGN)",
+      "PubAPI (api.chess.com/pub/)",
+      "Privacy Request via Support"
     ],
     "steps_markdown": [
-      "Sign in to your Chess.com account and open **Account Settings -> Data Export**.",
-      "Choose structured JSON/CSV or domain-native export format and initiate download."
+      "Export your complete historical chess games in standard **PGN** or **JSON** immediately via the **Chess.com Public API (PubAPI)** (`api.chess.com/pub/player/{username}/games/archives`) or from your **Game Archive** page.",
+      "For private account metadata, billing history, and CCPA/GDPR personal data disclosures, submit a request through Chess.com's privacy team referenced in `chess.com/legal/privacy`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -32,57 +32,51 @@
   },
   "delivery_sla": {
     "typical_speed_bucket": "instant_under_15m",
-    "typical_hours_min": 0.05,
-    "typical_hours_max": 0.25,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "JSON",
       "CSV"
     ],
     "has_data_dictionary_readme": true,
     "has_direct_portability_api": true,
-    "portability_api_docs_url": null
+    "portability_api_docs_url": "https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it"
   },
   "completeness": {
     "layer_a_provided_content": "full",
     "layer_b_transactional_history": "full",
-    "layer_c_metadata_graph": "full",
-    "layer_d_inferred_and_ai": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Full PGN Game Archives, Ratings & Public REST API",
+        "category_name": "Complete Game Archive & Rating History",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Instant, unauthenticated JSON & PGN access via documented Chess.com PubAPI."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Private Account & Billing Records (DSAR)",
         "status": "partial",
         "file_formats": [
           "JSON",
           "CSV"
         ],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
+      },
+      {
+        "category_name": "Fair-Play & Anti-Cheat Model Signals",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null
       }
     ]
   },
@@ -91,14 +85,20 @@
     "clear_category_disclosure": true,
     "covers_all_sub_brands": true
   },
-  "friction_flags": [],
+  "friction_flags": [
+    "OMITS_INFERRED_DATA"
+  ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Chess.com Privacy Policy & Rights Disclosure",
+        "title": "Chess.com Privacy Policy (Updated Mar 2026)",
         "url": "https://www.chess.com/legal/privacy"
+      },
+      {
+        "title": "Chess.com Help — What Is the PubAPI?",
+        "url": "https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it"
       }
     ]
   }

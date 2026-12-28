@@ -11,34 +11,35 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://shop.app/privacy",
-    "dsar_portal_url": "https://privacy.shopify.com/en"
+    "privacy_policy_url": "https://www.shopify.com/legal/privacy/consumers",
+    "dsar_portal_url": "https://privacy.shopify.com/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Shopify Privacy Portal (privacy.shopify.com)",
+      "Request Your Data (or Shop App -> Privacy Settings)",
+      "Verify Email / Shop Pay"
     ],
     "steps_markdown": [
-      "Open Shop (Shopify)'s account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Open **Shopify Privacy Controls** (`privacy.shopify.com`) or navigate in the **Shop App** to Privacy Settings to request a copy of your cross-merchant Shop Pay and Shop order data.",
+      "Verify your email address; Shopify compiles your consumer profile, saved payment/shipping metadata, and Shop-tracked orders.",
+      "Note: Individual merchant-specific order records may still require filing a separate request with the merchant (who acts as an independent data controller)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "confirmation_window_hours": 168,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
+    "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
       "JSON",
@@ -55,38 +56,27 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Cross-Merchant Order Tracking & Shop Pay Profile",
+        "category_name": "Shop Pay Profile, Tracked Orders & Package History",
         "status": "included",
         "file_formats": [
           "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service portal at privacy.shopify.com."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Shopify Audiences & Cross-Store Ad Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": true
+    "covers_all_sub_brands": false
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
@@ -94,12 +84,20 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Shop (Shopify) Privacy Policy & Rights Disclosure",
-        "url": "https://shop.app/privacy"
+        "title": "Shopify Privacy Controls Portal",
+        "url": "https://privacy.shopify.com/"
+      },
+      {
+        "title": "Shopify Consumer Privacy Policy (Updated Mar 2026)",
+        "url": "https://www.shopify.com/legal/privacy/consumers"
+      },
+      {
+        "title": "Shop App Help — Manage Data and Privacy Settings",
+        "url": "https://help.shop.app/en/shop/getting-started/manage-settings/data-privacy-settings"
       }
     ]
   }

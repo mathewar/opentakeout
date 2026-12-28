@@ -12,74 +12,64 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
-    "dsar_portal_url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html"
+    "dsar_portal_url": "https://www.amazon.com/hz/privacy-central/data-requests/preview.html"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Amazon Privacy Central",
+      "Request Your Information",
+      "Select 'Prime Video' -> Confirm Email"
     ],
     "steps_markdown": [
-      "Open Prime Video's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Open **Amazon Privacy Central -> Request Your Information** (`amazon.com/hz/privacy-central/data-requests/preview.html`).",
+      "Choose **Prime Video** from the category dropdown and submit your request.",
+      "Open your inbox and click the **secondary confirmation email link** (within 5 days) to trigger archive generation."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
-    "supports_selective_categories": false
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": true
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
     "typical_hours_min": 24,
     "typical_hours_max": 168,
     "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
+    "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
     "portability_api_docs_url": null
   },
   "completeness": {
-    "layer_a_provided_content": "full",
+    "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "full",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Prime Video Watch History, Watchlist & Rentals",
+        "category_name": "Viewing History, Watchlist & Video Purchases",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Selective category in Amazon Privacy Central."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Recommendation & Ad Targeting Profiles",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -90,16 +80,19 @@
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Prime Video Privacy Policy & Rights Disclosure",
-        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+        "title": "Amazon Privacy Central — Request Your Data",
+        "url": "https://www.amazon.com/hz/privacy-central/data-requests/preview.html"
+      },
+      {
+        "title": "Prime Video Help — Personal Information Across Amazon Services",
+        "url": "https://www.primevideo.com/help?nodeId=TTMAnFoZYT0qLhmEdG&ref_=atv_hp_nd_nav"
       }
     ]
   }

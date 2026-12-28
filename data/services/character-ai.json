@@ -12,37 +12,38 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://character.ai/privacy",
-    "dsar_portal_url": "https://character.ai/settings"
+    "dsar_portal_url": "https://support.character.ai/hc/en-us"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_direct",
+    "intake_mechanism": "self_service_buried",
     "navigation_path": [
+      "Profile",
+      "Profile Settings",
       "Account",
-      "Privacy Settings",
-      "Request Data Copy"
+      "Manage Account & Data -> Export Data"
     ],
     "steps_markdown": [
-      "Open Character.AI's account privacy settings and submit a data export request.",
-      "Watch your email for a mandatory secondary confirmation link to start processing."
+      "Sign in to Character.AI and open **Profile -> Profile Settings -> Account -> Manage Account & Data -> Export Data** (or email `privacy@character.ai`).",
+      "Wait for the archive generation email — Character.AI documentation notes processing typically takes **3 to 4 weeks**.",
+      "Download the archive promptly once delivered: the emailed download link expires after **7 days**."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 72,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 24,
-    "typical_hours_max": 168,
-    "statutory_max_days_claimed": 30,
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 504,
+    "typical_hours_max": 672,
+    "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -50,36 +51,32 @@
   },
   "completeness": {
     "layer_a_provided_content": "full",
-    "layer_b_transactional_history": "full",
+    "layer_b_transactional_history": "partial",
     "layer_c_metadata_graph": "partial",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Character Definitions & Chat Transcripts",
+        "category_name": "Chat History & Created Characters",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Export delivered as a ZIP archive via email after 3–4 weeks."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Account Profile & Activity Metadata",
+        "status": "partial",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "JSON"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": null
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Recommendation & Model Personalization Inferences",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,17 +86,20 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Character.AI Privacy Policy & Rights Disclosure",
+        "title": "Character.AI Privacy Policy",
         "url": "https://character.ai/privacy"
+      },
+      {
+        "title": "Character.AI Help Center",
+        "url": "https://support.character.ai/hc/en-us"
       }
     ]
   }

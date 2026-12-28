@@ -12,37 +12,38 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.lyft.com/privacy",
-    "dsar_portal_url": "https://www.lyft.com/privacy/your-data"
+    "dsar_portal_url": "https://www.lyft.com/privacy/home"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "Lyft Privacy Home (lyft.com/privacy/home)",
+      "Manage Your Data -> Download Your Data",
+      "Authenticate Phone/Email"
     ],
     "steps_markdown": [
-      "Sign in to Lyft and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Visit **Lyft Data Privacy Home** (`lyft.com/privacy/home`) and sign in to your rider or driver account.",
+      "Select **Download your data** to request an export of your ride history, receipts, profile details, and account activity.",
+      "Lyft notifies you when your structured archive is ready for download."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
     "confirmation_window_hours": null,
-    "supports_selective_categories": true
+    "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
     "container_format": "ZIP",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "JSON"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +56,20 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Ride History, Receipts & Saved Locations",
+        "category_name": "Ride History, Pickup/Dropoff Coordinates & Receipts",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "JSON"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Self-service data download via Lyft Privacy Home."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "JSON",
-          "CSV"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Dynamic Pricing & Rider/Driver Trust Scores",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
@@ -89,15 +79,24 @@
     "covers_all_sub_brands": true
   },
   "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Lyft Privacy Policy & Rights Disclosure",
+        "title": "Lyft Privacy Policy (Updated Dec 2026)",
         "url": "https://www.lyft.com/privacy"
+      },
+      {
+        "title": "Lyft Data Privacy Home",
+        "url": "https://www.lyft.com/privacy/home"
+      },
+      {
+        "title": "Lyft Local Information and Rights Addendum (Dec 2026)",
+        "url": "https://www.lyft.com/privacy/addendum"
       }
     ]
   }

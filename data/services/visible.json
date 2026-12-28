@@ -11,31 +11,32 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.visible.com/legal/privacy",
-    "dsar_portal_url": "https://www.visible.com/legal/privacy-choices"
+    "privacy_policy_url": "https://www.visible.com/legal/privacy/mobile/",
+    "dsar_portal_url": "https://www.visible.com/privacy-portal/landing"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Visible Data & Privacy Portal (visible.com/privacy-portal/landing)",
+      "Sign In (Active or Former Member)",
+      "Request Personal Data Access"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Visible footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Visit the dedicated **Visible Data & Privacy Portal** (`visible.com/privacy-portal/landing`), available to both active and former members.",
+      "Sign in to authenticate your Visible account and submit a personal data access report request covering account, billing, and service records.",
+      "Wait for email notification to download the compiled report (up to 45 days)."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": 168
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -55,52 +56,44 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Wireless Billing, SIM/Device & Support Transcripts",
-        "status": "partial",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "Account Profile, Billing & Call/Text Detail Summaries",
         "status": "included",
         "file_formats": [
           "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "lookback_limit": "12-month default",
+        "notes": "Dedicated Visible Data & Privacy Portal supports active and former subscribers."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Verizon Custom Experience / Marketing Segments",
         "status": "excluded",
         "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
     "NO_SELECTIVE_EXPORT",
     "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Visible Privacy Policy & Rights Disclosure",
-        "url": "https://www.visible.com/legal/privacy"
+        "title": "Visible Data & Privacy Portal",
+        "url": "https://www.visible.com/privacy-portal/landing"
+      },
+      {
+        "title": "Visible Mobile Privacy Policy",
+        "url": "https://www.visible.com/legal/privacy/mobile/"
       }
     ]
   }
