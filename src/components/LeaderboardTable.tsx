@@ -191,7 +191,11 @@ export function LeaderboardTable({
                   {/* Service & Vertical */}
                   <td className="px-3 py-3">
                     <div className="flex items-start gap-2.5">
-                      <ServiceMonogram name={record.name} size="sm" />
+                      <ServiceMonogram
+                        name={record.name}
+                        domain={record.primary_domain}
+                        size="sm"
+                      />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Link

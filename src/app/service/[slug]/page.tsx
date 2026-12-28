@@ -196,7 +196,11 @@ export default async function ServiceScorecardPage({ params }: PageProps) {
       <section className="rounded-sm border border-[#dfdbd2] bg-white p-6 shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="flex items-start gap-4">
-            <ServiceMonogram name={record.name} size="lg" />
+            <ServiceMonogram
+              name={record.name}
+              domain={record.primary_domain}
+              size="lg"
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-serif text-3xl font-bold tracking-tight text-[#141413]">

@@ -9,6 +9,8 @@ export interface CompanyDisplayMeta {
   displayName: string;
   /** Legal parent_company string from ServiceRecord */
   legalName: string;
+  /** Canonical root domain for company-level favicon lookup */
+  primaryDomain?: string;
   /** Optional known shared export portal operated by this company */
   sharedPortal?: {
     name: string;
@@ -21,6 +23,7 @@ export interface CompanyRollup {
   shortName: string;
   displayName: string;
   legalName: string;
+  primaryDomain: string;
   productCount: number;
   products: CompiledServiceEntry[];
   /** Product grade breakdown — OpenTakeout intentionally does not assign a synthetic rolled-up company letter grade */
@@ -39,6 +42,7 @@ interface CuratedCompanyOverride {
   slug: string;
   shortName: string;
   displayName?: string;
+  primaryDomain?: string;
   sharedPortal?: { name: string; url: string };
 }
 
@@ -47,6 +51,7 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "google",
     shortName: "Google",
     displayName: "Google (Alphabet Inc.)",
+    primaryDomain: "google.com",
     sharedPortal: {
       name: "Google Takeout",
       url: "https://takeout.google.com/",
@@ -56,6 +61,7 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "apple",
     shortName: "Apple",
     displayName: "Apple Inc.",
+    primaryDomain: "apple.com",
     sharedPortal: {
       name: "Apple Data and Privacy",
       url: "https://privacy.apple.com/",
@@ -65,6 +71,7 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "amazon",
     shortName: "Amazon",
     displayName: "Amazon.com, Inc.",
+    primaryDomain: "amazon.com",
     sharedPortal: {
       name: "Amazon Privacy Central",
       url: "https://www.amazon.com/gp/privacycentral/dsar/preview.html",
@@ -74,6 +81,7 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "meta",
     shortName: "Meta",
     displayName: "Meta Platforms, Inc.",
+    primaryDomain: "meta.com",
     sharedPortal: {
       name: "Meta Accounts Center",
       url: "https://accountscenter.meta.com/info_and_permissions/dyi",
@@ -83,6 +91,7 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "microsoft",
     shortName: "Microsoft",
     displayName: "Microsoft Corporation",
+    primaryDomain: "microsoft.com",
     sharedPortal: {
       name: "Microsoft Privacy Dashboard",
       url: "https://account.microsoft.com/privacy",
@@ -92,66 +101,97 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     slug: "proton",
     shortName: "Proton",
     displayName: "Proton AG",
+    primaryDomain: "proton.me",
   },
   "The Walt Disney Company": {
     slug: "disney",
     shortName: "Disney",
     displayName: "The Walt Disney Company",
+    primaryDomain: "disney.com",
   },
   "PayPal Holdings, Inc.": {
     slug: "paypal",
     shortName: "PayPal",
     displayName: "PayPal Holdings, Inc.",
+    primaryDomain: "paypal.com",
   },
   "Intuit Inc.": {
     slug: "intuit",
     shortName: "Intuit",
     displayName: "Intuit Inc.",
+    primaryDomain: "intuit.com",
   },
   "Expedia Group, Inc.": {
     slug: "expedia-group",
     shortName: "Expedia Group",
     displayName: "Expedia Group, Inc.",
+    primaryDomain: "expediagroup.com",
   },
   "Booking Holdings Inc.": {
     slug: "booking-holdings",
     shortName: "Booking Holdings",
     displayName: "Booking Holdings Inc.",
+    primaryDomain: "bookingholdings.com",
   },
   "Uber Technologies, Inc.": {
     slug: "uber",
     shortName: "Uber",
     displayName: "Uber Technologies, Inc.",
+    primaryDomain: "uber.com",
   },
   "Verizon Communications Inc.": {
     slug: "verizon",
     shortName: "Verizon",
     displayName: "Verizon Communications Inc.",
+    primaryDomain: "verizon.com",
   },
   "T-Mobile US, Inc.": {
     slug: "t-mobile",
     shortName: "T-Mobile",
     displayName: "T-Mobile US, Inc.",
+    primaryDomain: "t-mobile.com",
   },
   "NIKE, Inc.": {
     slug: "nike",
     shortName: "Nike",
     displayName: "NIKE, Inc.",
+    primaryDomain: "nike.com",
   },
   "SmugMug, Inc.": {
     slug: "smugmug",
     shortName: "SmugMug",
     displayName: "SmugMug, Inc.",
+    primaryDomain: "smugmug.com",
   },
   "Sirius XM Holdings Inc.": {
     slug: "siriusxm",
     shortName: "SiriusXM",
     displayName: "Sirius XM Holdings Inc.",
+    primaryDomain: "siriusxm.com",
   },
   "X Corp.": {
     slug: "x-corp",
     shortName: "X Corp.",
     displayName: "X Corp.",
+    primaryDomain: "x.com",
+  },
+  "Comcast Corporation": {
+    slug: "comcast",
+    shortName: "Comcast",
+    displayName: "Comcast Corporation",
+    primaryDomain: "xfinity.com",
+  },
+  "Capital One Financial Corporation": {
+    slug: "capital-one",
+    shortName: "Capital One",
+    displayName: "Capital One Financial Corporation",
+    primaryDomain: "capitalone.com",
+  },
+  "Sony Group Corporation": {
+    slug: "sony",
+    shortName: "Sony",
+    displayName: "Sony Group Corporation",
+    primaryDomain: "sony.com",
   },
 };
 
@@ -186,6 +226,7 @@ export function getCompanyDisplayMeta(parentCompany: string): CompanyDisplayMeta
       shortName: curated.shortName,
       displayName: curated.displayName ?? parentCompany,
       legalName: parentCompany,
+      primaryDomain: curated.primaryDomain,
       sharedPortal: curated.sharedPortal,
     };
   }
@@ -268,11 +309,18 @@ export function buildCompanyRollups(entries: CompiledServiceEntry[]): CompanyRol
       }
     }
 
+    const fallbackDomain = (sortedProducts[0]?.record.primary_domain ?? "")
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .split("/")[0];
+
     rollups.push({
       slug: meta.slug,
       shortName: meta.shortName,
       displayName: meta.displayName,
       legalName: meta.legalName,
+      primaryDomain: meta.primaryDomain ?? fallbackDomain,
       productCount: sortedProducts.length,
       products: sortedProducts,
       gradeDistribution,
