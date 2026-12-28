@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "locket-widget",
+    "productName": "Locket Widget",
+    "parentCompany": "Locket Labs, Inc.",
+    "domain": "locket.com",
+    "sector": "Consumer: Social Networks & Messaging",
+    "privacyPolicyUrl": "https://locket.camera/privacy",
+    "exportPortalUrl": "https://help.locket.com/en/",
+    "lockInNotes": "Puts live photos from close friends directly onto teens' and Gen-Z users' phone lock-screen / home-screen wallpapers. Holds years of intimate photos, captions, reactions, and friend histories with no clear one-click bulk archive download documented.",
+    "githubIssueNumber": 8,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/8",
+    "nominatedDate": "2026-12-28"
+  },
+  {
+    "slug": "partiful",
+    "productName": "Partiful",
+    "parentCompany": "Partiful, Inc.",
+    "domain": "partiful.com",
+    "sector": "Consumer: Social Networks & Messaging",
+    "privacyPolicyUrl": "https://help.partiful.com/en-us/collections/19666540-privacy-security",
+    "exportPortalUrl": "",
+    "lockInNotes": "Rapidly growing US social events and RSVP platform holding users' Party Graph (friends-of-friends connections), past event histories, guest lists, uploaded photo albums, and SMS blast logs.",
+    "githubIssueNumber": 9,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/9",
+    "nominatedDate": "2026-12-28"
+  },
+  {
+    "slug": "beli",
+    "productName": "Beli",
+    "parentCompany": "Beli Technologies, Inc.",
+    "domain": "beliapp.com",
+    "sector": "Expansion: EdTech & Other Consumer Apps",
+    "privacyPolicyUrl": "https://beliapp.com/app-privacy-policy",
+    "exportPortalUrl": "",
+    "lockInNotes": "Breakout social restaurant-ranking app where diners accumulate hundreds or thousands of pairwise-ranked restaurant lists, personal dining notes, photos, and saved want-to-try maps with high list lock-in.",
+    "githubIssueNumber": 10,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/10",
+    "nominatedDate": "2026-12-28"
+  },
+  {
+    "slug": "suno",
+    "productName": "Suno",
+    "parentCompany": "Suno, Inc.",
+    "domain": "suno.com",
+    "sector": "Consumer: AI Assistants & Productivity",
+    "privacyPolicyUrl": "https://suno.com/privacy",
+    "exportPortalUrl": "https://help.suno.com/",
+    "lockInNotes": "Fast-growing generative AI music platform storing user-authored lyrics, prompts, generated song libraries, playlists, and audio stems—key test of bulk audio & metadata portability.",
+    "githubIssueNumber": 11,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/11",
+    "nominatedDate": "2026-12-28"
+  },
+  {
+    "slug": "cursor",
+    "productName": "Cursor",
+    "parentCompany": "Anysphere, Inc.",
+    "domain": "cursor.com",
+    "sector": "Expansion: B2B SaaS & Developer Tools",
+    "privacyPolicyUrl": "https://cursor.com/privacy",
+    "exportPortalUrl": "https://trust.cursor.com/",
+    "lockInNotes": "Skyrocketing AI code editor accumulating multi-project Agent/Composer chat histories, prompt logs, custom rules/memories, and usage records—flagship test case for B2B SaaS & Developer Tools expansion.",
+    "githubIssueNumber": 12,
+    "githubIssueUrl": "https://github.com/mathewar/opentakeout/issues/12",
+    "nominatedDate": "2026-12-28"
+  }
+]
