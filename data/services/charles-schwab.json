@@ -11,75 +11,67 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.schwab.com/legal/privacy",
-    "dsar_portal_url": "https://www.schwab.com/legal/privacy"
+    "privacy_policy_url": "https://www.schwab.com/legal/privacy-overview",
+    "dsar_portal_url": "https://www.schwab.com/legal/dsar"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Schwab Privacy Center",
+      "Data Rights Request Form (schwab.com/legal/dsar)"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Charles Schwab footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Submit a formal data access request via Schwab's dedicated **Data Rights Request Form** (`schwab.com/legal/dsar`).",
+      "For brokerage holdings and trade history (governed by GLBA), sign in at `client.schwab.com` and export **JSON** or **CSV** directly from **Accounts -> History -> Export**."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
     "confirmation_window_hours": 120,
-    "supports_selective_categories": false
+    "supports_selective_categories": true
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
       "CSV",
+      "JSON",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
-    "has_direct_portability_api": false,
-    "portability_api_docs_url": null
+    "has_direct_portability_api": true,
+    "portability_api_docs_url": "https://developer.schwab.com/"
   },
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Portfolio History, Trade CSVs & CCPA Disclosure",
+        "category_name": "Brokerage History, Realized Gains & Positions",
         "status": "partial",
         "file_formats": [
           "CSV",
+          "JSON",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Up to 4 years online history export; up to 10 years PDF statements",
+        "notes": "Supports CSV and JSON export directly in Schwab web portal plus Trader API access."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "DSAR Non-GLBA Personal Information Report",
+        "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Last 12 months"
       }
     ]
   },
@@ -90,17 +82,20 @@
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
     "TRUNCATED_HISTORY",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Charles Schwab Privacy Policy & Rights Disclosure",
-        "url": "https://www.schwab.com/legal/privacy"
+        "title": "Charles Schwab — Data Rights Request Form",
+        "url": "https://www.schwab.com/legal/dsar"
+      },
+      {
+        "title": "Charles Schwab Privacy Center",
+        "url": "https://www.schwab.com/legal/privacy-overview"
       }
     ]
   }

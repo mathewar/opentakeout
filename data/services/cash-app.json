@@ -12,18 +12,20 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://cash.app/legal/us/en-us/privacy",
-    "dsar_portal_url": "https://cash.app/account/activity"
+    "dsar_portal_url": "https://cash.app/account"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Account Settings",
-      "Privacy Center",
-      "Download Your Data"
+      "cash.app/account (Web)",
+      "Account",
+      "Security and privacy",
+      "Download your info"
     ],
     "steps_markdown": [
-      "Sign in to Cash App and open the **Privacy / Data Settings** page.",
-      "Submit a self-service data copy request and download the ZIP archive when ready."
+      "Sign in to Cash App in a desktop web browser at **cash.app/account** (data export is web-only, not in the mobile app).",
+      "Click **Account** at the bottom of the left toolbar, scroll to **Security and privacy**, and select **Download your info** to download a CSV of your personal information.",
+      "To export payment history separately, open **Activity -> Statements -> Export** to download your transaction CSV."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -31,18 +33,18 @@
     "supports_selective_categories": true
   },
   "delivery_sla": {
-    "typical_speed_bucket": "multi_day_1_to_7d",
-    "typical_hours_min": 12,
-    "typical_hours_max": 96,
-    "statutory_max_days_claimed": 30,
-    "download_link_expiry_hours": 168
+    "typical_speed_bucket": "instant_under_15m",
+    "typical_hours_min": 0.02,
+    "typical_hours_max": 0.1,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
   },
   "export_format": {
     "primary_tier": "structured_documented",
-    "container_format": "ZIP",
+    "container_format": "DIRECT_FILE",
     "file_formats": [
-      "JSON",
-      "CSV"
+      "CSV",
+      "PDF"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,31 +57,30 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "P2P Transfers, Cash Card Activity & Tax Statements (CSV)",
+        "category_name": "Personal Information Archive (Web Self-Service)",
         "status": "included",
         "file_formats": [
-          "JSON",
           "CSV"
         ],
         "lookback_limit": null,
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "notes": "Cash App Help documents direct .csv download of customer personal information for all users."
       },
       {
-        "category_name": "Account Profile & Identifiers",
+        "category_name": "P2P Payment Activity & Monthly Statements",
         "status": "included",
         "file_formats": [
-          "JSON",
-          "CSV"
+          "CSV",
+          "PDF"
         ],
         "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
+        "notes": "Available immediately via Activity -> Statements -> Export on cash.app/account."
       },
       {
-        "category_name": "Inferred Preferences & Advertising Segments",
+        "category_name": "Risk, Fraud & Commercial Inferences",
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "notes": "Internal risk models and marketing inferences are not documented as part of the CSV download."
       }
     ]
   },
@@ -92,11 +93,15 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Cash App Privacy Policy & Rights Disclosure",
+        "title": "Cash App Help — Deleting and Accessing Your Personal Information",
+        "url": "https://cash.app/help/6498-deleting-and-accessing-your-personal-information-from-cash-app"
+      },
+      {
+        "title": "Cash App US Privacy Notice",
         "url": "https://cash.app/legal/us/en-us/privacy"
       }
     ]

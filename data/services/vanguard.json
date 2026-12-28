@@ -11,19 +11,19 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/privacy-policy.html",
-    "dsar_portal_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/privacy-policy.html"
+    "privacy_policy_url": "https://investor.vanguard.com/privacy-center",
+    "dsar_portal_url": "https://investor.vanguard.com/privacy-center"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: Privacy Policy",
-      "Privacy Rights Webform",
-      "Request Categories / Specific Pieces"
+      "Vanguard Privacy Center",
+      "California Consumer Rights Request Form"
     ],
     "steps_markdown": [
-      "Open the Vanguard Privacy Policy and follow the external privacy rights webform link.",
-      "Verify your email address and download the compiled PDF summary when delivered."
+      "Visit the **Vanguard Privacy Center** (`investor.vanguard.com/privacy-center`) and open the **California consumer rights request form**.",
+      "Complete verification to request non-GLBA CCPA personal information.",
+      "For investment transactions, sign in to your Vanguard account and download **CSV** or **OFX/QFX** files from **Download Center** (capped at 18 months per CSV download)."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -41,7 +41,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,51 +55,49 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Investment Transaction History & Account Statements",
+        "category_name": "California Consumer Rights Report (Non-GLBA)",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Explicitly restricted to California residents on the Vanguard Privacy Center."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Brokerage Download Center Activity",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "18 months via CSV Download Center; up to 10 years PDF statements"
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
+    "geographic_parity": "state_gated_only",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
     "CONFIRMATION_EMAIL_TRAP",
+    "CA_RESIDENTS_ONLY",
     "PDF_FLAT_DUMP",
     "TRUNCATED_HISTORY",
     "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Vanguard Privacy Policy & Rights Disclosure",
-        "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/privacy-policy.html"
+        "title": "Vanguard Privacy Center",
+        "url": "https://investor.vanguard.com/privacy-center"
+      },
+      {
+        "title": "Vanguard — Do Not Sell or Share (California Residents)",
+        "url": "https://investor.vanguard.com/privacy-center/do-not-sell"
       }
     ]
   }

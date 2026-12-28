@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://www.bankofamerica.com/security-center/privacy-overview/",
-    "dsar_portal_url": "https://www.bankofamerica.com/privacy/ccpa-privacy-notice/"
+    "privacy_policy_url": "https://web.bankofamerica.com/en/privacy",
+    "dsar_portal_url": "https://web.bankofamerica.com/en/privacy/ccpa-disclosure"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Privacy Notices and Choices",
+      "California Consumer Privacy Act Disclosure",
+      "Submit Access Request"
     ],
     "steps_markdown": [
-      "Open Bank of America's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Visit Bank of America's **CCPA Disclosure** page (`web.bankofamerica.com/en/privacy/ccpa-disclosure`) to initiate a California privacy access request.",
+      "For checking, savings, and credit card transactions (exempt from CCPA under GLBA), sign in to Online Banking and export CSV/QFX statements per account.",
+      "Bank of America also supports third-party Open Banking OAuth connections for authorized financial apps."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -41,7 +42,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,35 +56,28 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "CCPA Privacy Report & Online Banking Statements",
+        "category_name": "CCPA Non-GLBA Personal Information Disclosure",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Consumer banking and credit account data is carved out under federal GLBA exemption."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Online Banking Account Statements & Transactions",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Limited online rolling window (18 months CSV; up to 7 years PDF statements)"
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
@@ -94,12 +89,16 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Bank of America Privacy Policy & Rights Disclosure",
-        "url": "https://www.bankofamerica.com/security-center/privacy-overview/"
+        "title": "Bank of America — California Consumer Privacy Act (CCPA) Disclosure",
+        "url": "https://web.bankofamerica.com/en/privacy/ccpa-disclosure"
+      },
+      {
+        "title": "Bank of America — CCPA Frequently Asked Questions (PDF)",
+        "url": "https://www.bankofamerica.com/content/documents/security/faq_sheet-07-21-0007_a_f_ada.pdf"
       }
     ]
   }

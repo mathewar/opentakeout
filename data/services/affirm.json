@@ -12,28 +12,29 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.affirm.com/privacy",
-    "dsar_portal_url": "https://www.affirm.com/privacy"
+    "dsar_portal_url": "https://www.affirm.com/user/signin?redirectPath=%2Fu%2Fprivacy%2FCCPA"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "self_service_direct",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "Sign In to Affirm",
+      "Account Privacy Portal (/u/privacy/CCPA)",
+      "Submit Access Request"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the Affirm footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Sign in to your Affirm account via the dedicated CCPA deep link (`affirm.com/user/signin?redirectPath=%2Fu%2Fprivacy%2FCCPA`).",
+      "Submit a personal information access request through your authenticated account portal.",
+      "Note: Affirm's Privacy Notice highlights that credit and loan transaction records collected for Affirm Services are treated as GLBA nonpublic personal information."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
@@ -41,8 +42,8 @@
     "primary_tier": "dual_undocumented",
     "container_format": "ZIP",
     "file_formats": [
-      "CSV",
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -55,52 +56,46 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
+        "category_name": "Account Profile & Non-GLBA Personal Information",
+        "status": "partial",
+        "file_formats": [
+          "PDF",
+          "CSV"
+        ],
+        "lookback_limit": "Last 12 months",
+        "notes": "Loan underwriting and repayment records fall largely under GLBA nonpublic personal information exemptions."
+      },
+      {
         "category_name": "Installment Loan History & Payment Schedules",
         "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
-      },
-      {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
-        "file_formats": [
-          "CSV",
-          "PDF"
-        ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": null
       }
     ]
   },
   "governance": {
     "geographic_parity": "all_us_users",
     "clear_category_disclosure": true,
-    "covers_all_sub_brands": false
+    "covers_all_sub_brands": true
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
     "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Affirm Privacy Policy & Rights Disclosure",
+        "title": "Affirm Privacy Notice",
         "url": "https://www.affirm.com/privacy"
+      },
+      {
+        "title": "Affirm Authenticated CCPA Portal Sign-In",
+        "url": "https://www.affirm.com/user/signin?redirectPath=%2Fu%2Fprivacy%2FCCPA"
       }
     ]
   }

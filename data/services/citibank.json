@@ -11,19 +11,20 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://online.citi.com/US/JRS/portal/template.do?ID=Privacy",
-    "dsar_portal_url": "https://online.citi.com/US/JRS/portal/template.do?ID=Privacy"
+    "privacy_policy_url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home",
+    "dsar_portal_url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Footer: Privacy",
+      "Citi Data Privacy Hub (CPRA)",
+      "Submit Access Request"
     ],
     "steps_markdown": [
-      "Open Citibank's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Open Citi's centralized **California Privacy Rights Act Data Privacy Hub** (`online.citi.com/US/nga/dataprivacyhub/cpra/home`).",
+      "Attest California residency and submit an access request for non-GLBA personal information.",
+      "For card and checking transactions, sign in to Citibank Online to download monthly statements or CSV activity separately."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -41,7 +42,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,35 +56,28 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "CCPA Privacy Disclosure & Card Statement Archives",
+        "category_name": "CPRA Non-GLBA Personal Information Summary",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Consumer banking and credit card records are largely governed by GLBA rather than CPRA."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Card & Checking Account Activity",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Rolling online statement history"
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
@@ -94,12 +89,12 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Citibank Privacy Policy & Rights Disclosure",
-        "url": "https://online.citi.com/US/JRS/portal/template.do?ID=Privacy"
+        "title": "Citi — California Privacy Rights Act Data Privacy Hub",
+        "url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home"
       }
     ]
   }

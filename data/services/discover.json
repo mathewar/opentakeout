@@ -1,7 +1,7 @@
 {
   "slug": "discover",
   "name": "Discover",
-  "parent_company": "Discover Financial Services",
+  "parent_company": "Capital One Financial Corporation (Discover)",
   "primary_domain": "discover.com",
   "vertical": "fintech-finance",
   "us_rank_tier": "top_100",
@@ -12,18 +12,19 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.discover.com/privacy-statement/",
-    "dsar_portal_url": "https://www.discover.com/privacy-statement/california-privacy-rights/"
+    "dsar_portal_url": "https://www.discover.com/privacy-statement/california-request/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
     "navigation_path": [
-      "Footer: California Privacy Rights",
-      "State Privacy Portal",
-      "Access Request"
+      "Footer: Privacy",
+      "California Privacy Request",
+      "Submit Request"
     ],
     "steps_markdown": [
-      "Open Discover's state privacy rights form and attest residency in California or another covered US state.",
-      "Verify your identity and wait for delivery of the privacy summary PDF."
+      "Visit Discover's **California Request** page (`discover.com/privacy-statement/california-request/`).",
+      "Submit a California consumer access request; Discover notes that Capital One privacy requests must be submitted separately.",
+      "For card/bank transactions (GLBA-exempt), download CSV/OFX statements inside Discover online banking."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": true,
@@ -41,7 +42,8 @@
     "primary_tier": "pdf_only",
     "container_format": "PDF",
     "file_formats": [
-      "PDF"
+      "PDF",
+      "CSV"
     ],
     "has_data_dictionary_readme": false,
     "has_direct_portability_api": false,
@@ -54,35 +56,28 @@
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "CCPA Report & Card Transaction Downloads",
+        "category_name": "California Consumer Privacy Request Report",
         "status": "partial",
         "file_formats": [
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": "Last 12 months",
+        "notes": "Explicitly restricted to California consumers; Capital One parent accounts require a separate request."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "Card & Bank Transaction Exports",
+        "status": "partial",
         "file_formats": [
+          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Rolling online statement window"
       }
     ]
   },
   "governance": {
     "geographic_parity": "state_gated_only",
-    "clear_category_disclosure": false,
+    "clear_category_disclosure": true,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
@@ -94,11 +89,15 @@
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Discover Privacy Policy & Rights Disclosure",
+        "title": "Discover — California Consumer Privacy Request Portal",
+        "url": "https://www.discover.com/privacy-statement/california-request/"
+      },
+      {
+        "title": "Discover Privacy Statement",
         "url": "https://www.discover.com/privacy-statement/"
       }
     ]

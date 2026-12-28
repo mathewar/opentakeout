@@ -1,5 +1,65 @@
 [
   {
+    "id": "2026-12-27-cash-app-direct-csv",
+    "date": "2026-12-27",
+    "service_slug": "cash-app",
+    "service_name": "Cash App",
+    "change_type": "upgrade",
+    "previous_grade": "B",
+    "new_grade": "A",
+    "summary": "Fintech deep audit verified instant web self-service CSV download ('Download your info' + Statements Export) explicitly extended to all US customers regardless of state.",
+    "impact_points": 9,
+    "source_url": "https://cash.app/help/6498-deleting-and-accessing-your-personal-information-from-cash-app"
+  },
+  {
+    "id": "2026-12-27-coinbase-privacy-export-api",
+    "date": "2026-12-27",
+    "service_slug": "coinbase",
+    "service_name": "Coinbase",
+    "change_type": "upgrade",
+    "previous_grade": "B",
+    "new_grade": "A",
+    "summary": "Fintech deep audit verified Coinbase's machine-readable Privacy Rights export covering account, trading, click-stream, support, and connected apps alongside self-service CSV statements and Developer API.",
+    "impact_points": 8,
+    "source_url": "https://help.coinbase.com/en/coinbase/privacy-and-security/data-privacy/gdpr-data-request-faq"
+  },
+  {
+    "id": "2026-12-27-klarna-in-app-privacy-rights",
+    "date": "2026-12-27",
+    "service_slug": "klarna",
+    "service_name": "Klarna",
+    "change_type": "upgrade",
+    "previous_grade": "D",
+    "new_grade": "C",
+    "summary": "Fintech deep audit replaced baseline assumption with verified Klarna US in-app Privacy Rights workflow (Profile -> Security and privacy -> Privacy rights) authenticated via session/2FA.",
+    "impact_points": 16,
+    "source_url": "https://www.klarna.com/us/privacy/"
+  },
+  {
+    "id": "2026-12-27-wells-fargo-all-us-parity",
+    "date": "2026-12-27",
+    "service_slug": "wells-fargo",
+    "service_name": "Wells Fargo",
+    "change_type": "policy_clarification",
+    "previous_grade": "F",
+    "new_grade": "D",
+    "summary": "Verified Wells Fargo's CCPA Notice accepts access requests from non-California US residents via wellsfargo.com/privacycenter/, though flat PDF output and GLBA account carve-outs keep the grade capped at D.",
+    "impact_points": 7,
+    "source_url": "https://www.wellsfargo.com/privacy-security/notice-of-data-collection/"
+  },
+  {
+    "id": "2026-12-27-ynab-api-mcp-audit",
+    "date": "2026-12-27",
+    "service_slug": "ynab",
+    "service_name": "YNAB (You Need A Budget)",
+    "change_type": "policy_clarification",
+    "previous_grade": "A",
+    "new_grade": "A",
+    "summary": "Fintech deep audit confirmed instant one-click CSV ZIP exports, documented HTTPS JSON REST API, and official YNAB MCP server with zero friction flags (100/100).",
+    "impact_points": 2,
+    "source_url": "https://support.ynab.com/en_us/the-ynab-api-an-overview-BJMgQ3zAq"
+  },
+  {
     "id": "2026-12-opentakeout-baseline",
     "date": "2026-12-15",
     "service_slug": "google-takeout",

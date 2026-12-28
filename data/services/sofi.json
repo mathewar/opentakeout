@@ -15,33 +15,32 @@
     "dsar_portal_url": "https://www.sofi.com/privacy-policy/"
   },
   "request_flow": {
-    "intake_mechanism": "self_service_buried",
+    "intake_mechanism": "manual_email_or_form",
     "navigation_path": [
-      "Footer: Your Privacy Choices",
-      "Privacy Request Form",
-      "Access My Data"
+      "SoFi Support / Privacy Policy",
+      "Authenticated Chat or Phone (855-456-7634)"
     ],
     "steps_markdown": [
-      "Locate **Your Privacy Choices** in the SoFi footer and open the DSAR request form.",
-      "Complete email verification and wait for privacy portal fulfillment."
+      "Sign in to SoFi and initiate a privacy/data access request through **authenticated support chat** or call **855-456-7634** as directed by SoFi Help and Privacy disclosures.",
+      "Banking, Invest, and Loan statements can be downloaded per product as monthly PDFs inside the SoFi dashboard.",
+      "Note: As a federally chartered bank, SoFi relies on GLBA and federal banking retention exemptions for core financial records."
     ],
     "verification_method": "session_and_2fa",
-    "requires_secondary_email_confirmation": true,
-    "confirmation_window_hours": 120,
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
     "supports_selective_categories": false
   },
   "delivery_sla": {
     "typical_speed_bucket": "slow_8_to_30d",
     "typical_hours_min": 168,
-    "typical_hours_max": 504,
+    "typical_hours_max": 720,
     "statutory_max_days_claimed": 45,
     "download_link_expiry_hours": 168
   },
   "export_format": {
-    "primary_tier": "dual_undocumented",
-    "container_format": "ZIP",
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
     "file_formats": [
-      "CSV",
       "PDF"
     ],
     "has_data_dictionary_readme": false,
@@ -51,56 +50,51 @@
   "completeness": {
     "layer_a_provided_content": "partial",
     "layer_b_transactional_history": "partial",
-    "layer_c_metadata_graph": "partial",
+    "layer_c_metadata_graph": "excluded",
     "layer_d_inferred_and_ai": "excluded",
     "datasets": [
       {
-        "category_name": "Banking, Invest & Loan Account Activity",
+        "category_name": "Banking, Invest & Loan Monthly Statements",
         "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
-        "lookback_limit": "Baseline policy disclosure (lookback pending deep test)",
-        "notes": "Baseline policy audit from public privacy center — exact archive filenames pending hands-on verification."
+        "lookback_limit": null,
+        "notes": "No unified self-service machine-readable ZIP/CSV takeout across SoFi Bank, Invest, and Loans."
       },
       {
-        "category_name": "Account Profile & Identifiers",
-        "status": "included",
+        "category_name": "CCPA Non-GLBA Personal Data Disclosure",
+        "status": "partial",
         "file_formats": [
-          "CSV",
           "PDF"
         ],
-        "lookback_limit": null,
-        "notes": "Baseline CCPA Right to Know coverage; deep archive test pending."
-      },
-      {
-        "category_name": "Inferred Preferences & Advertising Segments",
-        "status": "excluded",
-        "file_formats": [],
-        "lookback_limit": null,
-        "notes": "Pending hands-on archive inspection to verify whether algorithmic inferences are exported."
+        "lookback_limit": "Last 12 months"
       }
     ]
   },
   "governance": {
-    "geographic_parity": "all_us_users",
-    "clear_category_disclosure": true,
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": false,
     "covers_all_sub_brands": false
   },
   "friction_flags": [
-    "CONFIRMATION_EMAIL_TRAP",
-    "NO_SELECTIVE_EXPORT",
+    "CA_RESIDENTS_ONLY",
+    "PDF_FLAT_DUMP",
     "TRUNCATED_HISTORY",
+    "NO_SELECTIVE_EXPORT",
     "OMITS_INFERRED_DATA"
   ],
   "audit_metadata": {
-    "verification_level": "pending_deep_audit",
-    "last_verified_date": "2026-12-15",
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "SoFi Privacy Policy & Rights Disclosure",
+        "title": "SoFi Privacy Policy",
         "url": "https://www.sofi.com/privacy-policy/"
+      },
+      {
+        "title": "SoFi Support — Account & CCPA Privacy Retention",
+        "url": "https://support.sofi.com/hc/en-us/articles/360044143271-How-do-I-delete-my-SoFi-account-"
       }
     ]
   }
