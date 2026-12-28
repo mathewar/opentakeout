@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://explore.scopely.com/privacy",
-    "dsar_portal_url": "https://explore.scopely.com/privacy"
+    "dsar_portal_url": "https://nianticlabs.com/support/pokemongo/?hl=en"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
@@ -101,6 +101,10 @@
       {
         "title": "Niantic Spatial Privacy Policy",
         "url": "https://nianticspatial.com/en/privacy"
+      },
+      {
+        "title": "Scopely Explore Terms of Service (Niantic Transition Notice, Nov 2026)",
+        "url": "https://explore.scopely.com/terms?hl=en"
       }
     ]
   }

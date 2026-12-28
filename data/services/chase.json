@@ -70,6 +70,13 @@
           "CSV"
         ],
         "lookback_limit": "Last 24 months online"
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -92,6 +99,10 @@
       {
         "title": "Chase CCPA Privacy Notice",
         "url": "https://www.chase.com/digital/resources/privacy-security/privacy/california-consumer-privacy-act"
+      },
+      {
+        "title": "Chase U.S. Consumer Privacy Notice (Updated Nov 2026)",
+        "url": "https://www.chase.com/digital/resources/privacy-security/privacy/consumer-privacy-notice.html"
       }
     ]
   }

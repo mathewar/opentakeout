@@ -126,6 +126,81 @@ function main() {
         `${file}: verification_method is gov_id_required but missing GOV_ID_REQUIRED flag`
       );
     }
+    if (
+      !record.request_flow.supports_selective_categories &&
+      !record.friction_flags.includes("NO_SELECTIVE_EXPORT")
+    ) {
+      errors.push(
+        `${file}: supports_selective_categories is false but missing NO_SELECTIVE_EXPORT flag`
+      );
+    }
+    if (
+      record.completeness.layer_d_inferred_and_ai === "excluded" &&
+      !record.friction_flags.includes("OMITS_INFERRED_DATA")
+    ) {
+      errors.push(
+        `${file}: layer_d_inferred_and_ai is excluded but missing OMITS_INFERRED_DATA flag`
+      );
+    }
+    if (
+      record.delivery_sla.download_link_expiry_hours !== null &&
+      record.delivery_sla.download_link_expiry_hours <= 48 &&
+      !record.friction_flags.includes("SHORT_LINK_EXPIRY")
+    ) {
+      errors.push(
+        `${file}: download_link_expiry_hours <= 48 but missing SHORT_LINK_EXPIRY flag`
+      );
+    }
+    if (
+      record.export_format.has_direct_portability_api &&
+      !record.export_format.portability_api_docs_url
+    ) {
+      errors.push(
+        `${file}: has_direct_portability_api is true but portability_api_docs_url is null`
+      );
+    }
+
+    // HTTPS & citation hygiene guardrails
+    if (!record.ccpa_scope.privacy_policy_url.startsWith("https://")) {
+      errors.push(`${file}: privacy_policy_url must use https://`);
+    }
+    if (
+      record.ccpa_scope.dsar_portal_url &&
+      !record.ccpa_scope.dsar_portal_url.startsWith("https://")
+    ) {
+      errors.push(`${file}: dsar_portal_url must use https://`);
+    }
+    if (
+      record.export_format.portability_api_docs_url &&
+      !record.export_format.portability_api_docs_url.startsWith("https://")
+    ) {
+      errors.push(`${file}: portability_api_docs_url must use https://`);
+    }
+
+    const seenSourceUrls = new Set<string>();
+    for (const src of record.audit_metadata.sources) {
+      if (!src.url.startsWith("https://")) {
+        errors.push(`${file}: source URL "${src.url}" must use https://`);
+      }
+      if (seenSourceUrls.has(src.url)) {
+        errors.push(`${file}: duplicate source URL "${src.url}"`);
+      }
+      seenSourceUrls.add(src.url);
+    }
+
+    // Deep-audit depth guardrails
+    if (record.audit_metadata.verification_level !== "pending_deep_audit") {
+      if (record.audit_metadata.sources.length < 2) {
+        errors.push(
+          `${file}: verified record must cite at least 2 distinct primary sources (found ${record.audit_metadata.sources.length})`
+        );
+      }
+      if (record.completeness.datasets.length < 3) {
+        errors.push(
+          `${file}: verified record must document at least 3 dataset inventory layers (found ${record.completeness.datasets.length})`
+        );
+      }
+    }
 
     // Honesty rule: pending_deep_audit records must not invent example_filenames
     if (record.audit_metadata.verification_level === "pending_deep_audit") {

@@ -67,6 +67,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "State Privacy Law Jurisdiction (Airline Deregulation Act Preemption)",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Delta asserts federal preemption under the Airline Deregulation Act (ADA) against certain US state consumer privacy mandates."
       }
     ]
   },
@@ -90,6 +97,10 @@
       {
         "title": "Delta Air Lines Privacy & Security Policy",
         "url": "https://www.delta.com/us/en/legal/privacy-and-security"
+      },
+      {
+        "title": "Delta Sync On Demand Privacy Disclosures",
+        "url": "https://www.delta.com/us/en/about-delta/delta-sync-on-demand-privacy"
       }
     ]
   }

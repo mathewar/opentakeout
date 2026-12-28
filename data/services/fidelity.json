@@ -73,6 +73,13 @@
         ],
         "lookback_limit": "Last 12 months",
         "notes": "Fidelity's California Privacy notice highlights broad GLBA carve-outs for personal brokerage accounts."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },

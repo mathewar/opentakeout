@@ -68,6 +68,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -87,6 +97,10 @@
       {
         "title": "Sonos, Inc. Privacy Statement (Updated Sep 2026)",
         "url": "https://www.sonos.com/en-us/legal/privacy"
+      },
+      {
+        "title": "Sonos Privacy Statement PDF Archive (Sep 2026)",
+        "url": "https://www.sonos.com/pdfs/policies/2026-september_privacy-statement_en-ca_v1.13.pdf"
       }
     ]
   }

@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.hotels.com/legal/privacy",
-    "dsar_portal_url": "https://www.hotels.com/legal/privacy"
+    "dsar_portal_url": "https://www.expedia.com/helpcenter/privacyrequest?currency=USD&locale=en_US&siteid=1"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
@@ -68,6 +68,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -87,6 +97,10 @@
       {
         "title": "Hotels.com Privacy Statement (Updated Dec 2026)",
         "url": "https://www.hotels.com/legal/privacy"
+      },
+      {
+        "title": "Expedia Group — Unified Privacy Request Form",
+        "url": "https://www.expedia.com/helpcenter/privacyrequest?currency=USD&locale=en_US&siteid=1"
       }
     ]
   }

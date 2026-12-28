@@ -66,6 +66,23 @@
         ],
         "lookback_limit": null,
         "notes": "Complete on-device XML/GPX export documented in Apple Support and Health App Privacy Notice (Dec 2026)."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "included",
+        "file_formats": [
+          "XML",
+          "GPX"
+        ],
+        "lookback_limit": null,
+        "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
+      },
+      {
+        "category_name": "Behavioral & Ad Profiling Inferences (Minimal / None Collected)",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Service operates without ad-targeting or behavioral inference profiling layers."
       }
     ]
   },

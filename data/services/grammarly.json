@@ -36,7 +36,7 @@
     "typical_hours_min": 24,
     "typical_hours_max": 168,
     "statutory_max_days_claimed": 45,
-    "download_link_expiry_hours": null
+    "download_link_expiry_hours": 168
   },
   "export_format": {
     "primary_tier": "dual_undocumented",
@@ -96,6 +96,14 @@
       {
         "title": "Grammarly Privacy Policy",
         "url": "https://www.grammarly.com/privacy-policy"
+      },
+      {
+        "title": "Grammarly Support — Personal Data Report (7-Day Access Window)",
+        "url": "https://support.grammarly.com/hc/en-us/articles/27530062641293-Personal-data-report"
+      },
+      {
+        "title": "Grammarly Support — Privacy and Security FAQs",
+        "url": "https://support.grammarly.com/hc/en-us/articles/20916119474829-Privacy-and-security-FAQs"
       }
     ]
   }

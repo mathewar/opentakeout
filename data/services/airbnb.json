@@ -74,6 +74,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
       }
     ]
   },
@@ -93,6 +103,14 @@
       {
         "title": "Airbnb Help — Exercising Your Data Subject Rights",
         "url": "https://www.airbnb.com/help/article/2864"
+      },
+      {
+        "title": "Airbnb Help Center — United States Privacy Supplement (Jan 2026)",
+        "url": "https://www.airbnb.com/help/article/2863"
+      },
+      {
+        "title": "Airbnb Help Center — How to Control Your Privacy Preferences",
+        "url": "https://www.airbnb.com/help/article/2273"
       }
     ]
   }

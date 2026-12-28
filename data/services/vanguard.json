@@ -71,6 +71,13 @@
           "PDF"
         ],
         "lookback_limit": "18 months via CSV Download Center; up to 10 years PDF statements"
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },

@@ -71,6 +71,15 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -91,6 +100,14 @@
       {
         "title": "Epic Games Support — How Do I Download My Account Data?",
         "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity/how-do-i-download-my-epic-games-account-data-a000084824"
+      },
+      {
+        "title": "Epic Games Privacy Policy (Updated Apr 2026)",
+        "url": "https://legal.epicgames.com/epicgames/privacy-policy"
+      },
+      {
+        "title": "Epic Games Support — How Do I Download My Account Data? (PDF)",
+        "url": "https://www.epicgames.com/help/c-45487929/c-40721840/how-do-i-download-my-account-data-a19124322"
       }
     ]
   }

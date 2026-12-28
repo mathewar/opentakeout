@@ -75,6 +75,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -93,6 +103,14 @@
       {
         "title": "Notion Help — Back Up Your Data",
         "url": "https://www.notion.so/help/back-up-your-data"
+      },
+      {
+        "title": "Notion Privacy Policy (Updated Oct 2026)",
+        "url": "https://www.notion.com/trust/privacy-policy"
+      },
+      {
+        "title": "Notion Help — Back Up Your Notion Data",
+        "url": "https://www.notion.com/help/back-up-your-data"
       }
     ]
   }

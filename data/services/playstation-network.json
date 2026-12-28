@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.playstation.com/en-us/legal/privacy-policy/",
-    "dsar_portal_url": "https://www.playstation.com/en-us/support/account/data-access-request/"
+    "dsar_portal_url": "https://www.playstation.com/en-us/support/account/data-request/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
@@ -70,6 +70,16 @@
         "file_formats": [],
         "lookback_limit": null,
         "notes": "Save files require manual USB export from console hardware."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -89,6 +99,14 @@
       {
         "title": "PlayStation Privacy Policy",
         "url": "https://www.playstation.com/en-us/legal/privacy-policy/"
+      },
+      {
+        "title": "PlayStation Support — How to Make a Data Access Request",
+        "url": "https://www.playstation.com/en-us/support/account/data-request/"
+      },
+      {
+        "title": "PlayStation Privacy Request Webform (OneTrust)",
+        "url": "https://privacyportal.onetrust.com/webform/d0b13dc3-bfe1-4f2c-9ffe-e6d1d3da3e47/c9e7b65c-0d7e-4ca0-a13c-f4b3bd713204/"
       }
     ]
   }

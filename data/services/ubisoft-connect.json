@@ -11,7 +11,7 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://legal.ubi.com/privacypolicy/en-US",
+    "privacy_policy_url": "https://www.ubisoft.com/legal/documents/privacypolicy",
     "dsar_portal_url": "https://account.ubisoft.com/en-US/privacy-center"
   },
   "request_flow": {
@@ -97,6 +97,10 @@
       {
         "title": "Ubisoft Help — Reviewing Your Rights Regarding Personal Data",
         "url": "https://www.ubisoft.com/en-us/help/ubisoft-account/player-safety/article/reviewing-your-rights-regarding-personal-data-with-ubisoft/000063467"
+      },
+      {
+        "title": "Ubisoft Privacy Policy",
+        "url": "https://www.ubisoft.com/legal/documents/privacypolicy"
       }
     ]
   }

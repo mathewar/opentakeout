@@ -73,6 +73,13 @@
         ],
         "lookback_limit": "Last 12 months",
         "notes": "Requires manual contact and email verification response per Webull's privacy policy."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -86,7 +93,8 @@
     "CA_RESIDENTS_ONLY",
     "PDF_FLAT_DUMP",
     "NO_SELECTIVE_EXPORT",
-    "OMITS_INFERRED_DATA"
+    "OMITS_INFERRED_DATA",
+    "TRUNCATED_HISTORY"
   ],
   "audit_metadata": {
     "verification_level": "policy_and_docs_verified",

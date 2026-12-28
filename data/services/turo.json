@@ -68,6 +68,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -87,6 +97,10 @@
       {
         "title": "Turo Privacy Policy (Updated Dec 2026)",
         "url": "https://turo.com/us/en/policies/privacy"
+      },
+      {
+        "title": "Turo Terms of Service & Trip Data Disclosures (Updated Oct 2026)",
+        "url": "https://turo.com/us/en/policies/terms"
       }
     ]
   }

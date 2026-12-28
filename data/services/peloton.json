@@ -71,6 +71,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -90,6 +97,14 @@
       {
         "title": "Peloton Privacy Policy",
         "url": "https://www.onepeloton.com/privacy-policy"
+      },
+      {
+        "title": "Peloton Privacy Center",
+        "url": "https://www.onepeloton.com/privacy-center"
+      },
+      {
+        "title": "Peloton U.S. States Privacy Notice",
+        "url": "https://www.onepeloton.com/us-states-privacy-notice"
       }
     ]
   }

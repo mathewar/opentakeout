@@ -67,6 +67,15 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },

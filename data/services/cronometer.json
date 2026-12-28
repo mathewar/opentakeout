@@ -22,9 +22,9 @@
       "Export Data (CSV)"
     ],
     "steps_markdown": [
-      "Sign in to Cronometer on the web and go to **Account -> Account Data -> Export Data**.",
-      "Choose your date range and select specific datasets (**Daily Nutrition**, **Servings**, **Exercises**, **Biometrics**, **Notes**) to download immediate **CSV** files (available on Free accounts).",
-      "For formal CCPA/GDPR full-account disclosures, follow the instructions in `cronometer.com/privacy/`."
+      "Sign in to Cronometer on the web (`cronometer.com`) and navigate to **Account -> Account Data -> Export Data**.",
+      "Pick a custom date range and choose individual datasets (**Daily Nutrition**, **Servings**, **Exercises**, **Biometrics**, **Notes**) to download immediate **CSV** files (available on Free accounts).",
+      "For formal CCPA/CPRA personal data disclosure requests covering account logs beyond nutrition CSVs, email `privacy@cronometer.com` per `cronometer.com/privacy/`."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -71,6 +71,16 @@
           "JSON"
         ],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },

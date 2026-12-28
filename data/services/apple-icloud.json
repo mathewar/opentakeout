@@ -85,6 +85,16 @@
           "Apple Media Services Information/Store Transaction History.csv"
         ],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
       }
     ]
   },

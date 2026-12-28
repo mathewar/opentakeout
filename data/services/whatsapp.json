@@ -73,6 +73,16 @@
         ],
         "lookback_limit": null,
         "notes": "Excluded from server archive due to E2EE; only exportable per-chat manually on device as TXT/media."
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },

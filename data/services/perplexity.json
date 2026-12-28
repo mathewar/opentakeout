@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.perplexity.ai/hub/legal/privacy-notice",
-    "dsar_portal_url": "https://www.perplexity.ai/hub/legal/privacy-notice"
+    "dsar_portal_url": "https://www.perplexity.ai/hub/legal/self-serve-data-options"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
@@ -97,6 +97,14 @@
       {
         "title": "Perplexity Privacy Notice",
         "url": "https://www.perplexity.ai/hub/legal/privacy-notice"
+      },
+      {
+        "title": "Perplexity — Self-Serve Data Options & Data Request Form",
+        "url": "https://www.perplexity.ai/hub/legal/self-serve-data-options"
+      },
+      {
+        "title": "Perplexity Help Center — Data Privacy & GDPR Compliance (Dec 2026)",
+        "url": "https://www.perplexity.ai/help-center/en/articles/11564568-gdpr-compliance-at-perplexity"
       }
     ]
   }
