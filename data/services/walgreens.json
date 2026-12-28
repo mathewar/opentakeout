@@ -1,0 +1,115 @@
+{
+  "slug": "walgreens",
+  "name": "Walgreens",
+  "parent_company": "Walgreens Boots Alliance, Inc.",
+  "primary_domain": "walgreens.com",
+  "vertical": "health-fitness",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.walgreens.com/topic/help/generalhelp/privacyandsecurity.jsp",
+    "dsar_portal_url": "https://www.walgreens.com/privacycenter",
+    "export_portal_name": "Walgreens Privacy Center"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "walgreens.com/privacycenter",
+      "Your Privacy Choices -> Submit Data Request",
+      "Verify Identity (Separate from HIPAA Pharmacy Records)"
+    ],
+    "steps_markdown": [
+      "Visit the **Walgreens Privacy Center** (`walgreens.com/privacycenter`) or `walgreens.com/topic/donotsellmyinfo.jsp` and submit a consumer data access request.",
+      "Note that **Walgreens Pharmacy** prescription records are governed separately under HIPAA (`Notice of Privacy Practices`), while myWalgreens retail and photo data follow the state privacy webform.",
+      "Complete email verification and wait up to 30–45 days for fulfillment."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "PDF",
+      "CSV"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "myWalgreens Loyalty & Retail Order History",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes retail purchases, myWalgreens rewards ledger, and account profile details."
+      },
+      {
+        "category_name": "Prescription, Vaccination & Photo Print Archives",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "24 months online",
+        "notes": "Prescription history exports as printable PDF summaries; full HIPAA records require a separate Pharmacy Privacy Office request."
+      },
+      {
+        "category_name": "Walgreens Advertising Group Audience Segments",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Retail media profiling segments and personalized offer models are omitted from consumer exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Walgreens Online Privacy and Security Policy",
+        "url": "https://www.walgreens.com/topic/help/generalhelp/privacyandsecurity.jsp"
+      },
+      {
+        "title": "Walgreens Privacy Center",
+        "url": "https://www.walgreens.com/privacycenter"
+      },
+      {
+        "title": "Walgreens Notice of Privacy Practices (HIPAA)",
+        "url": "https://www.walgreens.com/topic/help/general/noticeprivacypractices.jsp"
+      }
+    ]
+  }
+}

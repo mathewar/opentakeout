@@ -1,0 +1,110 @@
+{
+  "slug": "ticketmaster",
+  "name": "Ticketmaster",
+  "parent_company": "Live Nation Entertainment, Inc.",
+  "primary_domain": "ticketmaster.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://privacy.ticketmaster.com/privacy-policy",
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/ba6f9c5b-dda5-43bd-bac4-4e06afccd928/a912475c-660e-40a7-b320-844ea439062a"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "privacy.ticketmaster.com",
+      "Your Rights -> Privacy Request Portal (OneTrust)",
+      "Request Access to Personal Information"
+    ],
+    "steps_markdown": [
+      "Visit **privacy.ticketmaster.com** and open Ticketmaster's OneTrust **Privacy Request Portal**.",
+      "Enter your name, email address, and US state, select **Access / Copy of Personal Data**, and verify the confirmation email.",
+      "Wait up to 30–45 days for Live Nation / Ticketmaster to deliver your compiled ticket purchase, transfer, and account report."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": 336
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Event Ticket Orders, Seat Details & Resale Transactions",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes primary and verified resale ticket order history, venue names, and billing summaries."
+      },
+      {
+        "category_name": "Ticket Transfers & Saved Artist/Venue Preferences",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core transfer logs and favorited artists are included; granular bot-detection device logs are omitted."
+      },
+      {
+        "category_name": "Fan-Score Queue Priority & Targeted Ad Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Proprietary queue-risk / Verified Fan scoring and Live Nation ad-targeting segments are excluded."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Ticketmaster Privacy Policy",
+        "url": "https://privacy.ticketmaster.com/privacy-policy"
+      },
+      {
+        "title": "Ticketmaster Privacy Portal (OneTrust Webform)",
+        "url": "https://privacyportal.onetrust.com/webform/ba6f9c5b-dda5-43bd-bac4-4e06afccd928/a912475c-660e-40a7-b320-844ea439062a"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "duolingo",
+  "name": "Duolingo",
+  "parent_company": "Duolingo, Inc.",
+  "primary_domain": "duolingo.com",
+  "vertical": "ai-productivity",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.duolingo.com/privacy",
+    "dsar_portal_url": "https://drive-thru.duolingo.com/",
+    "export_portal_name": "Duolingo Drive-Thru"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "drive-thru.duolingo.com",
+      "Sign In with Duolingo Account",
+      "Access Personal Data"
+    ],
+    "steps_markdown": [
+      "Visit Duolingo's dedicated self-service privacy portal **Duolingo Drive-Thru** (`drive-thru.duolingo.com`) and sign in.",
+      "Click **Access Personal Data** to trigger an automated archive export (also supports account deletion from the same dashboard).",
+      "Download the emailed ZIP archive (typically delivered within 24–72 hours) containing structured CSV/JSON files of your courses, XP history, streaks, friends, and account logs."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 12,
+    "typical_hours_max": 72,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Course Progress, Lesson History, Streaks, XP & Leaderboard Logs",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports longitudinal language/math/music learning history, streak records, and subscription transactions."
+      },
+      {
+        "category_name": "Profile Settings, Friends/Followers & Account Metadata",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes social connections, profile settings, and linked login metadata."
+      },
+      {
+        "category_name": "Birdbrain Adaptive Difficulty & Duolingo Max AI Video-Call Models",
+        "status": "partial",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "High-level skill mastery records are exported, while proprietary AI proficiency embeddings and voice-call training features remain partial."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Duolingo Privacy Policy (Updated May 2026)",
+        "url": "https://www.duolingo.com/privacy"
+      },
+      {
+        "title": "Duolingo Terms and Conditions of Service",
+        "url": "https://www.duolingo.com/terms"
+      }
+    ]
+  }
+}

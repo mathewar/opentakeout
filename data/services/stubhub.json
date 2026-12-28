@@ -1,0 +1,110 @@
+{
+  "slug": "stubhub",
+  "name": "StubHub",
+  "parent_company": "StubHub Holdings, Inc.",
+  "primary_domain": "stubhub.com",
+  "vertical": "ecommerce-retail",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.stubhub.com/legal?section=pp",
+    "dsar_portal_url": "https://www.stubhub.com/legal?section=pp"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "stubhub.com/legal?section=pp",
+      "Your Privacy Rights and Choices",
+      "Submit Privacy Access Request"
+    ],
+    "steps_markdown": [
+      "StubHub does not offer an in-account one-click self-service Download My Data portal.",
+      "Submit an access request through the privacy request link in StubHub's **User Privacy Notice** (`stubhub.com/legal?section=pp`) or contact StubHub/viagogo Privacy (`privacyrequest@orders.viagogo.com`).",
+      "Complete account re-authentication and wait up to 30–45 days for your buyer/seller transaction and account report."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 168,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Ticket Purchases, Seller Listings & Payout Ledgers",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes event ticket orders, resale listings, payout summaries, and 1099-K seller tax metadata."
+      },
+      {
+        "category_name": "Account Profile & Support Chat Transcripts",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account records are included; AI chatbot ('Ask StubHub') conversation transcripts and device telemetry are partial."
+      },
+      {
+        "category_name": "Fraud Risk Scores & Personalized Event Pricing Signals",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Anti-fraud risk models and targeted advertising audiences are omitted from consumer exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "StubHub User Privacy Notice",
+        "url": "https://www.stubhub.com/legal?section=pp"
+      },
+      {
+        "title": "StubHub Mobile Privacy Notice",
+        "url": "https://www.stubhub.com/legal?section=mpn"
+      }
+    ]
+  }
+}

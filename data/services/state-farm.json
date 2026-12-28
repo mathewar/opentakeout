@@ -1,0 +1,109 @@
+{
+  "slug": "state-farm",
+  "name": "State Farm",
+  "parent_company": "State Farm Mutual Automobile Insurance Company",
+  "primary_domain": "statefarm.com",
+  "vertical": "fintech-finance",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.statefarm.com/customer-care/privacy-security/privacy",
+    "dsar_portal_url": "https://www.statefarm.com/customer-care/privacy-security/privacy/california-privacy-rights"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "statefarm.com -> Log In",
+      "Customer Care -> Privacy & Security -> California Privacy Rights",
+      "California Consumers Online Form (or Call 1-800-865-6035)"
+    ],
+    "steps_markdown": [
+      "Sign in at **statefarm.com**, open **Privacy & Security -> California Privacy Rights**, and click **California Consumers with State Farm Account online access** (or call **1-800-865-6035**).",
+      "Complete phone/email verification; note State Farm explicitly reserves the right to apply GLBA, HIPAA, and FCRA exemptions to exclude core insurance policy and underwriting records from CCPA fulfillment.",
+      "Wait up to 45 days for your disclosure report; policy documents are downloadable separately as flat PDFs."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 240,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "pdf_only",
+    "container_format": "PDF",
+    "file_formats": [
+      "PDF"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "excluded",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Non-Exempt California CCPA Personal Information Report",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": "12 months",
+        "notes": "State Farm's CCPA notice explicitly applies GLBA/FCRA exemptions for insurance-related records."
+      },
+      {
+        "category_name": "Auto/Home Policy Documents, Billing & Claims Summaries",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Downloadable only as individual flat PDF documents inside the customer portal."
+      },
+      {
+        "category_name": "Drive Safe & Save Telematics Logs & Underwriting Risk Scores",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Raw driving telematics time-series and proprietary insurance risk scores are not exportable in machine-readable form."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "state_gated_only",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "PDF_FLAT_DUMP",
+    "CA_RESIDENTS_ONLY",
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "State Farm California Privacy Rights (CCPA Notice)",
+        "url": "https://www.statefarm.com/customer-care/privacy-security/privacy/california-privacy-rights"
+      },
+      {
+        "title": "State Farm Notice of Privacy Policy",
+        "url": "https://www.statefarm.com/customer-care/privacy-security/privacy"
+      }
+    ]
+  }
+}

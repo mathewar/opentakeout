@@ -1,0 +1,111 @@
+{
+  "slug": "kindle",
+  "name": "Kindle",
+  "parent_company": "Amazon.com, Inc.",
+  "primary_domain": "read.amazon.com",
+  "vertical": "streaming-media",
+  "us_rank_tier": "top_25",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+    "dsar_portal_url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html",
+    "export_portal_name": "Amazon Privacy Central"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Amazon Account -> Privacy Central",
+      "Request My Data -> Kindle",
+      "Click Secondary Confirmation Email (5-Day Window)"
+    ],
+    "steps_markdown": [
+      "Sign in at **Amazon Privacy Central** (`amazon.com/gp/privacycentral/dsar/preview.html`) and select **Kindle** from the selective category dropdown.",
+      "Watch your inbox for Amazon's mandatory **secondary confirmation email** and click the validation link within 5 days or your request is automatically canceled.",
+      "Download the resulting ZIP archive containing CSV/JSON files of Kindle orders, reading sessions, whispersync bookmarks, and highlights/notes (note: purchased eBooks themselves remain DRM-locked and are not exported as portable EPUBs)."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": true,
+    "confirmation_window_hours": 120,
+    "supports_selective_categories": true
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 30,
+    "download_link_expiry_hours": 168
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "CSV",
+      "JSON"
+    ],
+    "has_data_dictionary_readme": true,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "full",
+    "layer_d_inferred_and_ai": "partial",
+    "datasets": [
+      {
+        "category_name": "Kindle Highlights, Notes, Bookmarks & Reading Sessions",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports detailed reading session timestamps, highlights, and personal annotations via Amazon Privacy Central (and per-book notebook export via read.amazon.com/notebook)."
+      },
+      {
+        "category_name": "Purchased Kindle eBook Files & Personal Documents",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Purchase ledgers are exported in CSV, but Amazon discontinued 'Download & Transfer via USB' in 2025 and DRM-locks Kindle Store eBooks so purchased book files cannot be exported to competing e-readers."
+      },
+      {
+        "category_name": "Kindle Store Recommendation & Reading-Taste Profiles",
+        "status": "partial",
+        "file_formats": [
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "High-level interest tags appear in Amazon exports while full Kindle recommendation weights remain proprietary."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "CONFIRMATION_EMAIL_TRAP"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Amazon Privacy Central: Request Your Data",
+        "url": "https://www.amazon.com/gp/privacycentral/dsar/preview.html"
+      },
+      {
+        "title": "Amazon Privacy Notice",
+        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+    ]
+  }
+}

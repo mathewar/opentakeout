@@ -1,35 +1,35 @@
 [
   {
     "slug": "ecommerce-retail",
-    "name": "E-Commerce & Marketplaces",
-    "shortName": "E-Commerce",
-    "targetCount": 25,
-    "description": "Online retailers, big-box chains, grocery delivery, and peer-to-peer marketplaces holding multi-year purchase, return, and household spend ledgers.",
-    "lockInProfile": "High transactional history value: order itemization, warranties, digital libraries, and recurring delivery profiles."
+    "name": "E-Commerce, Local & Live Events",
+    "shortName": "Retail & Local",
+    "targetCount": 30,
+    "description": "Online retailers, big-box chains, grocery delivery, real estate marketplaces, and ticketing platforms holding multi-year purchase, return, and household spend ledgers.",
+    "lockInProfile": "High transactional history value: order itemization, warranties, home searches, event tickets, and recurring delivery profiles."
   },
   {
     "slug": "social-messaging",
     "name": "Social Networks, Dating & Messaging",
     "shortName": "Social & Dating",
-    "targetCount": 27,
-    "description": "Social platforms, dating apps, forums, messaging apps, and creator networks storing authored posts, matches, photos, direct messages, and social graphs.",
-    "lockInProfile": "Very high network and intimacy lock-in: follower graphs, match/DM history, archived photos/videos, and behavioral ad or compatibility profiles."
+    "targetCount": 28,
+    "description": "Social platforms, dating apps, local review networks, forums, messaging apps, and creator networks storing authored posts, matches, reviews, photos, direct messages, and social graphs.",
+    "lockInProfile": "Very high network and intimacy lock-in: follower graphs, match/DM history, authored reviews, archived photos/videos, and behavioral ad or compatibility profiles."
   },
   {
     "slug": "ai-productivity",
-    "name": "AI Assistants & Productivity",
-    "shortName": "AI & Work",
-    "targetCount": 20,
-    "description": "Consumer AI assistants, knowledge bases, workspace collaboration suites, and note-taking tools storing prompts, documents, and saved AI memory.",
-    "lockInProfile": "Rapidly rising lock-in: multi-year conversation threads, custom instructions, saved AI memory layers, and structured workspaces."
+    "name": "AI, Work, Jobs & Learning",
+    "shortName": "AI, Work & Ed",
+    "targetCount": 24,
+    "description": "Consumer AI assistants, knowledge bases, job search platforms, online learning apps, and workspace tools storing prompts, resumes, courses, and saved AI memory.",
+    "lockInProfile": "Rapidly rising lock-in: multi-year conversation threads, resumes and job applications, learning streaks, custom instructions, and structured workspaces."
   },
   {
     "slug": "streaming-media",
-    "name": "Streaming, Music & Media",
-    "shortName": "Streaming",
-    "targetCount": 20,
-    "description": "Video streaming, music services, podcasts, audiobooks, and news platforms tracking watch/listen histories, playlists, and library curation.",
-    "lockInProfile": "Moderate-to-high curation lock-in: playlists, watchlists, taste profiles, ratings, and DRM-bound digital libraries."
+    "name": "Streaming, Music, Books & Media",
+    "shortName": "Media & Books",
+    "targetCount": 22,
+    "description": "Video streaming, music services, podcasts, audiobooks, e-readers, reading trackers, and news platforms tracking watch/listen/reading histories, highlights, and library curation.",
+    "lockInProfile": "Moderate-to-high curation lock-in: playlists, reading shelves, book highlights, watchlists, taste profiles, and DRM-bound digital libraries."
   },
   {
     "slug": "cloud-photos",
@@ -41,27 +41,27 @@
   },
   {
     "slug": "health-fitness",
-    "name": "Fitness, Wearables & Consumer Health",
-    "shortName": "Health & Fitness",
-    "targetCount": 20,
-    "description": "Wearable trackers, workout apps, nutrition logs, and wellness platforms storing longitudinal biometric and activity telemetry.",
-    "lockInProfile": "High longitudinal lock-in: GPS workout tracks (GPX/FIT), heart-rate/sleep time-series, and nutrition logs."
+    "name": "Healthcare, Pharmacy & Fitness",
+    "shortName": "Health & Fit",
+    "targetCount": 25,
+    "description": "Patient EHR portals, retail pharmacies, telehealth schedulers, wearable trackers, workout apps, and wellness platforms storing clinical, prescription, and biometric telemetry.",
+    "lockInProfile": "High longitudinal lock-in: FHIR/C-CDA medical records, prescription histories, GPS workout tracks (GPX/FIT), heart-rate/sleep time-series, and nutrition logs."
   },
   {
     "slug": "fintech-finance",
-    "name": "Banking, Payments & Personal Finance",
-    "shortName": "Fintech",
-    "targetCount": 25,
-    "description": "Digital wallets, retail brokerages, crypto exchanges, consumer banks, and credit monitoring services holding financial records.",
-    "lockInProfile": "High switching friction: multi-year transaction ledgers, cost-basis tax lots, P2P payment notes, and account statements."
+    "name": "Banking, Payments & Insurance",
+    "shortName": "Finance & Ins.",
+    "targetCount": 28,
+    "description": "Digital wallets, retail brokerages, crypto exchanges, consumer banks, credit monitoring, and auto/home insurers holding financial, claims, and telematics records.",
+    "lockInProfile": "High switching friction: multi-year transaction ledgers, cost-basis tax lots, P2P payment notes, insurance policy histories, and telematics driving logs."
   },
   {
     "slug": "travel-mobility",
-    "name": "Travel, Hospitality & Mobility",
-    "shortName": "Travel",
-    "targetCount": 20,
-    "description": "Rideshare apps, home-sharing platforms, airlines, hotel loyalty chains, and travel booking aggregators.",
-    "lockInProfile": "Moderate lock-in: trip itineraries, receipt archives, location pick-up histories, and loyalty point ledgers."
+    "name": "Travel, Dining & Mobility",
+    "shortName": "Travel & Maps",
+    "targetCount": 22,
+    "description": "Maps and navigation apps, rideshare apps, dining reservation networks, home-sharing platforms, airlines, hotels, and travel booking aggregators.",
+    "lockInProfile": "Moderate-to-high lock-in: location timelines, saved places, dining histories, trip itineraries, receipt archives, and loyalty point ledgers."
   },
   {
     "slug": "gaming",
