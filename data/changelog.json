@@ -1,5 +1,17 @@
 [
   {
+    "id": "2026-12-28-mastodon-open-social-242",
+    "date": "2026-12-28",
+    "service_slug": "mastodon",
+    "service_name": "Mastodon",
+    "change_type": "initial_audit",
+    "previous_grade": null,
+    "new_grade": "A",
+    "summary": "Added Mastodon (242 total verified products) documenting instant CSV social-graph export/import, W3C Activity Streams 2.0 JSON archives, ActivityPub account migration, and the 3-month Server Covenant notice; added an Open Social vs. Walled Gardens compare preset and an Export Quality (v1) vs. True Exit (v2) framing note on /methodology.",
+    "impact_points": null,
+    "source_url": "https://docs.joinmastodon.org/user/moving/"
+  },
+  {
     "id": "2026-12-28-community-nominations-cleared-241",
     "date": "2026-12-28",
     "service_slug": "equinox",

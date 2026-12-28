@@ -109,6 +109,37 @@ export default function MethodologyPage() {
         </div>
       </section>
 
+      {/* Scope Note: Export Quality (v1) vs. True Exit & Interoperability (v2) */}
+      <section className="mt-6 rounded-sm border border-[#b7791f]/35 bg-[#fef6e4]/55 p-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 className="font-serif text-lg font-bold text-[#141413]">
+            Important Scope Note: Export Quality (v1) vs. True Exit (v2 Roadmap)
+          </h2>
+          <span className="inline-block w-fit rounded-sm border border-[#b7791f]/40 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8a560b]">
+            Rubric v1.0 Scope
+          </span>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-[#4a4843]">
+          Getting a downloadable ZIP archive is a <strong>necessary floor</strong> for
+          data sovereignty—not the finish line. OpenTakeout v1 scores{" "}
+          <strong className="text-[#141413]">real-world export quality</strong> (how
+          fast, complete, machine-readable, and friction-free a platform&apos;s takeout
+          flow is). As a result, a closed platform with a fast, well-structured archival
+          download (such as Facebook or Threads) can still earn a strong v1 grade even
+          though you cannot seamlessly take your identity and social graph to a
+          competitor.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[#4a4843]">
+          <strong className="text-[#141413]">True Exit</strong> requires{" "}
+          <em>importability and ongoing interoperability</em>—like Bluesky&apos;s AT
+          Protocol Personal Data Servers (DIDs/PDS), Mastodon&apos;s ActivityPub account
+          migration and CSV graph imports, healthcare&apos;s SMART on FHIR R4 APIs, or
+          Data Transfer Initiative (DTI) service-to-service transfers. We are actively
+          designing a dedicated <strong>True Exit / Interoperability</strong> dimension
+          for Rubric v2.0.
+        </p>
+      </section>
+
       {/* Five Dimensions */}
       <section className="mt-8 rounded-sm border border-[#dfdbd2] bg-white p-6">
         <h2 className="font-serif text-xl font-bold text-[#141413]">
