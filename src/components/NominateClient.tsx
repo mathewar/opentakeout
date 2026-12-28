@@ -56,7 +56,7 @@ const EXPANSION_SECTORS = [
   "Consumer: Banking, Payments & Personal Finance",
   "Consumer: AI Assistants & Productivity",
   "Consumer: E-Commerce & Marketplaces",
-  "Consumer: Social Networks & Messaging",
+  "Consumer: Social Networks, Dating & Messaging",
   "Consumer: Streaming, Music & Media",
   "Consumer: Fitness, Wearables & Consumer Health",
   "Consumer: Travel, Hospitality & Mobility",
@@ -138,13 +138,13 @@ export function NominateClient({
     };
   }, [existingProducts, parentCompany]);
 
-  const isReady = Boolean(productName.trim() && normalizedDomain);
+  const isReady = Boolean(productName.trim());
 
   const githubIssueUrl = useMemo(() => {
     return getNominationIssueUrl({
       productName: productName.trim() || "Product Name",
       parentCompany: parentCompany.trim(),
-      domain: normalizedDomain || "example.com",
+      domain: normalizedDomain,
       sector,
       privacyPolicyUrl: privacyPolicyUrl.trim(),
       exportPortalUrl: exportPortalUrl.trim(),
@@ -312,7 +312,7 @@ export function NominateClient({
               htmlFor="nom-domain"
               className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4a4843]"
             >
-              Primary Domain *
+              Primary Domain (Optional)
             </label>
             <input
               id="nom-domain"
@@ -490,7 +490,7 @@ export function NominateClient({
               className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-sm bg-[#c5bfb3] px-4 py-2.5 text-xs font-semibold text-white"
             >
               <PlusCircle className="h-4 w-4" />
-              <span>Enter Product Name &amp; Domain to Submit</span>
+              <span>Enter Product Name to Submit</span>
             </button>
           )}
           <span className="text-[11px] text-[#6e6a62]">

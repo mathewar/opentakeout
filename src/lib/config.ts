@@ -81,11 +81,20 @@ export interface ServiceNominationParams {
 }
 
 export function getNominationIssueUrl(params: ServiceNominationParams): string {
-  const title = encodeURIComponent(
-    `Service nomination: ${params.productName} (${params.domain})`
-  );
-  const body = encodeURIComponent(
-    `### Product Nomination\n- **Product Name:** ${params.productName}\n- **Parent Company:** ${params.parentCompany || "Unknown / Independent"}\n- **Primary Domain:** ${params.domain}\n- **Sector / Vertical:** ${params.sector}\n- **Privacy Policy URL:** ${params.privacyPolicyUrl || "Not provided"}\n- **Known Export / DSAR Portal URL:** ${params.exportPortalUrl || "Unknown / None found"}\n\n### Why this product matters (Lock-In & Portability Friction)\n${params.lockInNotes || "Not provided"}\n`
-  );
-  return `${repoBase()}/issues/new?template=service-nomination.yml&labels=service-nomination&title=${title}&body=${body}`;
+  const titleSuffix = params.domain ? ` (${params.domain})` : "";
+  const query = new URLSearchParams({
+    template: "service-nomination.yml",
+    labels: "service-nomination",
+    title: `Service nomination: ${params.productName}${titleSuffix}`,
+    product_name: params.productName,
+  });
+
+  if (params.domain) query.set("domain", params.domain);
+  if (params.parentCompany) query.set("parent_company", params.parentCompany);
+  if (params.sector) query.set("sector", params.sector);
+  if (params.privacyPolicyUrl) query.set("privacy_url", params.privacyPolicyUrl);
+  if (params.exportPortalUrl) query.set("portal_url", params.exportPortalUrl);
+  if (params.lockInNotes) query.set("lock_in_notes", params.lockInNotes);
+
+  return `${repoBase()}/issues/new?${query.toString()}`;
 }
