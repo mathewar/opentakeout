@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { serviceRepository } from "@/lib/repository";
+import { SITE_CONFIG } from "@/lib/config";
 import { formatSpeedBucket, FRICTION_FLAG_META } from "@/engine/scorer";
 import type { CRRatingTier, DimensionId, Grade } from "@/schema/score";
 
@@ -46,12 +47,13 @@ export async function GET(
 
   const { record, score } = entry;
   const vertical = serviceRepository.getVerticalBySlug(record.vertical);
+  const summary = serviceRepository.getEcosystemSummary();
   const colors = GRADE_HEX[score.grade];
 
   const verticalRankLabel = `#${entry.verticalRank} of ${entry.verticalTotal} in ${
     vertical?.shortName ?? record.vertical
   }`;
-  const overallRankLabel = `Overall #${entry.overallRank}/200`;
+  const overallRankLabel = `Overall #${entry.overallRank}/${summary.totalServices}`;
   const companySubline = `${record.parent_company} · ${record.primary_domain}`;
   const waitLabel = `Wait: ${formatSpeedBucket(record.delivery_sla.typical_speed_bucket)}`;
   const formatsLabel = `Formats: ${record.export_format.file_formats
@@ -65,7 +67,10 @@ export async function GET(
         ? "State-Gated"
         : "Blocked";
   const crTierLabel = `Tier ${score.crTier} / 5`;
-  const canonicalPath = `opentakeout.org/service/${record.slug}`;
+  const siteHost = SITE_CONFIG.siteUrl
+    .replace(/^https?:\/\//, "")
+    .replace(/\/$/, "");
+  const canonicalPath = `${siteHost}/service/${record.slug}`;
 
   return new ImageResponse(
     (

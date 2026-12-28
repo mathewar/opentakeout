@@ -34,6 +34,7 @@ const PRESETS: Array<{ label: string; slugs: string[] }> = [
   { label: "Dating Apps", slugs: ["hinge", "tinder", "bumble", "grindr"] },
   { label: "Healthcare & Insurance", slugs: ["epic-mychart", "cvs", "geico", "progressive"] },
   { label: "Reading & Learning", slugs: ["goodreads", "kindle", "duolingo", "coursera"] },
+  { label: "Open Social vs. Walled Gardens", slugs: ["bluesky", "mastodon", "threads", "facebook"] },
   { label: "Social Platforms", slugs: ["instagram", "tiktok", "x", "reddit"] },
   { label: "Fitness & Wearables", slugs: ["strava", "whoop", "peloton", "garmin-connect"] },
 ];

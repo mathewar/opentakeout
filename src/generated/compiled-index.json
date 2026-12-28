@@ -1,23 +1,23 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T20:39:45.375Z",
+  "generatedAt": "2026-12-28T20:48:57.138Z",
   "license": {
     "code": "MIT",
     "data": "CC-BY-4.0"
   },
   "summary": {
-    "totalServices": 241,
-    "verifiedCount": 241,
+    "totalServices": 242,
+    "verifiedCount": 242,
     "pendingDeepAuditCount": 0,
-    "medianScore": 66,
+    "medianScore": 67,
     "medianGrade": "C",
-    "meanScore": 66.5,
+    "meanScore": 66.6,
     "machineReadablePct": 87,
     "frictionFlaggedPct": 85,
     "allUsParityPct": 82,
-    "directApiCount": 59,
+    "directApiCount": 60,
     "gradeDistribution": {
-      "A": 59,
+      "A": 60,
       "B": 49,
       "C": 56,
       "D": 52,
@@ -65,19 +65,19 @@
     },
     {
       "slug": "social-messaging",
-      "count": 30,
-      "meanScore": 73.8,
+      "count": 31,
+      "meanScore": 74.6,
       "medianScore": 76,
       "medianGrade": "B",
       "gradeDistribution": {
-        "A": 9,
+        "A": 10,
         "B": 9,
         "C": 8,
         "D": 4,
         "F": 0
       },
       "machineReadablePct": 97,
-      "frictionFlagPct": 73,
+      "frictionFlagPct": 71,
       "allUsParityPct": 100,
       "topServiceSlug": "bluesky",
       "bottomServiceSlug": "quora"
@@ -495,7 +495,7 @@
       },
       "overallRank": 1,
       "verticalRank": 1,
-      "verticalTotal": 30
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -782,6 +782,292 @@
     },
     {
       "record": {
+        "slug": "mastodon",
+        "name": "Mastodon",
+        "parent_company": "Mastodon gGmbH",
+        "primary_domain": "joinmastodon.org",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_200",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://joinmastodon.org/covenant",
+          "dsar_portal_url": "https://docs.joinmastodon.org/user/moving/",
+          "export_portal_name": "Mastodon Import & Export / Account Migration"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Mastodon Server -> Preferences -> Import and export -> Data export",
+            "Instant CSV (Follows, Lists, Blocks, Mutes, Bookmarks)",
+            "Request Archive (Activity Streams 2.0 JSON + Media)"
+          ],
+          "steps_markdown": [
+            "Open **Preferences -> Import and export -> Data export** on your Mastodon instance (e.g., `mastodon.social`) to download instant **CSV** files of your followed accounts, lists, bookmarks, muted accounts, blocked accounts, and blocked domains—all directly re-importable on any other Mastodon server.",
+            "Click **Request your archive** on the same screen to generate a complete **Activity Streams 2.0 JSON** archive of your posts and original uploaded media (refreshable every 7 days, no secondary email confirmation trap).",
+            "To migrate servers without losing your audience, create an **Account Alias** on your new instance and trigger **Preferences -> Account -> Move to a different account**, which uses the ActivityPub `Move` activity to transfer followers automatically (note: past posts stay archived in JSON and are not replayed to the new server)."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": true
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "instant_under_15m",
+          "typical_hours_min": 0.01,
+          "typical_hours_max": 0.25,
+          "statutory_max_days_claimed": 7,
+          "download_link_expiry_hours": 168
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "TAR_GZ",
+          "file_formats": [
+            "JSON",
+            "CSV",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": true,
+          "has_direct_portability_api": true,
+          "portability_api_docs_url": "https://docs.joinmastodon.org/client/intro/"
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "full",
+          "layer_d_inferred_and_ai": "not_applicable",
+          "datasets": [
+            {
+              "category_name": "Posts, Replies, Boosts & Original Media Attachments",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Exported as standard W3C Activity Streams 2.0 JSON (`outbox.json`, `actor.json`) bundled with original media files; note that post history cannot currently be imported onto a new server."
+            },
+            {
+              "category_name": "Social Graph: Follows, Lists, Bookmarks, Mutes & Blocks",
+              "status": "included",
+              "file_formats": [
+                "CSV"
+              ],
+              "lookback_limit": null,
+              "notes": "Instant individual CSV downloads that can be directly merged or imported into any other Mastodon or compatible Fediverse instance, plus native ActivityPub Move follower forwarding."
+            },
+            {
+              "category_name": "Open REST & ActivityPub Federation APIs (No Algorithmic Profiling)",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Mastodon runs a reverse-chronological feed with no behavioral ad profiling, exposes full OAuth REST APIs (`docs.joinmastodon.org`), and requires listed Covenant servers to provide 3 months advance notice before shutdown so users can export and migrate."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Mastodon Documentation: Moving or Leaving Accounts (CSV Export, Activity Streams 2.0 Archive & Account Migration)",
+              "url": "https://docs.joinmastodon.org/user/moving/"
+            },
+            {
+              "title": "Mastodon Server Covenant (Daily Backups & 3-Month Shutdown Export Notice)",
+              "url": "https://joinmastodon.org/covenant"
+            },
+            {
+              "title": "Mastodon API Documentation",
+              "url": "https://docs.joinmastodon.org/client/intro/"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 100,
+        "compositeScore": 100,
+        "grade": "A",
+        "crTier": 5,
+        "gradeLabel": "Exemplary Portability",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 2,
+                "max": 2,
+                "detail": "Includes README or data dictionary explaining exported files and fields"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 2,
+                "max": 2,
+                "detail": "Supports selecting individual data categories or date ranges"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 3,
+                "max": 3,
+                "detail": "Offers user-authorized OAuth Data Portability API or DTI direct transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 25,
+            "maxPoints": 25,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 5,
+                "max": 5,
+                "detail": "Full social/contact graph, device sessions, and operational timestamps"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 0,
+                "detail": "Not applicable for this service category"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 16,
+                "max": 16,
+                "detail": "Instant / synchronous delivery (< 15 minutes)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Download link remains valid for 7 days (>= 7 days)"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [],
+        "pathToAGap": 0
+      },
+      "overallRank": 3,
+      "verticalRank": 2,
+      "verticalTotal": 31
+    },
+    {
+      "record": {
         "slug": "ynab",
         "name": "YNAB (You Need A Budget)",
         "parent_company": "You Need A Budget LLC",
@@ -1061,7 +1347,7 @@
         "remediationActions": [],
         "pathToAGap": 0
       },
-      "overallRank": 3,
+      "overallRank": 4,
       "verticalRank": 1,
       "verticalTotal": 28
     },
@@ -1353,7 +1639,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 4,
+      "overallRank": 5,
       "verticalRank": 1,
       "verticalTotal": 26
     },
@@ -1653,7 +1939,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 5,
+      "overallRank": 6,
       "verticalRank": 2,
       "verticalTotal": 21
     },
@@ -1954,7 +2240,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 6,
+      "overallRank": 7,
       "verticalRank": 3,
       "verticalTotal": 21
     },
@@ -2241,7 +2527,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 7,
+      "overallRank": 8,
       "verticalRank": 1,
       "verticalTotal": 15
     },
@@ -2537,7 +2823,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 8,
+      "overallRank": 9,
       "verticalRank": 1,
       "verticalTotal": 23
     },
@@ -2830,7 +3116,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 9,
+      "overallRank": 10,
       "verticalRank": 4,
       "verticalTotal": 21
     },
@@ -3117,9 +3403,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 10,
-      "verticalRank": 2,
-      "verticalTotal": 30
+      "overallRank": 11,
+      "verticalRank": 3,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -3414,7 +3700,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 11,
+      "overallRank": 12,
       "verticalRank": 2,
       "verticalTotal": 26
     },
@@ -3705,7 +3991,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 12,
+      "overallRank": 13,
       "verticalRank": 1,
       "verticalTotal": 26
     },
@@ -4000,7 +4286,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 13,
+      "overallRank": 14,
       "verticalRank": 5,
       "verticalTotal": 21
     },
@@ -4307,7 +4593,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 14,
+      "overallRank": 15,
       "verticalRank": 6,
       "verticalTotal": 21
     },
@@ -4615,7 +4901,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 15,
+      "overallRank": 16,
       "verticalRank": 1,
       "verticalTotal": 22
     },
@@ -4913,7 +5199,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 16,
+      "overallRank": 17,
       "verticalRank": 2,
       "verticalTotal": 26
     },
@@ -5207,7 +5493,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 17,
+      "overallRank": 18,
       "verticalRank": 7,
       "verticalTotal": 21
     },
@@ -5505,7 +5791,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 18,
+      "overallRank": 19,
       "verticalRank": 3,
       "verticalTotal": 26
     },
@@ -5819,9 +6105,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 19,
-      "verticalRank": 3,
-      "verticalTotal": 30
+      "overallRank": 20,
+      "verticalRank": 4,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -6142,7 +6428,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 20,
+      "overallRank": 21,
       "verticalRank": 4,
       "verticalTotal": 26
     },
@@ -6435,7 +6721,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 21,
+      "overallRank": 22,
       "verticalRank": 2,
       "verticalTotal": 15
     },
@@ -6740,7 +7026,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 22,
+      "overallRank": 23,
       "verticalRank": 3,
       "verticalTotal": 15
     },
@@ -7042,7 +7328,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 23,
+      "overallRank": 24,
       "verticalRank": 5,
       "verticalTotal": 26
     },
@@ -7346,7 +7632,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 24,
+      "overallRank": 25,
       "verticalRank": 6,
       "verticalTotal": 26
     },
@@ -7653,7 +7939,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 25,
+      "overallRank": 26,
       "verticalRank": 8,
       "verticalTotal": 21
     },
@@ -7962,7 +8248,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 26,
+      "overallRank": 27,
       "verticalRank": 2,
       "verticalTotal": 22
     },
@@ -8264,7 +8550,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 27,
+      "overallRank": 28,
       "verticalRank": 9,
       "verticalTotal": 21
     },
@@ -8566,7 +8852,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 28,
+      "overallRank": 29,
       "verticalRank": 10,
       "verticalTotal": 21
     },
@@ -8867,7 +9153,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 29,
+      "overallRank": 30,
       "verticalRank": 11,
       "verticalTotal": 21
     },
@@ -9175,7 +9461,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 30,
+      "overallRank": 31,
       "verticalRank": 12,
       "verticalTotal": 21
     },
@@ -9481,7 +9767,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 31,
+      "overallRank": 32,
       "verticalRank": 13,
       "verticalTotal": 21
     },
@@ -9803,7 +10089,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 32,
+      "overallRank": 33,
       "verticalRank": 2,
       "verticalTotal": 23
     },
@@ -10107,7 +10393,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 33,
+      "overallRank": 34,
       "verticalRank": 1,
       "verticalTotal": 20
     },
@@ -10408,7 +10694,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 34,
+      "overallRank": 35,
       "verticalRank": 14,
       "verticalTotal": 21
     },
@@ -10720,9 +11006,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 35,
-      "verticalRank": 4,
-      "verticalTotal": 30
+      "overallRank": 36,
+      "verticalRank": 5,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -11027,7 +11313,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 36,
+      "overallRank": 37,
       "verticalRank": 3,
       "verticalTotal": 26
     },
@@ -11336,7 +11622,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 37,
+      "overallRank": 38,
       "verticalRank": 15,
       "verticalTotal": 21
     },
@@ -11645,7 +11931,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 38,
+      "overallRank": 39,
       "verticalRank": 4,
       "verticalTotal": 26
     },
@@ -11965,7 +12251,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 39,
+      "overallRank": 40,
       "verticalRank": 7,
       "verticalTotal": 26
     },
@@ -12276,7 +12562,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 40,
+      "overallRank": 41,
       "verticalRank": 2,
       "verticalTotal": 28
     },
@@ -12586,7 +12872,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 41,
+      "overallRank": 42,
       "verticalRank": 1,
       "verticalTotal": 30
     },
@@ -12909,9 +13195,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 42,
-      "verticalRank": 5,
-      "verticalTotal": 30
+      "overallRank": 43,
+      "verticalRank": 6,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -13217,9 +13503,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 43,
-      "verticalRank": 6,
-      "verticalTotal": 30
+      "overallRank": 44,
+      "verticalRank": 7,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -13534,9 +13820,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 44,
-      "verticalRank": 7,
-      "verticalTotal": 30
+      "overallRank": 45,
+      "verticalRank": 8,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -13840,7 +14126,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 45,
+      "overallRank": 46,
       "verticalRank": 8,
       "verticalTotal": 26
     },
@@ -14159,7 +14445,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 46,
+      "overallRank": 47,
       "verticalRank": 5,
       "verticalTotal": 26
     },
@@ -14473,7 +14759,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 47,
+      "overallRank": 48,
       "verticalRank": 6,
       "verticalTotal": 26
     },
@@ -14782,7 +15068,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 48,
+      "overallRank": 49,
       "verticalRank": 7,
       "verticalTotal": 26
     },
@@ -15086,7 +15372,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 49,
+      "overallRank": 50,
       "verticalRank": 3,
       "verticalTotal": 28
     },
@@ -15403,7 +15689,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 50,
+      "overallRank": 51,
       "verticalRank": 2,
       "verticalTotal": 30
     },
@@ -15710,7 +15996,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 51,
+      "overallRank": 52,
       "verticalRank": 16,
       "verticalTotal": 21
     },
@@ -16021,7 +16307,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 52,
+      "overallRank": 53,
       "verticalRank": 8,
       "verticalTotal": 26
     },
@@ -16354,7 +16640,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 53,
+      "overallRank": 54,
       "verticalRank": 9,
       "verticalTotal": 26
     },
@@ -16676,9 +16962,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 54,
-      "verticalRank": 8,
-      "verticalTotal": 30
+      "overallRank": 55,
+      "verticalRank": 9,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -16996,9 +17282,9 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 55,
-      "verticalRank": 9,
-      "verticalTotal": 30
+      "overallRank": 56,
+      "verticalRank": 10,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -17299,7 +17585,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 56,
+      "overallRank": 57,
       "verticalRank": 3,
       "verticalTotal": 22
     },
@@ -17613,7 +17899,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 57,
+      "overallRank": 58,
       "verticalRank": 10,
       "verticalTotal": 26
     },
@@ -17928,7 +18214,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 58,
+      "overallRank": 59,
       "verticalRank": 4,
       "verticalTotal": 28
     },
@@ -18242,7 +18528,7 @@
         ],
         "pathToAGap": 0
       },
-      "overallRank": 59,
+      "overallRank": 60,
       "verticalRank": 4,
       "verticalTotal": 15
     },
@@ -18572,9 +18858,9 @@
         ],
         "pathToAGap": 1
       },
-      "overallRank": 60,
-      "verticalRank": 10,
-      "verticalTotal": 30
+      "overallRank": 61,
+      "verticalRank": 11,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -18887,7 +19173,7 @@
         ],
         "pathToAGap": 1
       },
-      "overallRank": 61,
+      "overallRank": 62,
       "verticalRank": 2,
       "verticalTotal": 20
     },
@@ -19203,7 +19489,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 62,
+      "overallRank": 63,
       "verticalRank": 3,
       "verticalTotal": 30
     },
@@ -19520,7 +19806,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 63,
+      "overallRank": 64,
       "verticalRank": 11,
       "verticalTotal": 26
     },
@@ -19843,7 +20129,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 64,
+      "overallRank": 65,
       "verticalRank": 4,
       "verticalTotal": 22
     },
@@ -20157,7 +20443,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 65,
+      "overallRank": 66,
       "verticalRank": 17,
       "verticalTotal": 21
     },
@@ -20471,7 +20757,7 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 66,
+      "overallRank": 67,
       "verticalRank": 5,
       "verticalTotal": 22
     },
@@ -20784,9 +21070,9 @@
         ],
         "pathToAGap": 2
       },
-      "overallRank": 67,
-      "verticalRank": 11,
-      "verticalTotal": 30
+      "overallRank": 68,
+      "verticalRank": 12,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -21111,7 +21397,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 68,
+      "overallRank": 69,
       "verticalRank": 6,
       "verticalTotal": 22
     },
@@ -21437,9 +21723,9 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 69,
-      "verticalRank": 12,
-      "verticalTotal": 30
+      "overallRank": 70,
+      "verticalRank": 13,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -21757,7 +22043,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 70,
+      "overallRank": 71,
       "verticalRank": 9,
       "verticalTotal": 26
     },
@@ -22085,7 +22371,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 71,
+      "overallRank": 72,
       "verticalRank": 12,
       "verticalTotal": 26
     },
@@ -22403,7 +22689,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 72,
+      "overallRank": 73,
       "verticalRank": 10,
       "verticalTotal": 26
     },
@@ -22727,7 +23013,7 @@
         ],
         "pathToAGap": 3
       },
-      "overallRank": 73,
+      "overallRank": 74,
       "verticalRank": 4,
       "verticalTotal": 30
     },
@@ -23076,7 +23362,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 74,
+      "overallRank": 75,
       "verticalRank": 5,
       "verticalTotal": 30
     },
@@ -23401,7 +23687,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 75,
+      "overallRank": 76,
       "verticalRank": 11,
       "verticalTotal": 26
     },
@@ -23724,7 +24010,7 @@
         ],
         "pathToAGap": 4
       },
-      "overallRank": 76,
+      "overallRank": 77,
       "verticalRank": 5,
       "verticalTotal": 28
     },
@@ -24043,7 +24329,7 @@
         ],
         "pathToAGap": 5
       },
-      "overallRank": 77,
+      "overallRank": 78,
       "verticalRank": 12,
       "verticalTotal": 26
     },
@@ -24357,7 +24643,7 @@
         ],
         "pathToAGap": 5
       },
-      "overallRank": 78,
+      "overallRank": 79,
       "verticalRank": 5,
       "verticalTotal": 15
     },
@@ -24704,7 +24990,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 79,
+      "overallRank": 80,
       "verticalRank": 13,
       "verticalTotal": 26
     },
@@ -25030,7 +25316,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 80,
+      "overallRank": 81,
       "verticalRank": 14,
       "verticalTotal": 26
     },
@@ -25357,7 +25643,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 81,
+      "overallRank": 82,
       "verticalRank": 7,
       "verticalTotal": 22
     },
@@ -25672,7 +25958,7 @@
         ],
         "pathToAGap": 6
       },
-      "overallRank": 82,
+      "overallRank": 83,
       "verticalRank": 8,
       "verticalTotal": 22
     },
@@ -26003,7 +26289,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 83,
+      "overallRank": 84,
       "verticalRank": 13,
       "verticalTotal": 26
     },
@@ -26332,7 +26618,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 84,
+      "overallRank": 85,
       "verticalRank": 3,
       "verticalTotal": 23
     },
@@ -26658,7 +26944,7 @@
         ],
         "pathToAGap": 7
       },
-      "overallRank": 85,
+      "overallRank": 86,
       "verticalRank": 15,
       "verticalTotal": 26
     },
@@ -26983,7 +27269,7 @@
         ],
         "pathToAGap": 8
       },
-      "overallRank": 86,
+      "overallRank": 87,
       "verticalRank": 3,
       "verticalTotal": 20
     },
@@ -27310,9 +27596,9 @@
         ],
         "pathToAGap": 8
       },
-      "overallRank": 87,
-      "verticalRank": 13,
-      "verticalTotal": 30
+      "overallRank": 88,
+      "verticalRank": 14,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -27650,7 +27936,7 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 88,
+      "overallRank": 89,
       "verticalRank": 16,
       "verticalTotal": 26
     },
@@ -27986,9 +28272,9 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 89,
-      "verticalRank": 14,
-      "verticalTotal": 30
+      "overallRank": 90,
+      "verticalRank": 15,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -28321,7 +28607,7 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 90,
+      "overallRank": 91,
       "verticalRank": 17,
       "verticalTotal": 26
     },
@@ -28656,9 +28942,9 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 91,
-      "verticalRank": 15,
-      "verticalTotal": 30
+      "overallRank": 92,
+      "verticalRank": 16,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -28989,7 +29275,7 @@
         ],
         "pathToAGap": 10
       },
-      "overallRank": 92,
+      "overallRank": 93,
       "verticalRank": 4,
       "verticalTotal": 23
     },
@@ -29327,9 +29613,9 @@
         ],
         "pathToAGap": 10
       },
-      "overallRank": 93,
-      "verticalRank": 16,
-      "verticalTotal": 30
+      "overallRank": 94,
+      "verticalRank": 17,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -29666,7 +29952,7 @@
         ],
         "pathToAGap": 10
       },
-      "overallRank": 94,
+      "overallRank": 95,
       "verticalRank": 6,
       "verticalTotal": 30
     },
@@ -29995,7 +30281,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 95,
+      "overallRank": 96,
       "verticalRank": 9,
       "verticalTotal": 22
     },
@@ -30322,7 +30608,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 96,
+      "overallRank": 97,
       "verticalRank": 6,
       "verticalTotal": 28
     },
@@ -30654,7 +30940,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 97,
+      "overallRank": 98,
       "verticalRank": 10,
       "verticalTotal": 22
     },
@@ -30980,7 +31266,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 98,
+      "overallRank": 99,
       "verticalRank": 7,
       "verticalTotal": 28
     },
@@ -31309,7 +31595,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 99,
+      "overallRank": 100,
       "verticalRank": 8,
       "verticalTotal": 28
     },
@@ -31653,7 +31939,7 @@
         ],
         "pathToAGap": 12
       },
-      "overallRank": 100,
+      "overallRank": 101,
       "verticalRank": 7,
       "verticalTotal": 30
     },
@@ -31989,9 +32275,9 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 101,
-      "verticalRank": 17,
-      "verticalTotal": 30
+      "overallRank": 102,
+      "verticalRank": 18,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -32323,7 +32609,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 102,
+      "overallRank": 103,
       "verticalRank": 14,
       "verticalTotal": 26
     },
@@ -32657,7 +32943,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 103,
+      "overallRank": 104,
       "verticalRank": 18,
       "verticalTotal": 21
     },
@@ -32999,7 +33285,7 @@
         ],
         "pathToAGap": 14
       },
-      "overallRank": 104,
+      "overallRank": 105,
       "verticalRank": 19,
       "verticalTotal": 21
     },
@@ -33336,9 +33622,9 @@
         ],
         "pathToAGap": 14
       },
-      "overallRank": 105,
-      "verticalRank": 18,
-      "verticalTotal": 30
+      "overallRank": 106,
+      "verticalRank": 19,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -33677,7 +33963,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 106,
+      "overallRank": 107,
       "verticalRank": 15,
       "verticalTotal": 26
     },
@@ -34020,7 +34306,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 107,
+      "overallRank": 108,
       "verticalRank": 8,
       "verticalTotal": 30
     },
@@ -34353,7 +34639,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 108,
+      "overallRank": 109,
       "verticalRank": 18,
       "verticalTotal": 26
     },
@@ -34695,7 +34981,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 109,
+      "overallRank": 110,
       "verticalRank": 5,
       "verticalTotal": 23
     },
@@ -35036,7 +35322,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 110,
+      "overallRank": 111,
       "verticalRank": 6,
       "verticalTotal": 15
     },
@@ -35390,7 +35676,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 111,
+      "overallRank": 112,
       "verticalRank": 19,
       "verticalTotal": 26
     },
@@ -35731,7 +36017,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 112,
+      "overallRank": 113,
       "verticalRank": 9,
       "verticalTotal": 30
     },
@@ -36061,9 +36347,9 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 113,
-      "verticalRank": 19,
-      "verticalTotal": 30
+      "overallRank": 114,
+      "verticalRank": 20,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -36398,7 +36684,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 114,
+      "overallRank": 115,
       "verticalRank": 7,
       "verticalTotal": 15
     },
@@ -36736,7 +37022,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 115,
+      "overallRank": 116,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -37071,7 +37357,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 116,
+      "overallRank": 117,
       "verticalRank": 20,
       "verticalTotal": 26
     },
@@ -37403,7 +37689,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 117,
+      "overallRank": 118,
       "verticalRank": 9,
       "verticalTotal": 28
     },
@@ -37745,9 +38031,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 118,
-      "verticalRank": 20,
-      "verticalTotal": 30
+      "overallRank": 119,
+      "verticalRank": 21,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -38083,9 +38369,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 119,
-      "verticalRank": 21,
-      "verticalTotal": 30
+      "overallRank": 120,
+      "verticalRank": 22,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -38421,9 +38707,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 120,
-      "verticalRank": 22,
-      "verticalTotal": 30
+      "overallRank": 121,
+      "verticalRank": 23,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -38757,7 +39043,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 121,
+      "overallRank": 122,
       "verticalRank": 21,
       "verticalTotal": 26
     },
@@ -39096,7 +39382,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 122,
+      "overallRank": 123,
       "verticalRank": 22,
       "verticalTotal": 26
     },
@@ -39435,7 +39721,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 123,
+      "overallRank": 124,
       "verticalRank": 16,
       "verticalTotal": 26
     },
@@ -39777,9 +40063,9 @@
         ],
         "pathToAGap": 20
       },
-      "overallRank": 124,
-      "verticalRank": 23,
-      "verticalTotal": 30
+      "overallRank": 125,
+      "verticalRank": 24,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -40105,7 +40391,7 @@
         ],
         "pathToAGap": 20
       },
-      "overallRank": 125,
+      "overallRank": 126,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -40443,7 +40729,7 @@
         ],
         "pathToAGap": 21
       },
-      "overallRank": 126,
+      "overallRank": 127,
       "verticalRank": 8,
       "verticalTotal": 15
     },
@@ -40780,7 +41066,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 127,
+      "overallRank": 128,
       "verticalRank": 6,
       "verticalTotal": 23
     },
@@ -41126,7 +41412,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 128,
+      "overallRank": 129,
       "verticalRank": 9,
       "verticalTotal": 15
     },
@@ -41475,7 +41761,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 129,
+      "overallRank": 130,
       "verticalRank": 10,
       "verticalTotal": 28
     },
@@ -41828,7 +42114,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 130,
+      "overallRank": 131,
       "verticalRank": 23,
       "verticalTotal": 26
     },
@@ -42174,7 +42460,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 131,
+      "overallRank": 132,
       "verticalRank": 7,
       "verticalTotal": 23
     },
@@ -42520,7 +42806,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 132,
+      "overallRank": 133,
       "verticalRank": 8,
       "verticalTotal": 23
     },
@@ -42870,7 +43156,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 133,
+      "overallRank": 134,
       "verticalRank": 10,
       "verticalTotal": 15
     },
@@ -43224,7 +43510,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 134,
+      "overallRank": 135,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -43575,7 +43861,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 135,
+      "overallRank": 136,
       "verticalRank": 10,
       "verticalTotal": 30
     },
@@ -43920,7 +44206,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 136,
+      "overallRank": 137,
       "verticalRank": 9,
       "verticalTotal": 23
     },
@@ -44267,7 +44553,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 137,
+      "overallRank": 138,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -44610,7 +44896,7 @@
         ],
         "pathToAGap": 25
       },
-      "overallRank": 138,
+      "overallRank": 139,
       "verticalRank": 24,
       "verticalTotal": 26
     },
@@ -44964,7 +45250,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 139,
+      "overallRank": 140,
       "verticalRank": 25,
       "verticalTotal": 26
     },
@@ -45305,7 +45591,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 140,
+      "overallRank": 141,
       "verticalRank": 11,
       "verticalTotal": 22
     },
@@ -45661,7 +45947,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 141,
+      "overallRank": 142,
       "verticalRank": 11,
       "verticalTotal": 28
     },
@@ -46007,7 +46293,7 @@
         ],
         "pathToAGap": 27
       },
-      "overallRank": 142,
+      "overallRank": 143,
       "verticalRank": 10,
       "verticalTotal": 23
     },
@@ -46363,7 +46649,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 143,
+      "overallRank": 144,
       "verticalRank": 20,
       "verticalTotal": 21
     },
@@ -46712,7 +46998,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 144,
+      "overallRank": 145,
       "verticalRank": 11,
       "verticalTotal": 23
     },
@@ -47059,7 +47345,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 145,
+      "overallRank": 146,
       "verticalRank": 17,
       "verticalTotal": 26
     },
@@ -47403,7 +47689,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 146,
+      "overallRank": 147,
       "verticalRank": 12,
       "verticalTotal": 23
     },
@@ -47748,7 +48034,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 147,
+      "overallRank": 148,
       "verticalRank": 13,
       "verticalTotal": 23
     },
@@ -48096,7 +48382,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 148,
+      "overallRank": 149,
       "verticalRank": 11,
       "verticalTotal": 30
     },
@@ -48441,7 +48727,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 149,
+      "overallRank": 150,
       "verticalRank": 12,
       "verticalTotal": 30
     },
@@ -48782,7 +49068,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 150,
+      "overallRank": 151,
       "verticalRank": 13,
       "verticalTotal": 30
     },
@@ -49126,7 +49412,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 151,
+      "overallRank": 152,
       "verticalRank": 14,
       "verticalTotal": 30
     },
@@ -49473,7 +49759,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 152,
+      "overallRank": 153,
       "verticalRank": 15,
       "verticalTotal": 30
     },
@@ -49820,7 +50106,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 153,
+      "overallRank": 154,
       "verticalRank": 16,
       "verticalTotal": 30
     },
@@ -50164,7 +50450,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 154,
+      "overallRank": 155,
       "verticalRank": 14,
       "verticalTotal": 23
     },
@@ -50529,7 +50815,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 155,
+      "overallRank": 156,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -50877,7 +51163,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 156,
+      "overallRank": 157,
       "verticalRank": 15,
       "verticalTotal": 23
     },
@@ -51223,7 +51509,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 157,
+      "overallRank": 158,
       "verticalRank": 18,
       "verticalTotal": 26
     },
@@ -51571,9 +51857,9 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 158,
-      "verticalRank": 24,
-      "verticalTotal": 30
+      "overallRank": 159,
+      "verticalRank": 25,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -51919,9 +52205,9 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 159,
-      "verticalRank": 25,
-      "verticalTotal": 30
+      "overallRank": 160,
+      "verticalRank": 26,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -52266,9 +52552,9 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 160,
-      "verticalRank": 26,
-      "verticalTotal": 30
+      "overallRank": 161,
+      "verticalRank": 27,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -52612,7 +52898,7 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 161,
+      "overallRank": 162,
       "verticalRank": 17,
       "verticalTotal": 30
     },
@@ -52965,7 +53251,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 162,
+      "overallRank": 163,
       "verticalRank": 12,
       "verticalTotal": 28
     },
@@ -53325,7 +53611,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 163,
+      "overallRank": 164,
       "verticalRank": 18,
       "verticalTotal": 30
     },
@@ -53675,7 +53961,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 164,
+      "overallRank": 165,
       "verticalRank": 19,
       "verticalTotal": 30
     },
@@ -54028,7 +54314,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 165,
+      "overallRank": 166,
       "verticalRank": 11,
       "verticalTotal": 15
     },
@@ -54381,7 +54667,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 166,
+      "overallRank": 167,
       "verticalRank": 20,
       "verticalTotal": 30
     },
@@ -54737,9 +55023,9 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 167,
-      "verticalRank": 27,
-      "verticalTotal": 30
+      "overallRank": 168,
+      "verticalRank": 28,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -55093,9 +55379,9 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 168,
-      "verticalRank": 28,
-      "verticalTotal": 30
+      "overallRank": 169,
+      "verticalRank": 29,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -55452,7 +55738,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 169,
+      "overallRank": 170,
       "verticalRank": 19,
       "verticalTotal": 26
     },
@@ -55805,7 +56091,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 170,
+      "overallRank": 171,
       "verticalRank": 21,
       "verticalTotal": 30
     },
@@ -56158,7 +56444,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 171,
+      "overallRank": 172,
       "verticalRank": 16,
       "verticalTotal": 23
     },
@@ -56512,7 +56798,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 172,
+      "overallRank": 173,
       "verticalRank": 22,
       "verticalTotal": 30
     },
@@ -56866,7 +57152,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 173,
+      "overallRank": 174,
       "verticalRank": 23,
       "verticalTotal": 30
     },
@@ -57225,7 +57511,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 174,
+      "overallRank": 175,
       "verticalRank": 20,
       "verticalTotal": 26
     },
@@ -57578,7 +57864,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 175,
+      "overallRank": 176,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -57931,7 +58217,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 176,
+      "overallRank": 177,
       "verticalRank": 21,
       "verticalTotal": 26
     },
@@ -58286,7 +58572,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 177,
+      "overallRank": 178,
       "verticalRank": 26,
       "verticalTotal": 26
     },
@@ -58638,7 +58924,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 178,
+      "overallRank": 179,
       "verticalRank": 12,
       "verticalTotal": 15
     },
@@ -58989,7 +59275,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 179,
+      "overallRank": 180,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -59342,7 +59628,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 180,
+      "overallRank": 181,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -59695,7 +59981,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 181,
+      "overallRank": 182,
       "verticalRank": 17,
       "verticalTotal": 23
     },
@@ -60060,7 +60346,7 @@
         ],
         "pathToAGap": 33
       },
-      "overallRank": 182,
+      "overallRank": 183,
       "verticalRank": 22,
       "verticalTotal": 26
     },
@@ -60412,7 +60698,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 183,
+      "overallRank": 184,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -60766,7 +61052,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 184,
+      "overallRank": 185,
       "verticalRank": 23,
       "verticalTotal": 26
     },
@@ -61127,7 +61413,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 185,
+      "overallRank": 186,
       "verticalRank": 13,
       "verticalTotal": 28
     },
@@ -61484,7 +61770,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 186,
+      "overallRank": 187,
       "verticalRank": 24,
       "verticalTotal": 26
     },
@@ -61837,7 +62123,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 187,
+      "overallRank": 188,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -62185,7 +62471,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 188,
+      "overallRank": 189,
       "verticalRank": 18,
       "verticalTotal": 23
     },
@@ -62547,7 +62833,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 189,
+      "overallRank": 190,
       "verticalRank": 13,
       "verticalTotal": 15
     },
@@ -62914,9 +63200,9 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 190,
-      "verticalRank": 29,
-      "verticalTotal": 30
+      "overallRank": 191,
+      "verticalRank": 30,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -63275,7 +63561,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 191,
+      "overallRank": 192,
       "verticalRank": 14,
       "verticalTotal": 15
     },
@@ -63635,7 +63921,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 192,
+      "overallRank": 193,
       "verticalRank": 12,
       "verticalTotal": 22
     },
@@ -63986,7 +64272,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 193,
+      "overallRank": 194,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -64355,7 +64641,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 194,
+      "overallRank": 195,
       "verticalRank": 14,
       "verticalTotal": 28
     },
@@ -64717,7 +65003,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 195,
+      "overallRank": 196,
       "verticalRank": 24,
       "verticalTotal": 30
     },
@@ -65079,7 +65365,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 196,
+      "overallRank": 197,
       "verticalRank": 25,
       "verticalTotal": 30
     },
@@ -65439,7 +65725,7 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 197,
+      "overallRank": 198,
       "verticalRank": 25,
       "verticalTotal": 26
     },
@@ -65802,7 +66088,7 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 198,
+      "overallRank": 199,
       "verticalRank": 21,
       "verticalTotal": 21
     },
@@ -66169,7 +66455,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 199,
+      "overallRank": 200,
       "verticalRank": 19,
       "verticalTotal": 23
     },
@@ -66527,7 +66813,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 200,
+      "overallRank": 201,
       "verticalRank": 13,
       "verticalTotal": 22
     },
@@ -66895,7 +67181,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 201,
+      "overallRank": 202,
       "verticalRank": 14,
       "verticalTotal": 22
     },
@@ -67263,7 +67549,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 202,
+      "overallRank": 203,
       "verticalRank": 15,
       "verticalTotal": 22
     },
@@ -67622,7 +67908,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 203,
+      "overallRank": 204,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -67979,7 +68265,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 204,
+      "overallRank": 205,
       "verticalRank": 16,
       "verticalTotal": 22
     },
@@ -68349,7 +68635,7 @@
         ],
         "pathToAGap": 39
       },
-      "overallRank": 205,
+      "overallRank": 206,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -68713,7 +68999,7 @@
         ],
         "pathToAGap": 40
       },
-      "overallRank": 206,
+      "overallRank": 207,
       "verticalRank": 17,
       "verticalTotal": 22
     },
@@ -69071,7 +69357,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 207,
+      "overallRank": 208,
       "verticalRank": 26,
       "verticalTotal": 30
     },
@@ -69441,7 +69727,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 208,
+      "overallRank": 209,
       "verticalRank": 18,
       "verticalTotal": 22
     },
@@ -69810,7 +70096,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 209,
+      "overallRank": 210,
       "verticalRank": 19,
       "verticalTotal": 22
     },
@@ -70168,7 +70454,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 210,
+      "overallRank": 211,
       "verticalRank": 27,
       "verticalTotal": 30
     },
@@ -70537,7 +70823,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 211,
+      "overallRank": 212,
       "verticalRank": 20,
       "verticalTotal": 22
     },
@@ -70892,9 +71178,9 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 212,
-      "verticalRank": 30,
-      "verticalTotal": 30
+      "overallRank": 213,
+      "verticalRank": 31,
+      "verticalTotal": 31
     },
     {
       "record": {
@@ -71262,7 +71548,7 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 213,
+      "overallRank": 214,
       "verticalRank": 15,
       "verticalTotal": 28
     },
@@ -71637,7 +71923,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 214,
+      "overallRank": 215,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -72016,7 +72302,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 215,
+      "overallRank": 216,
       "verticalRank": 28,
       "verticalTotal": 30
     },
@@ -72392,7 +72678,7 @@
         ],
         "pathToAGap": 45
       },
-      "overallRank": 216,
+      "overallRank": 217,
       "verticalRank": 16,
       "verticalTotal": 28
     },
@@ -72768,7 +73054,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 217,
+      "overallRank": 218,
       "verticalRank": 17,
       "verticalTotal": 28
     },
@@ -73145,7 +73431,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 218,
+      "overallRank": 219,
       "verticalRank": 18,
       "verticalTotal": 28
     },
@@ -73519,7 +73805,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 219,
+      "overallRank": 220,
       "verticalRank": 20,
       "verticalTotal": 23
     },
@@ -73877,7 +74163,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 220,
+      "overallRank": 221,
       "verticalRank": 26,
       "verticalTotal": 26
     },
@@ -74255,7 +74541,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 221,
+      "overallRank": 222,
       "verticalRank": 19,
       "verticalTotal": 28
     },
@@ -74624,7 +74910,7 @@
         ],
         "pathToAGap": 48
       },
-      "overallRank": 222,
+      "overallRank": 223,
       "verticalRank": 20,
       "verticalTotal": 28
     },
@@ -74993,7 +75279,7 @@
         ],
         "pathToAGap": 48
       },
-      "overallRank": 223,
+      "overallRank": 224,
       "verticalRank": 21,
       "verticalTotal": 28
     },
@@ -75379,7 +75665,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 224,
+      "overallRank": 225,
       "verticalRank": 22,
       "verticalTotal": 28
     },
@@ -75766,7 +76052,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 225,
+      "overallRank": 226,
       "verticalRank": 23,
       "verticalTotal": 28
     },
@@ -76156,7 +76442,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 226,
+      "overallRank": 227,
       "verticalRank": 24,
       "verticalTotal": 28
     },
@@ -76542,7 +76828,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 227,
+      "overallRank": 228,
       "verticalRank": 25,
       "verticalTotal": 28
     },
@@ -76911,7 +77197,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 228,
+      "overallRank": 229,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -77277,7 +77563,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 229,
+      "overallRank": 230,
       "verticalRank": 29,
       "verticalTotal": 30
     },
@@ -77643,7 +77929,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 230,
+      "overallRank": 231,
       "verticalRank": 30,
       "verticalTotal": 30
     },
@@ -78011,7 +78297,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 231,
+      "overallRank": 232,
       "verticalRank": 15,
       "verticalTotal": 15
     },
@@ -78389,7 +78675,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 232,
+      "overallRank": 233,
       "verticalRank": 26,
       "verticalTotal": 28
     },
@@ -78755,7 +79041,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 233,
+      "overallRank": 234,
       "verticalRank": 21,
       "verticalTotal": 23
     },
@@ -79121,7 +79407,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 234,
+      "overallRank": 235,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -79503,7 +79789,7 @@
         ],
         "pathToAGap": 52
       },
-      "overallRank": 235,
+      "overallRank": 236,
       "verticalRank": 27,
       "verticalTotal": 28
     },
@@ -79877,7 +80163,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 236,
+      "overallRank": 237,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -80265,7 +80551,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 237,
+      "overallRank": 238,
       "verticalRank": 22,
       "verticalTotal": 23
     },
@@ -80647,7 +80933,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 238,
+      "overallRank": 239,
       "verticalRank": 23,
       "verticalTotal": 23
     },
@@ -81026,7 +81312,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 239,
+      "overallRank": 240,
       "verticalRank": 21,
       "verticalTotal": 22
     },
@@ -81404,7 +81690,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 240,
+      "overallRank": 241,
       "verticalRank": 22,
       "verticalTotal": 22
     },
@@ -81798,7 +82084,7 @@
         ],
         "pathToAGap": 58
       },
-      "overallRank": 241,
+      "overallRank": 242,
       "verticalRank": 28,
       "verticalTotal": 28
     }

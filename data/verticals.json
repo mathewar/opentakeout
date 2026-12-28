@@ -11,7 +11,7 @@
     "slug": "social-messaging",
     "name": "Social Networks, Dating & Messaging",
     "shortName": "Social & Dating",
-    "targetCount": 30,
+    "targetCount": 31,
     "description": "Social platforms, dating apps, local review networks, forums, messaging apps, and creator networks storing authored posts, matches, reviews, photos, direct messages, and social graphs.",
     "lockInProfile": "Very high network and intimacy lock-in: follower graphs, match/DM history, authored reviews, archived photos/videos, and behavioral ad or compatibility profiles."
   },
