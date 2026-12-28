@@ -1,41 +1,41 @@
 name: Nominate a Product for OpenTakeout
-description: Propose a new US consumer product, B2B SaaS tool, regional bank, or healthcare portal for the OpenTakeout Data Portability Index.
+description: Propose a new US consumer product, dating app, B2B SaaS tool, regional bank, or healthcare portal for the OpenTakeout Data Portability Index.
 title: "Service nomination: [Product Name]"
 labels: ["service-nomination"]
 body:
   - type: markdown
     attributes:
       value: |
-        OpenTakeout scores **individual consumer products** (e.g., Gmail, iCloud Photos, Venmo) rather than bundling whole parent companies together. Please nominate one specific product per issue.
+        OpenTakeout scores **individual consumer products** (e.g., Gmail, iCloud Photos, Venmo, Hinge) rather than bundling whole parent companies together. Only **Product Name** is required — everything else is optional and helps speed up our audit.
   - type: input
     id: product_name
     attributes:
       label: Product Name
       description: Specific product or app name (not just the parent conglomerate).
-      placeholder: "e.g., Google Calendar, MyChart, Linear, Mercury Bank"
-    validations:
-      required: true
-  - type: input
-    id: parent_company
-    attributes:
-      label: Parent Company / Legal Entity
-      placeholder: "e.g., Alphabet Inc., Epic Systems Corporation, Mercury Technologies, Inc."
+      placeholder: "e.g., Equinox, Google Calendar, MyChart, Mercury Bank"
     validations:
       required: true
   - type: input
     id: domain
     attributes:
-      label: Primary Domain
-      placeholder: "e.g., calendar.google.com or mercury.com"
+      label: Primary Domain (optional)
+      placeholder: "e.g., equinox.com or calendar.google.com"
     validations:
-      required: true
+      required: false
+  - type: input
+    id: parent_company
+    attributes:
+      label: Parent Company / Legal Entity (optional)
+      placeholder: "e.g., Equinox Group, Alphabet Inc., Epic Systems"
+    validations:
+      required: false
   - type: dropdown
     id: sector
     attributes:
-      label: Sector / Expansion Category
+      label: Sector / Expansion Category (optional)
       options:
         - "Consumer: E-Commerce & Marketplaces"
-        - "Consumer: Social Networks & Messaging"
+        - "Consumer: Social Networks, Dating & Messaging"
         - "Consumer: AI Assistants & Productivity"
         - "Consumer: Streaming, Music & Media"
         - "Consumer: Cloud Storage, Docs, Email & Photos"
@@ -50,24 +50,26 @@ body:
         - "Expansion: Data Brokers & Background Checks"
         - "Expansion: EdTech & Other Consumer Apps"
     validations:
-      required: true
+      required: false
   - type: input
     id: privacy_url
     attributes:
-      label: Official Privacy Policy URL
+      label: Official Privacy Policy URL (optional)
       placeholder: "https://example.com/privacy"
     validations:
-      required: true
+      required: false
   - type: input
     id: portal_url
     attributes:
       label: Known Export / DSAR Portal URL (optional)
       placeholder: "https://example.com/settings/export"
+    validations:
+      required: false
   - type: textarea
     id: lock_in_notes
     attributes:
-      label: Lock-In & Portability Friction Notes
+      label: Lock-In & Portability Friction Notes (optional)
       description: What data is locked inside this product, and what did you observe if you tried exporting it? (Do NOT include personal data.)
       placeholder: "e.g., Export requires emailing privacy@, returns flat PDF after 38 days, or omits attachments."
     validations:
-      required: true
+      required: false
