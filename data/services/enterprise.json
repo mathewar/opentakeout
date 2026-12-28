@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.enterprisemobility.com/en_us/privacy/privacy-policies/global-consumer-privacy-policy.html",
-    "dsar_portal_url": "https://www.enterprisemobility.com/en_us/privacy.html"
+    "dsar_portal_url": "https://privacyportal.onetrust.com/webform/b7f28d27-6bb9-46d7-a7f4-c89ba7faf08f/11d10d39-31c6-4713-8de9-5ac77a61e2cb"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
@@ -67,6 +67,15 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },
@@ -94,6 +103,10 @@
       {
         "title": "Enterprise Mobility Privacy Center",
         "url": "https://www.enterprisemobility.com/en_us/privacy.html"
+      },
+      {
+        "title": "Enterprise Mobility Global Privacy Portal (OneTrust Webform)",
+        "url": "https://privacyportal.onetrust.com/webform/b7f28d27-6bb9-46d7-a7f4-c89ba7faf08f/11d10d39-31c6-4713-8de9-5ac77a61e2cb"
       }
     ]
   }

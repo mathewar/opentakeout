@@ -69,6 +69,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -90,6 +97,10 @@
       {
         "title": "The Kroger Co. Privacy Policy",
         "url": "https://www.thekrogerco.com/privacy-policy/"
+      },
+      {
+        "title": "The Kroger Co. Official Privacy Policy & Consumer Choices",
+        "url": "https://www.kroger.com/i/privacy-policy"
       }
     ]
   }

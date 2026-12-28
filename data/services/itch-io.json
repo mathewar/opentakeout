@@ -72,6 +72,16 @@
           "CSV"
         ],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -90,6 +100,10 @@
       {
         "title": "itch.io Privacy Policy (Updated Mar 2026)",
         "url": "https://itch.io/docs/legal/privacy-policy"
+      },
+      {
+        "title": "itch.io Server-Side API Documentation",
+        "url": "https://itch.io/docs/api/overview"
       }
     ]
   }

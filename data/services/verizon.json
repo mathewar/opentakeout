@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.verizon.com/about/privacy/full-privacy-policy",
-    "dsar_portal_url": "https://www.verizon.com/about/privacy/your-privacy-choices"
+    "dsar_portal_url": "https://www.verizon.com/privacy/your-data"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
@@ -71,6 +71,16 @@
           "PDF"
         ],
         "lookback_limit": "Last 12 months"
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "PDF",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -90,6 +100,14 @@
       {
         "title": "Verizon Full Privacy Policy",
         "url": "https://www.verizon.com/about/privacy/full-privacy-policy"
+      },
+      {
+        "title": "Verizon Privacy Dashboard (Access, Delete, or Correct Data)",
+        "url": "https://www.verizon.com/privacy/your-data"
+      },
+      {
+        "title": "Verizon Support — Download and View Your Personal Data File",
+        "url": "https://www.verizon.com/support/download-and-view-vpd-file/"
       }
     ]
   }

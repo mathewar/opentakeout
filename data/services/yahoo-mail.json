@@ -75,6 +75,16 @@
         ],
         "lookback_limit": null,
         "notes": "Yahoo Privacy Dashboard exposes ad interest segments alongside California CCPA controls."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },

@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://mega.io/privacy",
-    "dsar_portal_url": "https://mega.nz/fm"
+    "dsar_portal_url": "https://mega.nz/fm/account/security"
   },
   "request_flow": {
     "intake_mechanism": "self_service_direct",
@@ -70,6 +70,16 @@
           "JSON"
         ],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "MEDIA_ORIGINAL",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },
@@ -86,6 +96,10 @@
       {
         "title": "MEGA Privacy Policy (Updated Mar 2026)",
         "url": "https://mega.io/privacy"
+      },
+      {
+        "title": "MEGA Help Centre — How Do I Obtain All Personal Information Held About Me?",
+        "url": "https://help.mega.io/security/data-protection/personal-information"
       }
     ]
   }

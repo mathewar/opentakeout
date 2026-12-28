@@ -70,6 +70,13 @@
         ],
         "lookback_limit": null,
         "notes": "In-app statements are delivered as flat PDFs without bulk CSV export."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },

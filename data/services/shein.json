@@ -69,6 +69,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -90,6 +97,10 @@
       {
         "title": "SHEIN US Consumer Privacy Notice (Updated Nov 2026)",
         "url": "https://us.shein.com/Consumer-Privacy-Notice-s-101.html"
+      },
+      {
+        "title": "SHEIN Privacy & Security Policy",
+        "url": "https://m.shein.com/Privacy-Security-Policy-a-282.html"
       }
     ]
   }

@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.rockstargames.com/privacy/",
-    "dsar_portal_url": "https://support.rockstargames.com/categories/200013106"
+    "dsar_portal_url": "https://support.rockstargames.com/request/account/privacy-and-account-information/request-my-information"
   },
   "request_flow": {
     "intake_mechanism": "manual_email_or_form",
@@ -71,6 +71,16 @@
         "file_formats": [],
         "lookback_limit": null,
         "notes": "Disclosed as collected in Take-Two's March 2026 Privacy Policy, but not exported in raw self-service format."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -90,6 +100,10 @@
       {
         "title": "Rockstar Games / Take-Two Privacy Policy (Updated Mar 2026)",
         "url": "https://www.rockstargames.com/privacy/"
+      },
+      {
+        "title": "Rockstar Games Support — Request My Personal Information Form",
+        "url": "https://support.rockstargames.com/request/account/privacy-and-account-information/request-my-information"
       }
     ]
   }

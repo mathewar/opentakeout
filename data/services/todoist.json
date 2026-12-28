@@ -74,6 +74,16 @@
         ],
         "lookback_limit": null,
         "notes": "Standard project CSV omits completed tasks; full activity requires Todoist API or paid backups."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },

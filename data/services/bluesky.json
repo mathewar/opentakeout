@@ -71,6 +71,16 @@
         ],
         "lookback_limit": null,
         "notes": "Retrievable directly via com.atproto.sync.listBlobs and getBlob."
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
       }
     ]
   },

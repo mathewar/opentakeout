@@ -72,6 +72,16 @@
         "file_formats": [],
         "lookback_limit": null,
         "notes": "SoundCloud CCPA FAQ notes third-party ad sharing may constitute a CCPA 'sale'."
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },

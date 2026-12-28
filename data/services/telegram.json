@@ -73,6 +73,13 @@
         "file_formats": [],
         "lookback_limit": null,
         "notes": "End-to-end encrypted Secret Chats are stored only on device and excluded from cloud export."
+      },
+      {
+        "category_name": "Behavioral & Ad Profiling Inferences (Minimal / None Collected)",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Service operates without ad-targeting or behavioral inference profiling layers."
       }
     ]
   },

@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
-    "dsar_portal_url": "https://zoom.us/profile"
+    "dsar_portal_url": "https://zoom-privacy.my.onetrust.com/webform/65962359-ef0d-4399-9db4-572d06de08aa/f277f9f7-bfee-4233-815e-80e290139bc2"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
@@ -98,6 +98,14 @@
       {
         "title": "Zoom Privacy Statement (Self-Service DSAR & Privacy Rights)",
         "url": "https://www.zoom.com/en/trust/privacy/privacy-statement/"
+      },
+      {
+        "title": "Zoom Support — Using Data & Privacy for Data Management (KB0057736)",
+        "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057736"
+      },
+      {
+        "title": "Zoom Data Subject Rights Request Form (OneTrust)",
+        "url": "https://zoom-privacy.my.onetrust.com/webform/65962359-ef0d-4399-9db4-572d06de08aa/f277f9f7-bfee-4233-815e-80e290139bc2"
       }
     ]
   }

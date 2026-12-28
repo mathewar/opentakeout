@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ServiceRecordSchema, type ServiceRecord } from "@/schema/service";
 import { computeSlaDrift, type UserExportReportRecord } from "@/schema/report";
@@ -442,3 +444,37 @@ describe("Phase 2 SLA Drift Detection", () => {
     expect(drift.slaDriftAlert).toBe(false);
   });
 });
+
+describe("Production Top 200 Dataset Integrity", () => {
+  it("loads, validates, and deterministically scores all 200 deep-verified services with zero pending audits", () => {
+    const servicesDir = path.join(process.cwd(), "data", "services");
+    const files = fs
+      .readdirSync(servicesDir)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+
+    expect(files).toHaveLength(200);
+
+    const records: ServiceRecord[] = files.map((file) => {
+      const raw = JSON.parse(fs.readFileSync(path.join(servicesDir, file), "utf8"));
+      return ServiceRecordSchema.parse(raw);
+    });
+
+    const { entries, summary, verticalBenchmarks } = compileServiceEntries(records);
+    expect(entries).toHaveLength(200);
+    expect(summary.totalServices).toBe(200);
+    expect(summary.verifiedCount).toBe(200);
+    expect(summary.pendingDeepAuditCount).toBe(0);
+    expect(verticalBenchmarks).toHaveLength(10);
+
+    // Contiguous overall ranks 1..200 and evidentiary depth across every record
+    entries.forEach((entry, idx) => {
+      expect(entry.overallRank).toBe(idx + 1);
+      expect(entry.score.compositeScore).toBeGreaterThanOrEqual(0);
+      expect(entry.score.compositeScore).toBeLessThanOrEqual(100);
+      expect(entry.record.audit_metadata.sources.length).toBeGreaterThanOrEqual(2);
+      expect(entry.record.completeness.datasets.length).toBeGreaterThanOrEqual(3);
+    });
+  });
+});
+

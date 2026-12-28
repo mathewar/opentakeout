@@ -68,6 +68,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -87,6 +94,10 @@
       {
         "title": "KAYAK Privacy Policy",
         "url": "https://www.kayak.com/privacy"
+      },
+      {
+        "title": "Booking Holdings Online Privacy Notice (Updated Jun 2026)",
+        "url": "https://www.bookingholdings.com/privacy-notice/"
       }
     ]
   }

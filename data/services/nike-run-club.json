@@ -70,6 +70,16 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "CSV"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -89,6 +99,10 @@
       {
         "title": "Nike Privacy Webform (Access, Export & Deletion)",
         "url": "https://www.nike.com/help/privacy"
+      },
+      {
+        "title": "Nike US Privacy Policy",
+        "url": "https://agreementservice.svs.nike.com/rest/agreement?agreementType=privacyPolicy&uxId=com.nike.commerce.nikedotcom.web&country=US&language=en&requestType=redirect"
       }
     ]
   }

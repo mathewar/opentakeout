@@ -11,7 +11,7 @@
       "revenue_threshold",
       "consumer_count_100k"
     ],
-    "privacy_policy_url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home",
+    "privacy_policy_url": "https://services.citi.com/privacy",
     "dsar_portal_url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home"
   },
   "request_flow": {
@@ -72,6 +72,13 @@
           "PDF"
         ],
         "lookback_limit": "Rolling online statement history"
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },
@@ -93,8 +100,16 @@
     "last_verified_date": "2026-12-27",
     "sources": [
       {
-        "title": "Citi — California Privacy Rights Act Data Privacy Hub",
+        "title": "Citi Data Privacy Hub (California Privacy Rights Act Portal)",
         "url": "https://online.citi.com/US/nga/dataprivacyhub/cpra/home"
+      },
+      {
+        "title": "Citibank Online Privacy Notice (Updated May 2026)",
+        "url": "https://services.citi.com/privacy"
+      },
+      {
+        "title": "Citigroup Global Privacy Notice",
+        "url": "https://www.citigroup.com/global/privacy/citigroup"
       }
     ]
   }

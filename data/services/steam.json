@@ -96,6 +96,10 @@
       {
         "title": "Steam Support — Personal Account Data Dashboard",
         "url": "https://help.steampowered.com/en/accountdata"
+      },
+      {
+        "title": "Valve / Steam Privacy Policy Agreement",
+        "url": "https://store.steampowered.com/privacy_agreement/"
       }
     ]
   }

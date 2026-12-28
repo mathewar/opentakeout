@@ -12,7 +12,7 @@
       "consumer_count_100k"
     ],
     "privacy_policy_url": "https://about.att.com/privacy/privacy-notice.html",
-    "dsar_portal_url": "https://www.att.com/acctmgmt/privacychoices"
+    "dsar_portal_url": "https://www.att.com/mydatarequest/"
   },
   "request_flow": {
     "intake_mechanism": "self_service_buried",
@@ -67,6 +67,15 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -89,6 +98,10 @@
       {
         "title": "AT&T Privacy Notice",
         "url": "https://about.att.com/privacy/privacy-notice.html"
+      },
+      {
+        "title": "AT&T Data Request Center",
+        "url": "https://www.att.com/mydatarequest/"
       }
     ]
   }

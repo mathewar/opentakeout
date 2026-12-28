@@ -86,6 +86,16 @@
           "routes/"
         ],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "included",
+        "file_formats": [
+          "CSV",
+          "GPX"
+        ],
+        "lookback_limit": null,
+        "notes": "Account identifiers, linked devices, and session metadata are documented as part of the standard archive."
       }
     ]
   },
@@ -104,6 +114,14 @@
       {
         "title": "Strava Support — Exporting Your Data and Bulk Export",
         "url": "https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export"
+      },
+      {
+        "title": "Strava Help Center — How Do I Export My Strava Data? (Sep 2026)",
+        "url": "https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data"
+      },
+      {
+        "title": "Strava Help Center — How Does Strava Handle My Data and Privacy?",
+        "url": "https://support.strava.com/en-us/articles/15401793-how-does-strava-handle-my-data-and-privacy"
       }
     ]
   }

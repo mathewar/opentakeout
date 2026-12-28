@@ -22,8 +22,9 @@
       "Verify Account"
     ],
     "steps_markdown": [
-      "Eight Sleep does not provide an official self-service CSV/JSON export button or public consumer API for sleep biometrics (heart rate, respiratory rate, HRV, bed temperature).",
-      "To request your biometric sleep history under CCPA or state consumer health data laws, submit a manual privacy request via the contact instructions in **Eight Sleep's Privacy Policy** (`eightsleep.com/legal/privacy/`)."
+      "Eight Sleep does not provide a self-service CSV/JSON export button or public consumer API for nightly sleep biometrics (heart rate, respiratory rate, HRV, or bed temperature).",
+      "To request a CCPA or Washington/Nevada Consumer Health Data export, email `support@eightsleep.com` from the email address registered to your Eight Sleep account (or write to Privacy Officer, Eight Sleep, Inc., 915 Broadway, New York, NY 10010).",
+      "Verify account ownership when prompted; Eight Sleep processes manual data export requests within up to 45 days."
     ],
     "verification_method": "session_and_2fa",
     "requires_secondary_email_confirmation": false,
@@ -69,6 +70,13 @@
         "status": "excluded",
         "file_formats": [],
         "lookback_limit": null
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal device telemetry, login IP histories, and account graph metadata are omitted from consumer exports."
       }
     ]
   },

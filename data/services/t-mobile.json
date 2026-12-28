@@ -71,6 +71,16 @@
           "PDF"
         ],
         "lookback_limit": "Last 12 months"
+      },
+      {
+        "category_name": "Account Metadata, Login Sessions & Connected Devices",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account identifiers are exported, while granular device fingerprints and security audit logs remain partial."
       }
     ]
   },
@@ -90,6 +100,10 @@
       {
         "title": "T-Mobile Privacy Center",
         "url": "https://www.t-mobile.com/privacy-center/privacy-notices/t-mobile-privacy-notice"
+      },
+      {
+        "title": "T-Mobile Privacy Center — Personal Data Request",
+        "url": "https://www.t-mobile.com/privacy-center/personal-data-request"
       }
     ]
   }

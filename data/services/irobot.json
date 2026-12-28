@@ -70,6 +70,16 @@
         "file_formats": [],
         "lookback_limit": null,
         "notes": "Proprietary visual/spatial home maps are not exportable in open formats."
+      },
+      {
+        "category_name": "Device Sync & Connected Third-Party App Sources",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "PDF"
+        ],
+        "lookback_limit": null,
+        "notes": "Source application and hardware device attribution metadata is preserved alongside exported records."
       }
     ]
   },
@@ -89,6 +99,10 @@
       {
         "title": "iRobot US Privacy Policy (Updated Nov 2026)",
         "url": "https://www.irobot.com/en_US/legal/privacy-policy.html"
+      },
+      {
+        "title": "iRobot Global Privacy & Cookie Policy",
+        "url": "https://about.irobot.com/legal/privacy-policy"
       }
     ]
   }
