@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { serviceRepository } from "@/lib/repository";
+import { toCompareItem } from "@/lib/projections";
 import { CompareClient } from "@/components/CompareClient";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ComparePage() {
-  const services = serviceRepository.getAllServices();
+  const services = serviceRepository.getAllServices().map(toCompareItem);
   const verticals = serviceRepository.getVerticals();
 
   return (

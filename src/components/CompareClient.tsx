@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   Check,
@@ -12,17 +12,17 @@ import {
   Printer,
   X,
 } from "lucide-react";
-import type { CompiledServiceEntry } from "@/schema/score";
 import type { DataLayerCoverage, VerticalMeta, VerticalSlug } from "@/schema/service";
+import type { CompareServiceItem } from "@/lib/projections";
 import { formatExpiryWindow, formatSpeedBucket } from "@/engine/scorer";
-import { serializeEntriesToCsv } from "@/engine/csv";
+import { serializeCompareItemsToCsv } from "@/engine/csv";
 import { GradeBadge, ServiceMonogram } from "./GradeBadge";
 import { DimensionRatingCell } from "./RatingCircles";
 import { FrictionBadges } from "./FrictionBadges";
 import { VerificationBadge } from "./VerificationBadge";
 
 interface CompareClientProps {
-  services: CompiledServiceEntry[];
+  services: CompareServiceItem[];
   verticals: VerticalMeta[];
 }
 
@@ -52,15 +52,30 @@ function formatCoverage(c: DataLayerCoverage): string {
   }
 }
 
+function parseInitialSlugs(
+  searchParams: URLSearchParams,
+  bySlug: Map<string, CompareServiceItem>
+): string[] {
+  const raw = searchParams.get("s") || searchParams.get("services");
+  if (!raw) return ["amazon", "walmart", "target"];
+  const unique: string[] = [];
+  for (const part of raw.split(",")) {
+    const slug = part.trim().toLowerCase();
+    if (bySlug.has(slug) && !unique.includes(slug) && unique.length < 4) {
+      unique.push(slug);
+    }
+  }
+  return unique;
+}
+
 export function CompareClient({ services, verticals }: CompareClientProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [pickerValue, setPickerValue] = useState("");
   const [copied, setCopied] = useState(false);
 
   const bySlug = useMemo(
-    () => new Map(services.map((s) => [s.record.slug, s])),
+    () => new Map(services.map((s) => [s.slug, s])),
     [services]
   );
   const verticalMap = useMemo(
@@ -68,36 +83,38 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
     [verticals]
   );
 
-  const selectedSlugs = useMemo(() => {
-    const raw = searchParams.get("s");
-    if (!raw) return ["amazon", "walmart", "target"];
-    const unique: string[] = [];
-    for (const part of raw.split(",")) {
-      const slug = part.trim().toLowerCase();
-      if (bySlug.has(slug) && !unique.includes(slug) && unique.length < 4) {
-        unique.push(slug);
-      }
+  // Instant local selection state initialized from URL (?s= or ?services=)
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
+    parseInitialSlugs(searchParams, bySlug)
+  );
+
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
-    return unique;
-  }, [bySlug, searchParams]);
+    const sp = new URLSearchParams();
+    if (selectedSlugs.length > 0) sp.set("s", selectedSlugs.join(","));
+    const qs = sp.toString();
+    const nextUrl = qs ? `${pathname}?${qs}` : pathname;
+    const currentUrl = `${window.location.pathname}${window.location.search}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }, [pathname, selectedSlugs]);
 
   const selectedEntries = useMemo(
     () =>
       selectedSlugs
         .map((s) => bySlug.get(s))
-        .filter((e): e is CompiledServiceEntry => Boolean(e)),
+        .filter((e): e is CompareServiceItem => Boolean(e)),
     [bySlug, selectedSlugs]
   );
 
-  const updateSlugs = useCallback(
-    (next: string[]) => {
-      const sp = new URLSearchParams();
-      if (next.length > 0) sp.set("s", next.join(","));
-      const qs = sp.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-    },
-    [pathname, router]
-  );
+  const updateSlugs = useCallback((next: string[]) => {
+    setSelectedSlugs(next);
+  }, []);
 
   function handleAdd(slug: string) {
     if (!slug || selectedSlugs.includes(slug) || selectedSlugs.length >= 4) return;
@@ -111,7 +128,7 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
   function handleDownloadCsv() {
     if (selectedEntries.length === 0) return;
-    const csv = serializeEntriesToCsv(selectedEntries);
+    const csv = serializeCompareItemsToCsv(selectedEntries);
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -131,13 +148,15 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
     }
   }
 
-  const availableOptions = useMemo(
-    () =>
-      [...services]
-        .filter((s) => !selectedSlugs.includes(s.record.slug))
-        .sort((a, b) => a.record.name.localeCompare(b.record.name)),
-    [selectedSlugs, services]
+  const sortedServices = useMemo(
+    () => [...services].sort((a, b) => a.name.localeCompare(b.name)),
+    [services]
   );
+
+  const availableOptions = useMemo(() => {
+    const selectedSet = new Set(selectedSlugs);
+    return sortedServices.filter((s) => !selectedSet.has(s.slug));
+  }, [selectedSlugs, sortedServices]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -229,8 +248,8 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
                 : "+ Add service to compare..."}
             </option>
             {availableOptions.map((s) => (
-              <option key={s.record.slug} value={s.record.slug}>
-                {s.record.name} ({s.score.grade} · {s.score.compositeScore})
+              <option key={s.slug} value={s.slug}>
+                {s.name} ({s.grade} · {s.compositeScore})
               </option>
             ))}
           </select>
@@ -263,30 +282,30 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
                     Criterion
                   </th>
                   {selectedEntries.map((entry) => (
-                    <th key={entry.record.slug} className="min-w-[200px] px-4 py-4">
+                    <th key={entry.slug} className="min-w-[200px] px-4 py-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-start gap-2.5">
                           <ServiceMonogram
-                            name={entry.record.name}
-                            domain={entry.record.primary_domain}
+                            name={entry.name}
+                            domain={entry.primaryDomain}
                             size="sm"
                           />
                           <div>
                             <Link
-                              href={`/service/${entry.record.slug}`}
+                              href={`/service/${entry.slug}`}
                               className="font-serif text-base font-bold text-[#141413] hover:text-[#0f4c5c] hover:underline"
                             >
-                              {entry.record.name}
+                              {entry.name}
                             </Link>
                             <div className="text-[11px] font-normal text-[#6e6a62]">
-                              {verticalMap.get(entry.record.vertical)?.shortName}
+                              {verticalMap.get(entry.vertical)?.shortName}
                             </div>
                           </div>
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleRemove(entry.record.slug)}
-                          aria-label={`Remove ${entry.record.name}`}
+                          onClick={() => handleRemove(entry.slug)}
+                          aria-label={`Remove ${entry.name}`}
                           className="no-print rounded-sm p-1 text-[#6e6a62] hover:bg-[#dfdbd2] hover:text-[#141413]"
                         >
                           <X className="h-3.5 w-3.5" />
@@ -300,10 +319,10 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
               <tbody className="divide-y divide-[#ece8df]">
                 <CompareRow label="Overall Grade & Score" highlight>
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3.5">
+                    <td key={e.slug} className="px-4 py-3.5">
                       <GradeBadge
-                        grade={e.score.grade}
-                        score={e.score.compositeScore}
+                        grade={e.grade}
+                        score={e.compositeScore}
                         showMax
                       />
                       <div className="mt-1 font-mono text-[11px] text-[#6e6a62]">
@@ -316,20 +335,17 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Verification Status">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
-                      <VerificationBadge
-                        level={e.record.audit_metadata.verification_level}
-                        compact
-                      />
+                    <td key={e.slug} className="px-4 py-3">
+                      <VerificationBadge level={e.verificationLevel} compact />
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="1. Format & Machine Readability (25)">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
+                    <td key={e.slug} className="px-4 py-3">
                       <DimensionRatingCell
-                        dimension={e.score.dimensions.format}
+                        dimension={e.dimensions.format}
                         showScoreText
                       />
                     </td>
@@ -338,9 +354,9 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="2. Data Completeness & Scope (25)">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
+                    <td key={e.slug} className="px-4 py-3">
                       <DimensionRatingCell
-                        dimension={e.score.dimensions.completeness}
+                        dimension={e.dimensions.completeness}
                         showScoreText
                       />
                     </td>
@@ -349,9 +365,9 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="3. Request Friction & Access UX (20)">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
+                    <td key={e.slug} className="px-4 py-3">
                       <DimensionRatingCell
-                        dimension={e.score.dimensions.friction}
+                        dimension={e.dimensions.friction}
                         showScoreText
                       />
                     </td>
@@ -360,9 +376,9 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="4. Turnaround Speed & Window (20)">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
+                    <td key={e.slug} className="px-4 py-3">
                       <DimensionRatingCell
-                        dimension={e.score.dimensions.speed}
+                        dimension={e.dimensions.speed}
                         showScoreText
                       />
                     </td>
@@ -371,9 +387,9 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="5. CCPA Parity & Governance (10)">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
+                    <td key={e.slug} className="px-4 py-3">
                       <DimensionRatingCell
-                        dimension={e.score.dimensions.governance}
+                        dimension={e.dimensions.governance}
                         showScoreText
                       />
                     </td>
@@ -382,12 +398,12 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Typical Wait Time">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
                       <div className="font-semibold text-[#141413]">
-                        {formatSpeedBucket(e.record.delivery_sla.typical_speed_bucket)}
+                        {formatSpeedBucket(e.typicalSpeedBucket)}
                       </div>
                       <div className="text-[#6e6a62]">
-                        Max claimed: {e.record.delivery_sla.statutory_max_days_claimed} days
+                        Max claimed: {e.statutoryMaxDays} days
                       </div>
                     </td>
                   ))}
@@ -395,20 +411,20 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Download Link Expiry">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
-                      {formatExpiryWindow(e.record.delivery_sla.download_link_expiry_hours)}
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
+                      {formatExpiryWindow(e.downloadLinkExpiryHours)}
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Container & File Formats">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
                       <div className="font-semibold text-[#141413]">
-                        {e.record.export_format.container_format}
+                        {e.containerFormat}
                       </div>
                       <div className="mt-0.5 text-[#57534e]">
-                        {e.record.export_format.file_formats.join(", ")}
+                        {e.fileFormats.join(", ")}
                       </div>
                     </td>
                   ))}
@@ -416,17 +432,17 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Selective Export / Portability API">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 text-xs">
+                    <td key={e.slug} className="px-4 py-3 text-xs">
                       <div>
                         Selective:{" "}
                         <strong>
-                          {e.record.request_flow.supports_selective_categories ? "Yes" : "No"}
+                          {e.supportsSelectiveCategories ? "Yes" : "No"}
                         </strong>
                       </div>
                       <div>
                         Direct API:{" "}
                         <strong>
-                          {e.record.export_format.has_direct_portability_api ? "Yes" : "No"}
+                          {e.hasDirectPortabilityApi ? "Yes" : "No"}
                         </strong>
                       </div>
                     </td>
@@ -435,42 +451,42 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Layer A — Provided Content">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
-                      {formatCoverage(e.record.completeness.layer_a_provided_content)}
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
+                      {formatCoverage(e.layerA)}
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Layer B — Transactional History">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
-                      {formatCoverage(e.record.completeness.layer_b_transactional_history)}
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
+                      {formatCoverage(e.layerB)}
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Layer C — Metadata & Graph">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
-                      {formatCoverage(e.record.completeness.layer_c_metadata_graph)}
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
+                      {formatCoverage(e.layerC)}
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Layer D — Inferred & AI Memory">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 font-mono text-xs">
-                      {formatCoverage(e.record.completeness.layer_d_inferred_and_ai)}
+                    <td key={e.slug} className="px-4 py-3 font-mono text-xs">
+                      {formatCoverage(e.layerD)}
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Geographic Parity">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3 text-xs font-medium">
-                      {e.record.governance.geographic_parity === "all_us_users"
+                    <td key={e.slug} className="px-4 py-3 text-xs font-medium">
+                      {e.geographicParity === "all_us_users"
                         ? "All US Users"
-                        : e.record.governance.geographic_parity === "state_gated_only"
+                        : e.geographicParity === "state_gated_only"
                           ? "CA / State-Gated Only"
                           : "Blocked"}
                     </td>
@@ -479,18 +495,18 @@ export function CompareClient({ services, verticals }: CompareClientProps) {
 
                 <CompareRow label="Friction & Dark-Pattern Flags">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
-                      <FrictionBadges flags={e.record.friction_flags} maxVisible={6} />
+                    <td key={e.slug} className="px-4 py-3">
+                      <FrictionBadges flags={e.frictionFlags} maxVisible={6} />
                     </td>
                   ))}
                 </CompareRow>
 
                 <CompareRow label="Direct Takeout Link">
                   {selectedEntries.map((e) => (
-                    <td key={e.record.slug} className="px-4 py-3">
-                      {e.record.ccpa_scope.dsar_portal_url ? (
+                    <td key={e.slug} className="px-4 py-3">
+                      {e.dsarPortalUrl ? (
                         <a
-                          href={e.record.ccpa_scope.dsar_portal_url}
+                          href={e.dsarPortalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 rounded-sm border border-[#141413] px-2.5 py-1 text-xs font-semibold text-[#141413] hover:bg-[#141413] hover:text-white"

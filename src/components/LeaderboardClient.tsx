@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Download, ShieldCheck } from "lucide-react";
-import type { CompiledServiceEntry, EcosystemSummary, Grade } from "@/schema/score";
+import type { EcosystemSummary, Grade } from "@/schema/score";
 import type { VerticalMeta, VerticalSlug } from "@/schema/service";
+import type { LeaderboardServiceItem } from "@/lib/projections";
 import {
   DEFAULT_FILTER_STATE,
   FilterBar,
@@ -14,17 +15,27 @@ import {
   type SpeedFilter,
 } from "./FilterBar";
 import { LeaderboardTable, type SortDir, type SortKey } from "./LeaderboardTable";
-import { CompareTray } from "./CompareTray";
+import { CompareTray, type CompareTrayItem } from "./CompareTray";
 import { GradeBadge } from "./GradeBadge";
 import { RatingLegend } from "./RatingCircles";
 
 interface LeaderboardClientProps {
-  services: CompiledServiceEntry[];
+  services: LeaderboardServiceItem[];
   verticals: VerticalMeta[];
   summary: EcosystemSummary;
 }
 
 const VALID_GRADES = new Set<Grade>(["A", "B", "C", "D", "F"]);
+const VALID_SORT_KEYS = new Set<SortKey>([
+  "score",
+  "name",
+  "format",
+  "completeness",
+  "friction",
+  "speed",
+  "governance",
+  "wait",
+]);
 
 function parseFiltersFromParams(
   params: URLSearchParams,
@@ -72,12 +83,34 @@ function parseFiltersFromParams(
   };
 }
 
+function buildSearchUrl(
+  pathname: string,
+  filters: FilterState,
+  sortKey: SortKey,
+  sortDir: SortDir
+): string {
+  const sp = new URLSearchParams();
+  if (filters.q.trim()) sp.set("q", filters.q.trim());
+  if (filters.vertical !== "all") sp.set("vertical", filters.vertical);
+  if (filters.grades.length > 0) sp.set("grade", filters.grades.join(","));
+  if (filters.format !== "all") sp.set("format", filters.format);
+  if (filters.speed !== "all") sp.set("speed", filters.speed);
+  if (filters.allUsOnly) sp.set("allUs", "1");
+  if (filters.hideConfirmTrap) sp.set("noTrap", "1");
+  if (filters.hasApiOnly) sp.set("api", "1");
+  if (filters.verifiedOnly) sp.set("verified", "1");
+  if (sortKey !== "score") sp.set("sort", sortKey);
+  if (sortDir !== "desc") sp.set("dir", sortDir);
+
+  const qs = sp.toString();
+  return qs ? `${pathname}?${qs}` : pathname;
+}
+
 export function LeaderboardClient({
   services,
   verticals,
   summary,
 }: LeaderboardClientProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -89,58 +122,62 @@ export function LeaderboardClient({
     () => new Set<string>(verticals.map((v) => v.slug)),
     [verticals]
   );
-
-  const filters = useMemo(
-    () => parseFiltersFromParams(searchParams, validVerticalSet),
-    [searchParams, validVerticalSet]
+  const bySlug = useMemo(
+    () => new Map<string, LeaderboardServiceItem>(services.map((s) => [s.slug, s])),
+    [services]
   );
 
-  const sortKey = (searchParams.get("sort") as SortKey) || "score";
-  const sortDir = (searchParams.get("dir") as SortDir) || "desc";
-
+  // Instant local state initialized from URL query params — avoids triggering a
+  // Next.js App Router RSC network roundtrip on every keystroke.
+  const [filters, setFilters] = useState<FilterState>(() =>
+    parseFiltersFromParams(searchParams, validVerticalSet)
+  );
+  const [sortKey, setSortKey] = useState<SortKey>(() => {
+    const raw = searchParams.get("sort") as SortKey | null;
+    return raw && VALID_SORT_KEYS.has(raw) ? raw : "score";
+  });
+  const [sortDir, setSortDir] = useState<SortDir>(() =>
+    searchParams.get("dir") === "asc" ? "asc" : "desc"
+  );
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
-  const pushParams = useCallback(
-    (nextFilters: FilterState, nextSortKey: SortKey, nextSortDir: SortDir) => {
-      const sp = new URLSearchParams();
-      if (nextFilters.q.trim()) sp.set("q", nextFilters.q.trim());
-      if (nextFilters.vertical !== "all") sp.set("vertical", nextFilters.vertical);
-      if (nextFilters.grades.length > 0) sp.set("grade", nextFilters.grades.join(","));
-      if (nextFilters.format !== "all") sp.set("format", nextFilters.format);
-      if (nextFilters.speed !== "all") sp.set("speed", nextFilters.speed);
-      if (nextFilters.allUsOnly) sp.set("allUs", "1");
-      if (nextFilters.hideConfirmTrap) sp.set("noTrap", "1");
-      if (nextFilters.hasApiOnly) sp.set("api", "1");
-      if (nextFilters.verifiedOnly) sp.set("verified", "1");
-      if (nextSortKey !== "score") sp.set("sort", nextSortKey);
-      if (nextSortDir !== "desc") sp.set("dir", nextSortDir);
+  // Defer filtering/sorting under rapid typing so keystrokes paint with 0ms lag.
+  const deferredFilters = useDeferredValue(filters);
+  const deferredSortKey = useDeferredValue(sortKey);
+  const deferredSortDir = useDeferredValue(sortDir);
 
-      const qs = sp.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-    },
-    [pathname, router]
-  );
+  // Quietly sync URL query string via History API (debounced) without triggering RSC re-fetches.
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const nextUrl = buildSearchUrl(pathname, filters, sortKey, sortDir);
+      const currentUrl = `${window.location.pathname}${window.location.search}`;
+      if (nextUrl !== currentUrl) {
+        window.history.replaceState(null, "", nextUrl);
+      }
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [filters, pathname, sortDir, sortKey]);
 
-  const handleFiltersChange = useCallback(
-    (next: FilterState) => {
-      pushParams(next, sortKey, sortDir);
-    },
-    [pushParams, sortDir, sortKey]
-  );
+  const handleFiltersChange = useCallback((next: FilterState) => {
+    setFilters(next);
+  }, []);
 
   const handleSort = useCallback(
     (key: SortKey) => {
-      const nextDir: SortDir =
-        sortKey === key
-          ? sortDir === "desc"
-            ? "asc"
-            : "desc"
-          : key === "name" || key === "wait"
-            ? "asc"
-            : "desc";
-      pushParams(filters, key, nextDir);
+      setSortDir((prevDir) => {
+        if (sortKey === key) {
+          return prevDir === "desc" ? "asc" : "desc";
+        }
+        return key === "name" || key === "wait" ? "asc" : "desc";
+      });
+      setSortKey(key);
     },
-    [filters, pushParams, sortDir, sortKey]
+    [sortKey]
   );
 
   const handleToggleCompare = useCallback((slug: string) => {
@@ -152,93 +189,98 @@ export function LeaderboardClient({
   }, []);
 
   const filteredAndSorted = useMemo(() => {
-    const query = filters.q.trim().toLowerCase();
+    const query = deferredFilters.q.trim().toLowerCase();
+    const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
+    const gradeSet =
+      deferredFilters.grades.length > 0 ? new Set(deferredFilters.grades) : null;
 
-    const filtered = services.filter((entry) => {
-      const { record, score } = entry;
-
-      if (query) {
-        const haystack = `${record.name} ${record.parent_company} ${record.primary_domain} ${record.slug}`.toLowerCase();
-        if (!haystack.includes(query)) return false;
-      }
-
-      if (filters.vertical !== "all" && record.vertical !== filters.vertical) {
-        return false;
-      }
-
-      if (filters.grades.length > 0 && !filters.grades.includes(score.grade)) {
-        return false;
-      }
-
-      if (filters.format === "json") {
-        if (
-          !record.export_format.file_formats.includes("JSON") &&
-          !record.export_format.file_formats.includes("JSONL")
-        ) {
-          return false;
+    const filtered = services.filter((item) => {
+      if (queryTokens.length > 0) {
+        for (let i = 0; i < queryTokens.length; i++) {
+          if (!item.searchText.includes(queryTokens[i])) return false;
         }
-      } else if (filters.format === "csv") {
-        if (
-          !record.export_format.file_formats.includes("CSV") &&
-          !record.export_format.file_formats.includes("TSV")
-        ) {
-          return false;
-        }
-      } else if (filters.format === "api") {
-        if (!record.export_format.has_direct_portability_api) return false;
-      } else if (filters.format === "html_pdf_only") {
-        if (
-          record.export_format.primary_tier !== "pdf_only" &&
-          record.export_format.primary_tier !== "html_only"
-        ) {
-          return false;
-        }
-      }
-
-      if (filters.speed === "under_1h") {
-        if (record.delivery_sla.typical_hours_max > 1) return false;
-      } else if (filters.speed === "under_24h") {
-        if (
-          record.delivery_sla.typical_speed_bucket !== "instant_under_15m" &&
-          record.delivery_sla.typical_speed_bucket !== "same_day_under_24h"
-        ) {
-          return false;
-        }
-      } else if (filters.speed === "under_7d") {
-        if (
-          record.delivery_sla.typical_speed_bucket !== "instant_under_15m" &&
-          record.delivery_sla.typical_speed_bucket !== "same_day_under_24h" &&
-          record.delivery_sla.typical_speed_bucket !== "multi_day_1_to_7d"
-        ) {
-          return false;
-        }
-      } else if (filters.speed === "slow_30_45d") {
-        if (
-          record.delivery_sla.typical_speed_bucket !== "statutory_limit_31_to_45d" &&
-          record.delivery_sla.typical_speed_bucket !== "extended_over_45d"
-        ) {
-          return false;
-        }
-      }
-
-      if (filters.allUsOnly && record.governance.geographic_parity !== "all_us_users") {
-        return false;
       }
 
       if (
-        filters.hideConfirmTrap &&
-        record.request_flow.requires_secondary_email_confirmation
+        deferredFilters.vertical !== "all" &&
+        item.vertical !== deferredFilters.vertical
       ) {
         return false;
       }
 
-      if (filters.hasApiOnly && !record.export_format.has_direct_portability_api) {
+      if (gradeSet && !gradeSet.has(item.grade)) {
+        return false;
+      }
+
+      if (deferredFilters.format === "json") {
+        if (
+          !item.fileFormats.includes("JSON") &&
+          !item.fileFormats.includes("JSONL")
+        ) {
+          return false;
+        }
+      } else if (deferredFilters.format === "csv") {
+        if (
+          !item.fileFormats.includes("CSV") &&
+          !item.fileFormats.includes("TSV")
+        ) {
+          return false;
+        }
+      } else if (deferredFilters.format === "api") {
+        if (!item.hasDirectPortabilityApi) return false;
+      } else if (deferredFilters.format === "html_pdf_only") {
+        if (
+          item.primaryTier !== "pdf_only" &&
+          item.primaryTier !== "html_only"
+        ) {
+          return false;
+        }
+      }
+
+      if (deferredFilters.speed === "under_1h") {
+        if (item.typicalHoursMax > 1) return false;
+      } else if (deferredFilters.speed === "under_24h") {
+        if (
+          item.typicalSpeedBucket !== "instant_under_15m" &&
+          item.typicalSpeedBucket !== "same_day_under_24h"
+        ) {
+          return false;
+        }
+      } else if (deferredFilters.speed === "under_7d") {
+        if (
+          item.typicalSpeedBucket !== "instant_under_15m" &&
+          item.typicalSpeedBucket !== "same_day_under_24h" &&
+          item.typicalSpeedBucket !== "multi_day_1_to_7d"
+        ) {
+          return false;
+        }
+      } else if (deferredFilters.speed === "slow_30_45d") {
+        if (
+          item.typicalSpeedBucket !== "statutory_limit_31_to_45d" &&
+          item.typicalSpeedBucket !== "extended_over_45d"
+        ) {
+          return false;
+        }
+      }
+
+      if (deferredFilters.allUsOnly && item.geographicParity !== "all_us_users") {
         return false;
       }
 
       if (
-        filters.verifiedOnly &&
-        record.audit_metadata.verification_level === "pending_deep_audit"
+        deferredFilters.hideConfirmTrap &&
+        item.requiresSecondaryEmailConfirmation
+      ) {
+        return false;
+      }
+
+      if (deferredFilters.hasApiOnly && !item.hasDirectPortabilityApi) {
+        return false;
+      }
+
+      if (
+        deferredFilters.verifiedOnly &&
+        item.verificationLevel === "pending_deep_audit"
       ) {
         return false;
       }
@@ -246,59 +288,56 @@ export function LeaderboardClient({
       return true;
     });
 
-    const sorted = [...filtered].sort((a, b) => {
-      const mult = sortDir === "desc" ? -1 : 1;
-      switch (sortKey) {
+    // Skip copying/sorting when default sort (already pre-sorted by overallRank desc)
+    if (deferredSortKey === "score" && deferredSortDir === "desc") {
+      return filtered;
+    }
+
+    const mult = deferredSortDir === "desc" ? -1 : 1;
+    return [...filtered].sort((a, b) => {
+      switch (deferredSortKey) {
         case "name":
-          return mult * a.record.name.localeCompare(b.record.name);
+          return mult * a.name.localeCompare(b.name);
         case "format":
-          return (
-            mult *
-            (a.score.dimensions.format.points - b.score.dimensions.format.points)
-          );
+          return mult * (a.dimensions.format.points - b.dimensions.format.points);
         case "completeness":
           return (
             mult *
-            (a.score.dimensions.completeness.points -
-              b.score.dimensions.completeness.points)
+            (a.dimensions.completeness.points - b.dimensions.completeness.points)
           );
         case "friction":
-          return (
-            mult *
-            (a.score.dimensions.friction.points - b.score.dimensions.friction.points)
-          );
+          return mult * (a.dimensions.friction.points - b.dimensions.friction.points);
         case "speed":
-          return (
-            mult *
-            (a.score.dimensions.speed.points - b.score.dimensions.speed.points)
-          );
+          return mult * (a.dimensions.speed.points - b.dimensions.speed.points);
         case "governance":
           return (
-            mult *
-            (a.score.dimensions.governance.points -
-              b.score.dimensions.governance.points)
+            mult * (a.dimensions.governance.points - b.dimensions.governance.points)
           );
         case "wait":
-          return (
-            mult *
-            (a.record.delivery_sla.typical_hours_max -
-              b.record.delivery_sla.typical_hours_max)
-          );
+          return mult * (a.typicalHoursMax - b.typicalHoursMax);
         case "score":
         default:
-          return mult * (a.score.compositeScore - b.score.compositeScore);
+          return mult * (a.compositeScore - b.compositeScore);
       }
     });
+  }, [deferredFilters, deferredSortDir, deferredSortKey, services]);
 
-    return sorted;
-  }, [filters, services, sortDir, sortKey]);
+  const selectedSet = useMemo(() => new Set(selectedSlugs), [selectedSlugs]);
 
-  const selectedEntries = useMemo(
+  const selectedEntries: CompareTrayItem[] = useMemo(
     () =>
       selectedSlugs
-        .map((slug) => services.find((s) => s.record.slug === slug))
-        .filter((s): s is CompiledServiceEntry => Boolean(s)),
-    [selectedSlugs, services]
+        .map((slug) => bySlug.get(slug))
+        .filter((s): s is LeaderboardServiceItem => Boolean(s))
+        .map((s) => ({ slug: s.slug, name: s.name, grade: s.grade })),
+    [bySlug, selectedSlugs]
+  );
+
+  // Reset pagination key whenever filters or sort order change
+  const filterSignature = useMemo(
+    () =>
+      `${deferredFilters.q}|${deferredFilters.vertical}|${deferredFilters.grades.join(",")}|${deferredFilters.format}|${deferredFilters.speed}|${deferredFilters.allUsOnly}|${deferredFilters.hideConfirmTrap}|${deferredFilters.hasApiOnly}|${deferredFilters.verifiedOnly}|${deferredSortKey}|${deferredSortDir}`,
+    [deferredFilters, deferredSortDir, deferredSortKey]
   );
 
   return (
@@ -474,8 +513,10 @@ export function LeaderboardClient({
         sortKey={sortKey}
         sortDir={sortDir}
         onSort={handleSort}
-        selectedSlugs={selectedSlugs}
+        selectedSet={selectedSet}
+        selectedCount={selectedSlugs.length}
         onToggleCompare={handleToggleCompare}
+        resetKey={filterSignature}
       />
 
       {/* Floating Compare Tray */}

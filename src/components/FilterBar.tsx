@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import type { Grade } from "@/schema/score";
 import type { VerticalMeta, VerticalSlug } from "@/schema/service";
@@ -44,7 +44,7 @@ interface FilterBarProps {
 
 const ALL_GRADES: Grade[] = ["A", "B", "C", "D", "F"];
 
-export function FilterBar({
+export const FilterBar = memo(function FilterBar({
   filters,
   onChange,
   verticals,
@@ -99,6 +99,9 @@ export function FilterBar({
             ref={inputRef}
             id="index-search"
             type="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             value={filters.q}
             onChange={(e) => onChange({ ...filters, q: e.target.value })}
             placeholder="Search service, parent company, or domain..."
@@ -269,7 +272,7 @@ export function FilterBar({
       </div>
     </section>
   );
-}
+});
 
 function ToggleChip({
   active,
