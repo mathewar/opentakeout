@@ -193,6 +193,12 @@ const CURATED_COMPANIES: Record<string, CuratedCompanyOverride> = {
     displayName: "Sony Group Corporation",
     primaryDomain: "sony.com",
   },
+  "Match Group, Inc.": {
+    slug: "match-group",
+    shortName: "Match Group",
+    displayName: "Match Group, Inc.",
+    primaryDomain: "mtch.com",
+  },
 };
 
 export function slugifyCompanyName(parentCompany: string): string {

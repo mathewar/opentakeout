@@ -1,0 +1,115 @@
+{
+  "slug": "grindr",
+  "name": "Grindr",
+  "parent_company": "Grindr Inc.",
+  "primary_domain": "grindr.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://trust.grindr.com/en-US/privacy",
+    "dsar_portal_url": "https://help.grindr.com/hc/en-us/articles/1500005257961-Accessing-your-personal-data"
+  },
+  "request_flow": {
+    "intake_mechanism": "self_service_direct",
+    "navigation_path": [
+      "Grindr App or Grindr Web -> Profile Thumbnail",
+      "Settings -> Security & Privacy",
+      "Download My Data"
+    ],
+    "steps_markdown": [
+      "Sign in on the **Grindr** app or **Grindr Web**, open **Settings -> Security and Privacy**, and select **Download My Data**.",
+      "Alternatively, submit a privacy ticket via `help.grindr.com/hc/en-us/requests/new` (choose *I have a privacy issue*) for closed or banned accounts.",
+      "Download the generated ZIP archive containing profile details, uploaded photos, blocks/favorites, and server-stored account records."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "multi_day_1_to_7d",
+    "typical_hours_min": 24,
+    "typical_hours_max": 168,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "structured_documented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "full",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Info, Photos, Favorites & Server-Stored Messages",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "HTML",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Exports profile attributes, uploaded photos, and server-retained records; historically device-local chat histories or expired ephemeral media may not be retained server-side."
+      },
+      {
+        "category_name": "Subscription Purchases & Account Settings",
+        "status": "included",
+        "file_formats": [
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes subscription status, account creation dates, and privacy preference records."
+      },
+      {
+        "category_name": "Advertising Segments & Inferred Behavioral Profiles",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Third-party ad-partner targeting profiles and internal risk/moderation scores are not included in the self-service ZIP."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Grindr Help Center: Accessing Your Personal Data",
+        "url": "https://help.grindr.com/hc/en-us/articles/1500005257961-Accessing-your-personal-data"
+      },
+      {
+        "title": "Grindr Trust Center: Privacy Policy",
+        "url": "https://trust.grindr.com/en-US/privacy"
+      },
+      {
+        "title": "Grindr Help Center: Download Data via Grindr Web",
+        "url": "https://help.grindr.com/hc/en-us/articles/16252250890771-Grindr-Web"
+      }
+    ]
+  }
+}

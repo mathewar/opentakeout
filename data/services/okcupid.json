@@ -1,0 +1,112 @@
+{
+  "slug": "okcupid",
+  "name": "OkCupid",
+  "parent_company": "Match Group, Inc.",
+  "primary_domain": "okcupid.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780694078491-Privacy-Policy",
+    "dsar_portal_url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780793065371-CCPA-Privacy-Notice-Addendum"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "OkCupid Privacy Policy / CCPA Addendum",
+      "Submit Privacy Access Request",
+      "Identity Verification"
+    ],
+    "steps_markdown": [
+      "Unlike sister Match Group apps Tinder and Hinge, OkCupid does not expose a one-click self-service Download My Data portal in-app.",
+      "Submit an access/portability request via the **OkCupid Support / Privacy Request** form linked in the OkCupid Privacy Policy or email **privacy@okcupid.com**.",
+      "Complete account ownership verification and wait up to 30–45 days for OkCupid to deliver your compiled archive."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Essays, Match Question Answers, Photos & Messages",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "HTML",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes authored profile text, questionnaire responses, uploaded photos, and user-sent conversation messages."
+      },
+      {
+        "category_name": "Account Purchase & Login Technical Metadata",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account and subscription records are provided; granular device and security logs are partial."
+      },
+      {
+        "category_name": "Match Percentage Inferences & Cross-Brand Safety Signals",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "OkCupid's Privacy Policy lists Insights and Inferences among collected categories, but proprietary compatibility/ranking models are excluded from user exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "OkCupid Privacy Policy",
+        "url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780694078491-Privacy-Policy"
+      },
+      {
+        "title": "OkCupid CCPA Privacy Notice Addendum",
+        "url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780793065371-CCPA-Privacy-Notice-Addendum"
+      }
+    ]
+  }
+}

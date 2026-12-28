@@ -1,26 +1,26 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28T17:50:16.895Z",
+  "generatedAt": "2026-12-28T17:56:25.454Z",
   "license": {
     "code": "MIT",
     "data": "CC-BY-4.0"
   },
   "summary": {
-    "totalServices": 206,
-    "verifiedCount": 206,
+    "totalServices": 213,
+    "verifiedCount": 213,
     "pendingDeepAuditCount": 0,
     "medianScore": 68,
     "medianGrade": "C",
-    "meanScore": 66.8,
-    "machineReadablePct": 86,
-    "frictionFlaggedPct": 84,
-    "allUsParityPct": 81,
+    "meanScore": 66.6,
+    "machineReadablePct": 87,
+    "frictionFlaggedPct": 85,
+    "allUsParityPct": 82,
     "directApiCount": 56,
     "gradeDistribution": {
       "A": 55,
-      "B": 39,
-      "C": 45,
-      "D": 45,
+      "B": 41,
+      "C": 47,
+      "D": 48,
       "F": 22
     }
   },
@@ -43,25 +43,6 @@
       "allUsParityPct": 100,
       "topServiceSlug": "dropbox",
       "bottomServiceSlug": "shutterfly"
-    },
-    {
-      "slug": "social-messaging",
-      "count": 20,
-      "meanScore": 78.7,
-      "medianScore": 83,
-      "medianGrade": "B",
-      "gradeDistribution": {
-        "A": 9,
-        "B": 5,
-        "C": 5,
-        "D": 1,
-        "F": 0
-      },
-      "machineReadablePct": 95,
-      "frictionFlagPct": 60,
-      "allUsParityPct": 100,
-      "topServiceSlug": "bluesky",
-      "bottomServiceSlug": "quora"
     },
     {
       "slug": "ai-productivity",
@@ -100,6 +81,25 @@
       "allUsParityPct": 100,
       "topServiceSlug": "apple-health",
       "bottomServiceSlug": "noom"
+    },
+    {
+      "slug": "social-messaging",
+      "count": 27,
+      "meanScore": 73.9,
+      "medianScore": 76,
+      "medianGrade": "B",
+      "gradeDistribution": {
+        "A": 9,
+        "B": 7,
+        "C": 7,
+        "D": 4,
+        "F": 0
+      },
+      "machineReadablePct": 96,
+      "frictionFlagPct": 70,
+      "allUsParityPct": 100,
+      "topServiceSlug": "bluesky",
+      "bottomServiceSlug": "quora"
     },
     {
       "slug": "gaming",
@@ -495,7 +495,7 @@
       },
       "overallRank": 1,
       "verticalRank": 1,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -2823,7 +2823,7 @@
       },
       "overallRank": 9,
       "verticalRank": 2,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -5228,7 +5228,7 @@
       },
       "overallRank": 17,
       "verticalRank": 3,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -10129,7 +10129,7 @@
       },
       "overallRank": 33,
       "verticalRank": 4,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -12318,7 +12318,7 @@
       },
       "overallRank": 40,
       "verticalRank": 5,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -12626,7 +12626,7 @@
       },
       "overallRank": 41,
       "verticalRank": 6,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -12943,7 +12943,7 @@
       },
       "overallRank": 42,
       "verticalRank": 7,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -15768,7 +15768,7 @@
       },
       "overallRank": 51,
       "verticalRank": 8,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -16088,7 +16088,7 @@
       },
       "overallRank": 52,
       "verticalRank": 9,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -17350,7 +17350,7 @@
       },
       "overallRank": 56,
       "verticalRank": 10,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -19579,7 +19579,7 @@
       },
       "overallRank": 63,
       "verticalRank": 11,
-      "verticalTotal": 20
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -24797,7 +24797,343 @@
       },
       "overallRank": 79,
       "verticalRank": 12,
-      "verticalTotal": 20
+      "verticalTotal": 27
+    },
+    {
+      "record": {
+        "slug": "hinge",
+        "name": "Hinge",
+        "parent_company": "Match Group, Inc.",
+        "primary_domain": "hinge.co",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://hinge.co/privacy",
+          "dsar_portal_url": "https://help.hinge.co/hc/en-us/articles/360011235813-How-do-I-request-a-copy-of-my-personal-data"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Hinge App -> Profile Icon",
+            "Settings -> Account",
+            "Download My Data"
+          ],
+          "steps_markdown": [
+            "Open the **Hinge** app, tap your **Photo Icon**, go to **Settings -> Account**, and tap **Download My Data** (also available in-app to banned accounts).",
+            "Select your country and confirm the request; closed accounts can still request data via Hinge's **Privacy Request** support form.",
+            "Download the resulting ZIP archive once notified (typically 24–72 hours) containing JSON files of matches, likes, prompts, chat messages, and uploaded media."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 24,
+          "typical_hours_max": 72,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Prompts, Photos, Matches, Likes & Chat Messages",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Exports structured JSON files covering profile details, prompts, outgoing likes/comments, match timestamps, and sent messages alongside uploaded photos."
+            },
+            {
+              "category_name": "Subscription Purchases & Boost Transactions",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes subscription tiers and transaction metadata held by Hinge."
+            },
+            {
+              "category_name": "Most Compatible Algorithmic Ranking & Cross-Brand Safety Flags",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "Proprietary compatibility/ranking models and Match Group cross-brand trust/safety scores are excluded from the consumer download."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": false
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Hinge Help Center: How do I request a copy of my personal data?",
+              "url": "https://help.hinge.co/hc/en-us/articles/360011235813-How-do-I-request-a-copy-of-my-personal-data"
+            },
+            {
+              "title": "Hinge Privacy Policy",
+              "url": "https://hinge.co/privacy"
+            },
+            {
+              "title": "Hinge CCPA Notice for California Consumers",
+              "url": "https://hinge.co/ccpa"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 76,
+        "compositeScore": 76,
+        "grade": "B",
+        "crTier": 4,
+        "gradeLabel": "Good / Usable",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 18,
+            "maxPoints": 25,
+            "normalized": 72,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 17,
+            "maxPoints": 25,
+            "normalized": 68,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 8,
+            "maxPoints": 10,
+            "normalized": 80,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 0,
+                "max": 2,
+                "detail": "Excludes subsidiary sub-brands or enforces undisclosed retention cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 81,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 80,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 79,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 79,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "governance",
+            "action": "Unify subsidiary sub-brand data into the main account export without hidden cutoffs",
+            "pointGain": 2,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          }
+        ],
+        "pathToAGap": 9
+      },
+      "overallRank": 80,
+      "verticalRank": 13,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -25130,9 +25466,9 @@
         ],
         "pathToAGap": 9
       },
-      "overallRank": 80,
-      "verticalRank": 13,
-      "verticalTotal": 20
+      "overallRank": 81,
+      "verticalRank": 14,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -25463,9 +25799,347 @@
         ],
         "pathToAGap": 10
       },
-      "overallRank": 81,
+      "overallRank": 82,
       "verticalRank": 3,
       "verticalTotal": 20
+    },
+    {
+      "record": {
+        "slug": "grindr",
+        "name": "Grindr",
+        "parent_company": "Grindr Inc.",
+        "primary_domain": "grindr.com",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://trust.grindr.com/en-US/privacy",
+          "dsar_portal_url": "https://help.grindr.com/hc/en-us/articles/1500005257961-Accessing-your-personal-data"
+        },
+        "request_flow": {
+          "intake_mechanism": "self_service_direct",
+          "navigation_path": [
+            "Grindr App or Grindr Web -> Profile Thumbnail",
+            "Settings -> Security & Privacy",
+            "Download My Data"
+          ],
+          "steps_markdown": [
+            "Sign in on the **Grindr** app or **Grindr Web**, open **Settings -> Security and Privacy**, and select **Download My Data**.",
+            "Alternatively, submit a privacy ticket via `help.grindr.com/hc/en-us/requests/new` (choose *I have a privacy issue*) for closed or banned accounts.",
+            "Download the generated ZIP archive containing profile details, uploaded photos, blocks/favorites, and server-stored account records."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "multi_day_1_to_7d",
+          "typical_hours_min": 24,
+          "typical_hours_max": 168,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "structured_documented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "HTML",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "partial",
+          "layer_b_transactional_history": "full",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Info, Photos, Favorites & Server-Stored Messages",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "HTML",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Exports profile attributes, uploaded photos, and server-retained records; historically device-local chat histories or expired ephemeral media may not be retained server-side."
+            },
+            {
+              "category_name": "Subscription Purchases & Account Settings",
+              "status": "included",
+              "file_formats": [
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes subscription status, account creation dates, and privacy preference records."
+            },
+            {
+              "category_name": "Advertising Segments & Inferred Behavioral Profiles",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "Third-party ad-partner targeting profiles and internal risk/moderation scores are not included in the self-service ZIP."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Grindr Help Center: Accessing Your Personal Data",
+              "url": "https://help.grindr.com/hc/en-us/articles/1500005257961-Accessing-your-personal-data"
+            },
+            {
+              "title": "Grindr Trust Center: Privacy Policy",
+              "url": "https://trust.grindr.com/en-US/privacy"
+            },
+            {
+              "title": "Grindr Help Center: Download Data via Grindr Web",
+              "url": "https://help.grindr.com/hc/en-us/articles/16252250890771-Grindr-Web"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 75,
+        "compositeScore": 75,
+        "grade": "B",
+        "crTier": 4,
+        "gradeLabel": "Good / Usable",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 18,
+            "maxPoints": 25,
+            "normalized": 72,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 18,
+                "max": 18,
+                "detail": "Documented machine-readable structured format (JSON, CSV, SQLite, or open domain standard)"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 14,
+            "maxPoints": 25,
+            "normalized": 56,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 4,
+                "max": 7,
+                "detail": "Partial content export, downsampled media, or metadata-only"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 8,
+                "max": 8,
+                "detail": "Full lifetime transaction, order, playback, or activity logs"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 20,
+            "maxPoints": 20,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 12,
+                "max": 12,
+                "detail": "Authenticated self-service portal with direct deep link (<= 3 clicks after sign-in)"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 13,
+            "maxPoints": 20,
+            "normalized": 65,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 9,
+                "max": 16,
+                "detail": "Multi-day queue processing (1 – 7 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 80,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 4,
+            "projectedScore": 79,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Include complete original-fidelity user profile, posts, and uploaded files",
+            "pointGain": 3,
+            "projectedScore": 78,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 77,
+            "newGradeIfApplied": "B"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 77,
+            "newGradeIfApplied": "B"
+          }
+        ],
+        "pathToAGap": 10
+      },
+      "overallRank": 83,
+      "verticalRank": 15,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -25792,7 +26466,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 82,
+      "overallRank": 84,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -26119,7 +26793,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 83,
+      "overallRank": 85,
       "verticalRank": 6,
       "verticalTotal": 25
     },
@@ -26451,7 +27125,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 84,
+      "overallRank": 86,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -26777,7 +27451,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 85,
+      "overallRank": 87,
       "verticalRank": 7,
       "verticalTotal": 25
     },
@@ -27106,7 +27780,7 @@
         ],
         "pathToAGap": 11
       },
-      "overallRank": 86,
+      "overallRank": 88,
       "verticalRank": 8,
       "verticalTotal": 25
     },
@@ -27450,7 +28124,7 @@
         ],
         "pathToAGap": 12
       },
-      "overallRank": 87,
+      "overallRank": 89,
       "verticalRank": 5,
       "verticalTotal": 25
     },
@@ -27786,9 +28460,9 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 88,
-      "verticalRank": 14,
-      "verticalTotal": 20
+      "overallRank": 90,
+      "verticalRank": 16,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -28120,7 +28794,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 89,
+      "overallRank": 91,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -28454,7 +29128,7 @@
         ],
         "pathToAGap": 13
       },
-      "overallRank": 90,
+      "overallRank": 92,
       "verticalRank": 18,
       "verticalTotal": 21
     },
@@ -28796,7 +29470,7 @@
         ],
         "pathToAGap": 14
       },
-      "overallRank": 91,
+      "overallRank": 93,
       "verticalRank": 19,
       "verticalTotal": 21
     },
@@ -29137,7 +29811,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 92,
+      "overallRank": 94,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -29480,7 +30154,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 93,
+      "overallRank": 95,
       "verticalRank": 6,
       "verticalTotal": 25
     },
@@ -29813,7 +30487,7 @@
         ],
         "pathToAGap": 15
       },
-      "overallRank": 94,
+      "overallRank": 96,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -30155,7 +30829,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 95,
+      "overallRank": 97,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -30496,7 +31170,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 96,
+      "overallRank": 98,
       "verticalRank": 6,
       "verticalTotal": 15
     },
@@ -30837,7 +31511,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 97,
+      "overallRank": 99,
       "verticalRank": 7,
       "verticalTotal": 25
     },
@@ -31167,9 +31841,9 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 98,
-      "verticalRank": 15,
-      "verticalTotal": 20
+      "overallRank": 100,
+      "verticalRank": 17,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -31504,7 +32178,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 99,
+      "overallRank": 101,
       "verticalRank": 7,
       "verticalTotal": 15
     },
@@ -31842,7 +32516,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 100,
+      "overallRank": 102,
       "verticalRank": 4,
       "verticalTotal": 20
     },
@@ -32177,7 +32851,7 @@
         ],
         "pathToAGap": 16
       },
-      "overallRank": 101,
+      "overallRank": 103,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -32509,7 +33183,7 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 102,
+      "overallRank": 104,
       "verticalRank": 9,
       "verticalTotal": 25
     },
@@ -32851,9 +33525,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 103,
-      "verticalRank": 16,
-      "verticalTotal": 20
+      "overallRank": 105,
+      "verticalRank": 18,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -33189,9 +33863,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 104,
-      "verticalRank": 17,
-      "verticalTotal": 20
+      "overallRank": 106,
+      "verticalRank": 19,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -33527,9 +34201,9 @@
         ],
         "pathToAGap": 17
       },
-      "overallRank": 105,
-      "verticalRank": 18,
-      "verticalTotal": 20
+      "overallRank": 107,
+      "verticalRank": 20,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -33863,7 +34537,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 106,
+      "overallRank": 108,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -34202,7 +34876,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 107,
+      "overallRank": 109,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -34541,7 +35215,7 @@
         ],
         "pathToAGap": 19
       },
-      "overallRank": 108,
+      "overallRank": 110,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -34869,7 +35543,7 @@
         ],
         "pathToAGap": 20
       },
-      "overallRank": 109,
+      "overallRank": 111,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -35207,7 +35881,7 @@
         ],
         "pathToAGap": 21
       },
-      "overallRank": 110,
+      "overallRank": 112,
       "verticalRank": 8,
       "verticalTotal": 15
     },
@@ -35544,7 +36218,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 111,
+      "overallRank": 113,
       "verticalRank": 5,
       "verticalTotal": 20
     },
@@ -35890,7 +36564,7 @@
         ],
         "pathToAGap": 22
       },
-      "overallRank": 112,
+      "overallRank": 114,
       "verticalRank": 9,
       "verticalTotal": 15
     },
@@ -36239,7 +36913,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 113,
+      "overallRank": 115,
       "verticalRank": 10,
       "verticalTotal": 25
     },
@@ -36592,7 +37266,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 114,
+      "overallRank": 116,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -36938,7 +37612,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 115,
+      "overallRank": 117,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -37284,7 +37958,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 116,
+      "overallRank": 118,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -37634,7 +38308,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 117,
+      "overallRank": 119,
       "verticalRank": 10,
       "verticalTotal": 15
     },
@@ -37988,7 +38662,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 118,
+      "overallRank": 120,
       "verticalRank": 6,
       "verticalTotal": 20
     },
@@ -38339,7 +39013,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 119,
+      "overallRank": 121,
       "verticalRank": 8,
       "verticalTotal": 25
     },
@@ -38684,7 +39358,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 120,
+      "overallRank": 122,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -39031,7 +39705,7 @@
         ],
         "pathToAGap": 24
       },
-      "overallRank": 121,
+      "overallRank": 123,
       "verticalRank": 7,
       "verticalTotal": 20
     },
@@ -39374,7 +40048,7 @@
         ],
         "pathToAGap": 25
       },
-      "overallRank": 122,
+      "overallRank": 124,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -39715,7 +40389,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 123,
+      "overallRank": 125,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -40071,7 +40745,7 @@
         ],
         "pathToAGap": 26
       },
-      "overallRank": 124,
+      "overallRank": 126,
       "verticalRank": 11,
       "verticalTotal": 25
     },
@@ -40427,7 +41101,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 125,
+      "overallRank": 127,
       "verticalRank": 20,
       "verticalTotal": 21
     },
@@ -40776,7 +41450,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 126,
+      "overallRank": 128,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -41120,7 +41794,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 127,
+      "overallRank": 129,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -41465,7 +42139,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 128,
+      "overallRank": 130,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -41813,7 +42487,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 129,
+      "overallRank": 131,
       "verticalRank": 9,
       "verticalTotal": 25
     },
@@ -42158,7 +42832,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 130,
+      "overallRank": 132,
       "verticalRank": 10,
       "verticalTotal": 25
     },
@@ -42499,7 +43173,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 131,
+      "overallRank": 133,
       "verticalRank": 11,
       "verticalTotal": 25
     },
@@ -42843,7 +43517,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 132,
+      "overallRank": 134,
       "verticalRank": 12,
       "verticalTotal": 25
     },
@@ -43187,7 +43861,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 133,
+      "overallRank": 135,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -43552,7 +44226,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 134,
+      "overallRank": 136,
       "verticalRank": 8,
       "verticalTotal": 20
     },
@@ -43900,7 +44574,7 @@
         ],
         "pathToAGap": 28
       },
-      "overallRank": 135,
+      "overallRank": 137,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -44248,9 +44922,704 @@
         ],
         "pathToAGap": 29
       },
-      "overallRank": 136,
-      "verticalRank": 19,
-      "verticalTotal": 20
+      "overallRank": 138,
+      "verticalRank": 21,
+      "verticalTotal": 27
+    },
+    {
+      "record": {
+        "slug": "coffee-meets-bagel",
+        "name": "Coffee Meets Bagel",
+        "parent_company": "Coffee Meets Bagel, Inc.",
+        "primary_domain": "coffeemeetsbagel.com",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_200",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://www.coffeemeetsbagel.com/privacy",
+          "dsar_portal_url": "https://www.coffeemeetsbagel.com/privacy"
+        },
+        "request_flow": {
+          "intake_mechanism": "manual_email_or_form",
+          "navigation_path": [
+            "coffeemeetsbagel.com/privacy",
+            "Your Privacy Rights -> Data Access / Portability",
+            "Email privacy@coffeemeetsbagel.com"
+          ],
+          "steps_markdown": [
+            "Coffee Meets Bagel does not provide a self-service one-click export button inside the mobile app.",
+            "Submit an access and data-portability request via email to **privacy@coffeemeetsbagel.com** or CMB Support per `coffeemeetsbagel.com/privacy`.",
+            "Complete account verification and wait up to 30–45 days for an electronic copy of your account and profile records."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "slow_8_to_30d",
+          "typical_hours_min": 168,
+          "typical_hours_max": 720,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "dual_undocumented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "CSV",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "partial",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Information, Prompts, Photos & Chats",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Electronic copy of user-provided profile fields, photos, and retained conversation records."
+            },
+            {
+              "category_name": "Beans Purchases & Subscription History",
+              "status": "partial",
+              "file_formats": [
+                "CSV",
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Core purchase and membership history held directly by CMB (App Store / Play billing receipts remain with Apple/Google)."
+            },
+            {
+              "category_name": "Curated Daily Match Ranking & Biometric Verification Vectors",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "Matching scores and biometric selfie-verification templates are excluded from standard consumer exports."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Coffee Meets Bagel Privacy Policy",
+              "url": "https://www.coffeemeetsbagel.com/privacy"
+            },
+            {
+              "title": "Coffee Meets Bagel Terms of Service",
+              "url": "https://www.coffeemeetsbagel.com/tos"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 56,
+        "compositeScore": 56,
+        "grade": "C",
+        "crTier": 3,
+        "gradeLabel": "Compliant but Friction-Heavy",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 12,
+            "maxPoints": 25,
+            "normalized": 48,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 12,
+                "max": 18,
+                "detail": "Dual HTML + structured JSON/CSV toggle, but schemas are undocumented or inconsistent"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 13,
+            "maxPoints": 25,
+            "normalized": 52,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 4,
+                "max": 8,
+                "detail": "Truncated lookback window (e.g., 12 months or partial activity logs)"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 12,
+            "maxPoints": 20,
+            "normalized": 60,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 4,
+                "max": 12,
+                "detail": "Manual privacy web ticket or email workflow requiring support correspondence"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 9,
+            "maxPoints": 20,
+            "normalized": 45,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 5,
+                "max": 16,
+                "detail": "Slow batch fulfillment (8 – 30 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 8,
+            "projectedScore": 64,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "friction",
+            "action": "Provide a direct authenticated self-service export dashboard (<= 3 clicks after sign-in)",
+            "pointGain": 8,
+            "projectedScore": 64,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Ship documented, consistently structured JSON/CSV schemas for all archive files",
+            "pointGain": 6,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 61,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Remove arbitrary lookback caps and export full lifetime transactional/activity history",
+            "pointGain": 4,
+            "projectedScore": 60,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          }
+        ],
+        "pathToAGap": 29
+      },
+      "overallRank": 139,
+      "verticalRank": 22,
+      "verticalTotal": 27
+    },
+    {
+      "record": {
+        "slug": "feeld",
+        "name": "Feeld",
+        "parent_company": "Feeld Ltd.",
+        "primary_domain": "feeld.co",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_200",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://feeld.co/about/privacy",
+          "dsar_portal_url": "https://feeld.co/about/california-notice-at-collection"
+        },
+        "request_flow": {
+          "intake_mechanism": "manual_email_or_form",
+          "navigation_path": [
+            "feeld.co/about/privacy",
+            "Email privacy@feeld.co or dpo@feeld.co",
+            "Identity Verification"
+          ],
+          "steps_markdown": [
+            "Feeld does not offer a self-service automated Download My Data tool inside the app.",
+            "Send a data access / portability request to **privacy@feeld.co** (or **dpo@feeld.co** / `support@feeld.co`) citing your registered account email.",
+            "Complete account ownership verification and wait up to 30–45 days for manual fulfillment of your personal data export."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "slow_8_to_30d",
+          "typical_hours_min": 168,
+          "typical_hours_max": 720,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "dual_undocumented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "CSV",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "partial",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Bio, Desires/Interests, Photos & Chat History",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes sensitive self-declared profile attributes (orientation/desires), uploaded photos, and active chat logs."
+            },
+            {
+              "category_name": "Majestic Membership & Account Connection Metadata",
+              "status": "partial",
+              "file_formats": [
+                "CSV",
+                "JSON"
+              ],
+              "lookback_limit": null,
+              "notes": "Core membership and paired-partner connection metadata; detailed device telemetry is partial."
+            },
+            {
+              "category_name": "Moderation Risk Scores & Discovery Ranking Inferences",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "Internal trust/safety scoring and feed ranking models are excluded from consumer DSAR exports."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": true
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Feeld Privacy Policy (Updated Dec 2026)",
+              "url": "https://feeld.co/about/privacy"
+            },
+            {
+              "title": "Feeld California Notice at Collection",
+              "url": "https://feeld.co/about/california-notice-at-collection"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 56,
+        "compositeScore": 56,
+        "grade": "C",
+        "crTier": 3,
+        "gradeLabel": "Compliant but Friction-Heavy",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 12,
+            "maxPoints": 25,
+            "normalized": 48,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 12,
+                "max": 18,
+                "detail": "Dual HTML + structured JSON/CSV toggle, but schemas are undocumented or inconsistent"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 13,
+            "maxPoints": 25,
+            "normalized": 52,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 4,
+                "max": 8,
+                "detail": "Truncated lookback window (e.g., 12 months or partial activity logs)"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 12,
+            "maxPoints": 20,
+            "normalized": 60,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 4,
+                "max": 12,
+                "detail": "Manual privacy web ticket or email workflow requiring support correspondence"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 9,
+            "maxPoints": 20,
+            "normalized": 45,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 5,
+                "max": 16,
+                "detail": "Slow batch fulfillment (8 – 30 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 10,
+            "maxPoints": 10,
+            "normalized": 100,
+            "crTier": 5,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 2,
+                "max": 2,
+                "detail": "Covers account ecosystem without silent subsidiary exclusions or undisclosed cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 8,
+            "projectedScore": 64,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "friction",
+            "action": "Provide a direct authenticated self-service export dashboard (<= 3 clicks after sign-in)",
+            "pointGain": 8,
+            "projectedScore": 64,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Ship documented, consistently structured JSON/CSV schemas for all archive files",
+            "pointGain": 6,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 61,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Remove arbitrary lookback caps and export full lifetime transactional/activity history",
+            "pointGain": 4,
+            "projectedScore": 60,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          }
+        ],
+        "pathToAGap": 29
+      },
+      "overallRank": 140,
+      "verticalRank": 23,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -44601,7 +45970,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 137,
+      "overallRank": 141,
       "verticalRank": 12,
       "verticalTotal": 25
     },
@@ -44961,7 +46330,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 138,
+      "overallRank": 142,
       "verticalRank": 13,
       "verticalTotal": 25
     },
@@ -45311,7 +46680,7 @@
         ],
         "pathToAGap": 30
       },
-      "overallRank": 139,
+      "overallRank": 143,
       "verticalRank": 14,
       "verticalTotal": 25
     },
@@ -45664,7 +47033,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 140,
+      "overallRank": 144,
       "verticalRank": 11,
       "verticalTotal": 15
     },
@@ -46017,9 +47386,721 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 141,
+      "overallRank": 145,
       "verticalRank": 15,
       "verticalTotal": 25
+    },
+    {
+      "record": {
+        "slug": "match-com",
+        "name": "Match.com",
+        "parent_company": "Match Group, Inc.",
+        "primary_domain": "match.com",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://www.match.com/masp/privacy",
+          "dsar_portal_url": "https://help.match.com/hc/en-us/requests/new"
+        },
+        "request_flow": {
+          "intake_mechanism": "manual_email_or_form",
+          "navigation_path": [
+            "help.match.com/hc/en-us/requests/new",
+            "Contact Us -> Safety or Privacy Concern",
+            "Request a Copy of Your Data"
+          ],
+          "steps_markdown": [
+            "Open **Match Help Center** (`help.match.com/hc/en-us/requests/new`) and choose **Contact Us -> I have a Safety or Privacy concern** to request a copy of your personal data.",
+            "Verify account ownership with Match Support (there is no self-service Download My Data portal inside Match.com settings).",
+            "Wait up to 30–45 days for Match to compile and deliver your personal data archive."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "slow_8_to_30d",
+          "typical_hours_min": 168,
+          "typical_hours_max": 720,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "dual_undocumented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "HTML",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "partial",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Data, Photos & Sent Messages",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "HTML",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Covers user-provided profile information, photos, and messaging content per Match.com Privacy Policy."
+            },
+            {
+              "category_name": "Membership Billing & Account Activity Metadata",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "HTML"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes subscription records and core account identifiers; granular session logs remain partial."
+            },
+            {
+              "category_name": "Matchmaking Inferences & Cross-Brand Safety Sharing",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "Internal matching algorithms and cross-brand Match Group moderation flags are excluded from user downloads."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": false
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Match Help Center: Requesting Your Data",
+              "url": "https://help.match.com/hc/en-us/articles/38345081720603-Requesting-Your-Data"
+            },
+            {
+              "title": "Match.com Privacy Policy",
+              "url": "https://www.match.com/masp/privacy"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 54,
+        "compositeScore": 54,
+        "grade": "D",
+        "crTier": 2,
+        "gradeLabel": "Hostile / Bare-Minimum Compliance",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 12,
+            "maxPoints": 25,
+            "normalized": 48,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 12,
+                "max": 18,
+                "detail": "Dual HTML + structured JSON/CSV toggle, but schemas are undocumented or inconsistent"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 13,
+            "maxPoints": 25,
+            "normalized": 52,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 4,
+                "max": 8,
+                "detail": "Truncated lookback window (e.g., 12 months or partial activity logs)"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 12,
+            "maxPoints": 20,
+            "normalized": 60,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 4,
+                "max": 12,
+                "detail": "Manual privacy web ticket or email workflow requiring support correspondence"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 9,
+            "maxPoints": 20,
+            "normalized": 45,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 5,
+                "max": 16,
+                "detail": "Slow batch fulfillment (8 – 30 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 8,
+            "maxPoints": 10,
+            "normalized": 80,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 0,
+                "max": 2,
+                "detail": "Excludes subsidiary sub-brands or enforces undisclosed retention cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 8,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "friction",
+            "action": "Provide a direct authenticated self-service export dashboard (<= 3 clicks after sign-in)",
+            "pointGain": 8,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Ship documented, consistently structured JSON/CSV schemas for all archive files",
+            "pointGain": 6,
+            "projectedScore": 60,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Remove arbitrary lookback caps and export full lifetime transactional/activity history",
+            "pointGain": 4,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 57,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 57,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "governance",
+            "action": "Unify subsidiary sub-brand data into the main account export without hidden cutoffs",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          }
+        ],
+        "pathToAGap": 31
+      },
+      "overallRank": 146,
+      "verticalRank": 24,
+      "verticalTotal": 27
+    },
+    {
+      "record": {
+        "slug": "okcupid",
+        "name": "OkCupid",
+        "parent_company": "Match Group, Inc.",
+        "primary_domain": "okcupid.com",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780694078491-Privacy-Policy",
+          "dsar_portal_url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780793065371-CCPA-Privacy-Notice-Addendum"
+        },
+        "request_flow": {
+          "intake_mechanism": "manual_email_or_form",
+          "navigation_path": [
+            "OkCupid Privacy Policy / CCPA Addendum",
+            "Submit Privacy Access Request",
+            "Identity Verification"
+          ],
+          "steps_markdown": [
+            "Unlike sister Match Group apps Tinder and Hinge, OkCupid does not expose a one-click self-service Download My Data portal in-app.",
+            "Submit an access/portability request via the **OkCupid Support / Privacy Request** form linked in the OkCupid Privacy Policy or email **privacy@okcupid.com**.",
+            "Complete account ownership verification and wait up to 30–45 days for OkCupid to deliver your compiled archive."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "slow_8_to_30d",
+          "typical_hours_min": 168,
+          "typical_hours_max": 720,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "dual_undocumented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "HTML",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "full",
+          "layer_b_transactional_history": "partial",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Essays, Match Question Answers, Photos & Messages",
+              "status": "included",
+              "file_formats": [
+                "JSON",
+                "HTML",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "Includes authored profile text, questionnaire responses, uploaded photos, and user-sent conversation messages."
+            },
+            {
+              "category_name": "Account Purchase & Login Technical Metadata",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "HTML"
+              ],
+              "lookback_limit": null,
+              "notes": "Core account and subscription records are provided; granular device and security logs are partial."
+            },
+            {
+              "category_name": "Match Percentage Inferences & Cross-Brand Safety Signals",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "OkCupid's Privacy Policy lists Insights and Inferences among collected categories, but proprietary compatibility/ranking models are excluded from user exports."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": false
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "OkCupid Privacy Policy",
+              "url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780694078491-Privacy-Policy"
+            },
+            {
+              "title": "OkCupid CCPA Privacy Notice Addendum",
+              "url": "https://okcupid-app.zendesk.com/hc/en-us/articles/22780793065371-CCPA-Privacy-Notice-Addendum"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 54,
+        "compositeScore": 54,
+        "grade": "D",
+        "crTier": 2,
+        "gradeLabel": "Hostile / Bare-Minimum Compliance",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 12,
+            "maxPoints": 25,
+            "normalized": 48,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 12,
+                "max": 18,
+                "detail": "Dual HTML + structured JSON/CSV toggle, but schemas are undocumented or inconsistent"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 13,
+            "maxPoints": 25,
+            "normalized": 52,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 7,
+                "max": 7,
+                "detail": "Complete profile, authored content, and original-fidelity uploads"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 4,
+                "max": 8,
+                "detail": "Truncated lookback window (e.g., 12 months or partial activity logs)"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 12,
+            "maxPoints": 20,
+            "normalized": 60,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 4,
+                "max": 12,
+                "detail": "Manual privacy web ticket or email workflow requiring support correspondence"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 9,
+            "maxPoints": 20,
+            "normalized": 45,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 5,
+                "max": 16,
+                "detail": "Slow batch fulfillment (8 – 30 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 8,
+            "maxPoints": 10,
+            "normalized": 80,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 0,
+                "max": 2,
+                "detail": "Excludes subsidiary sub-brands or enforces undisclosed retention cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 8,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "friction",
+            "action": "Provide a direct authenticated self-service export dashboard (<= 3 clicks after sign-in)",
+            "pointGain": 8,
+            "projectedScore": 62,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Ship documented, consistently structured JSON/CSV schemas for all archive files",
+            "pointGain": 6,
+            "projectedScore": 60,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Remove arbitrary lookback caps and export full lifetime transactional/activity history",
+            "pointGain": 4,
+            "projectedScore": 58,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 57,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 57,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "governance",
+            "action": "Unify subsidiary sub-brand data into the main account export without hidden cutoffs",
+            "pointGain": 2,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          }
+        ],
+        "pathToAGap": 31
+      },
+      "overallRank": 147,
+      "verticalRank": 25,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -46370,7 +48451,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 142,
+      "overallRank": 148,
       "verticalRank": 16,
       "verticalTotal": 25
     },
@@ -46723,7 +48804,7 @@
         ],
         "pathToAGap": 31
       },
-      "overallRank": 143,
+      "overallRank": 149,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -47077,7 +49158,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 144,
+      "overallRank": 150,
       "verticalRank": 17,
       "verticalTotal": 25
     },
@@ -47431,7 +49512,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 145,
+      "overallRank": 151,
       "verticalRank": 18,
       "verticalTotal": 25
     },
@@ -47784,7 +49865,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 146,
+      "overallRank": 152,
       "verticalRank": 9,
       "verticalTotal": 20
     },
@@ -48137,7 +50218,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 147,
+      "overallRank": 153,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -48492,7 +50573,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 148,
+      "overallRank": 154,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -48844,7 +50925,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 149,
+      "overallRank": 155,
       "verticalRank": 12,
       "verticalTotal": 15
     },
@@ -49195,7 +51276,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 150,
+      "overallRank": 156,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -49548,7 +51629,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 151,
+      "overallRank": 157,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -49901,7 +51982,7 @@
         ],
         "pathToAGap": 32
       },
-      "overallRank": 152,
+      "overallRank": 158,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -50253,7 +52334,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 153,
+      "overallRank": 159,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -50607,7 +52688,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 154,
+      "overallRank": 160,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -50968,7 +53049,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 155,
+      "overallRank": 161,
       "verticalRank": 13,
       "verticalTotal": 25
     },
@@ -51325,7 +53406,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 156,
+      "overallRank": 162,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -51678,7 +53759,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 157,
+      "overallRank": 163,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -52026,7 +54107,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 158,
+      "overallRank": 164,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -52388,9 +54469,376 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 159,
+      "overallRank": 165,
       "verticalRank": 13,
       "verticalTotal": 15
+    },
+    {
+      "record": {
+        "slug": "plenty-of-fish",
+        "name": "Plenty of Fish (POF)",
+        "parent_company": "Match Group, Inc.",
+        "primary_domain": "pof.com",
+        "vertical": "social-messaging",
+        "us_rank_tier": "top_100",
+        "ccpa_scope": {
+          "in_scope": true,
+          "qualifying_basis": [
+            "revenue_threshold",
+            "consumer_count_100k"
+          ],
+          "privacy_policy_url": "https://policies.pof.com/privacypolicy/",
+          "dsar_portal_url": "https://help.pof.com/hc/en-us/articles/41808176508443-Your-privacy-rights"
+        },
+        "request_flow": {
+          "intake_mechanism": "manual_email_or_form",
+          "navigation_path": [
+            "help.pof.com -> Your Privacy Rights",
+            "Contact Support Team",
+            "Account Data Access Request"
+          ],
+          "steps_markdown": [
+            "Visit **Plenty of Fish Help Center** (`Your privacy rights`) and submit a manual support ticket requesting a copy of your personal account data.",
+            "Verify your account identity through POF Support (there is no self-service Download My Data button inside POF settings).",
+            "Wait up to 30–45 days for fulfillment; note POF states that messages sent to you by other members are generally not included without legal process."
+          ],
+          "verification_method": "session_and_2fa",
+          "requires_secondary_email_confirmation": false,
+          "confirmation_window_hours": null,
+          "supports_selective_categories": false
+        },
+        "delivery_sla": {
+          "typical_speed_bucket": "slow_8_to_30d",
+          "typical_hours_min": 168,
+          "typical_hours_max": 720,
+          "statutory_max_days_claimed": 45,
+          "download_link_expiry_hours": null
+        },
+        "export_format": {
+          "primary_tier": "dual_undocumented",
+          "container_format": "ZIP",
+          "file_formats": [
+            "JSON",
+            "HTML",
+            "MEDIA_ORIGINAL"
+          ],
+          "has_data_dictionary_readme": false,
+          "has_direct_portability_api": false,
+          "portability_api_docs_url": null
+        },
+        "completeness": {
+          "layer_a_provided_content": "partial",
+          "layer_b_transactional_history": "partial",
+          "layer_c_metadata_graph": "partial",
+          "layer_d_inferred_and_ai": "excluded",
+          "datasets": [
+            {
+              "category_name": "Profile Details, Photos & User-Sent Messages",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "HTML",
+                "MEDIA_ORIGINAL"
+              ],
+              "lookback_limit": null,
+              "notes": "POF Help Center documents that incoming messages from other users and blocked-user records are excluded from standard consumer data exports."
+            },
+            {
+              "category_name": "Subscription & Account Metadata",
+              "status": "partial",
+              "file_formats": [
+                "JSON",
+                "HTML"
+              ],
+              "lookback_limit": null,
+              "notes": "Core account and membership records are provided via manual Support fulfillment."
+            },
+            {
+              "category_name": "Automated Profiling, Match Recommendations & Cross-Brand Discovery",
+              "status": "excluded",
+              "file_formats": [],
+              "lookback_limit": null,
+              "notes": "POF discloses automated profiling and Match Group Expanded Discovery sharing, but ranking models are omitted from downloads."
+            }
+          ]
+        },
+        "governance": {
+          "geographic_parity": "all_us_users",
+          "clear_category_disclosure": true,
+          "covers_all_sub_brands": false
+        },
+        "friction_flags": [
+          "NO_SELECTIVE_EXPORT",
+          "OMITS_INFERRED_DATA"
+        ],
+        "audit_metadata": {
+          "verification_level": "policy_and_docs_verified",
+          "last_verified_date": "2026-12-28",
+          "sources": [
+            {
+              "title": "Plenty of Fish Privacy Policy",
+              "url": "https://policies.pof.com/privacypolicy/"
+            },
+            {
+              "title": "Plenty of Fish Help Center: Your Privacy Rights",
+              "url": "https://help.pof.com/hc/en-us/articles/41808176508443-Your-privacy-rights"
+            },
+            {
+              "title": "Plenty of Fish Help Center: Reporting Guide & Data Copies",
+              "url": "https://help.pof.com/hc/en-us/articles/41687724385691-Reporting-guide"
+            }
+          ]
+        }
+      },
+      "score": {
+        "rawCompositeScore": 51,
+        "compositeScore": 51,
+        "grade": "D",
+        "crTier": 2,
+        "gradeLabel": "Hostile / Bare-Minimum Compliance",
+        "appliedCaps": [],
+        "dimensions": {
+          "format": {
+            "id": "format",
+            "label": "Format & Machine Readability",
+            "shortLabel": "Format",
+            "weightPercent": 25,
+            "points": 12,
+            "maxPoints": 25,
+            "normalized": 48,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Primary Export Format",
+                "earned": 12,
+                "max": 18,
+                "detail": "Dual HTML + structured JSON/CSV toggle, but schemas are undocumented or inconsistent"
+              },
+              {
+                "criterion": "Schema README / Data Dictionary",
+                "earned": 0,
+                "max": 2,
+                "detail": "No machine schema documentation or README bundled with archive"
+              },
+              {
+                "criterion": "Granular / Selective Export",
+                "earned": 0,
+                "max": 2,
+                "detail": "Monolithic all-or-nothing archive export only"
+              },
+              {
+                "criterion": "Direct Portability API / Live Transfer",
+                "earned": 0,
+                "max": 3,
+                "detail": "No direct user-authorized portability API or service-to-service transfer"
+              }
+            ]
+          },
+          "completeness": {
+            "id": "completeness",
+            "label": "Data Completeness & Scope",
+            "shortLabel": "Completeness",
+            "weightPercent": 25,
+            "points": 10,
+            "maxPoints": 25,
+            "normalized": 40,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Layer A — User-Provided Content & Profile",
+                "earned": 4,
+                "max": 7,
+                "detail": "Partial content export, downsampled media, or metadata-only"
+              },
+              {
+                "criterion": "Layer B — Transactional & Behavioral History",
+                "earned": 4,
+                "max": 8,
+                "detail": "Truncated lookback window (e.g., 12 months or partial activity logs)"
+              },
+              {
+                "criterion": "Layer C — Account Graph & Operational Metadata",
+                "earned": 2,
+                "max": 5,
+                "detail": "Partial connection or session metadata exported"
+              },
+              {
+                "criterion": "Layer D — Inferred Profile, Preferences & AI Memory",
+                "earned": 0,
+                "max": 5,
+                "detail": "Algorithmic inferences, ad profiles, or AI memories withheld"
+              }
+            ]
+          },
+          "friction": {
+            "id": "friction",
+            "label": "Request Friction & Access UX",
+            "shortLabel": "UX Friction",
+            "weightPercent": 20,
+            "points": 12,
+            "maxPoints": 20,
+            "normalized": 60,
+            "crTier": 3,
+            "breakdown": [
+              {
+                "criterion": "Intake Mechanism",
+                "earned": 4,
+                "max": 12,
+                "detail": "Manual privacy web ticket or email workflow requiring support correspondence"
+              },
+              {
+                "criterion": "Verification Proportionality",
+                "earned": 5,
+                "max": 5,
+                "detail": "Standard authenticated session + password or 2FA re-prompt"
+              },
+              {
+                "criterion": "Zero Confirmation-Trap Bonus",
+                "earned": 3,
+                "max": 3,
+                "detail": "Export begins processing immediately upon submission"
+              }
+            ]
+          },
+          "speed": {
+            "id": "speed",
+            "label": "Turnaround Speed & Window",
+            "shortLabel": "Speed",
+            "weightPercent": 20,
+            "points": 9,
+            "maxPoints": 20,
+            "normalized": 45,
+            "crTier": 2,
+            "breakdown": [
+              {
+                "criterion": "Typical Delivery Time",
+                "earned": 5,
+                "max": 16,
+                "detail": "Slow batch fulfillment (8 – 30 days)"
+              },
+              {
+                "criterion": "Download Link Availability Window",
+                "earned": 4,
+                "max": 4,
+                "detail": "Persistent dashboard download with no aggressive expiry window"
+              }
+            ]
+          },
+          "governance": {
+            "id": "governance",
+            "label": "CCPA Parity & Governance",
+            "shortLabel": "Parity",
+            "weightPercent": 10,
+            "points": 8,
+            "maxPoints": 10,
+            "normalized": 80,
+            "crTier": 4,
+            "breakdown": [
+              {
+                "criterion": "Geographic Parity",
+                "earned": 6,
+                "max": 6,
+                "detail": "Self-service export available equally to all US users regardless of state"
+              },
+              {
+                "criterion": "Clear Category Disclosure",
+                "earned": 2,
+                "max": 2,
+                "detail": "Privacy center clearly enumerates exported categories and statutory rights"
+              },
+              {
+                "criterion": "Sub-Brand & Ecosystem Coverage",
+                "earned": 0,
+                "max": 2,
+                "detail": "Excludes subsidiary sub-brands or enforces undisclosed retention cutoffs"
+              }
+            ]
+          }
+        },
+        "remediationActions": [
+          {
+            "dimension": "speed",
+            "action": "Automate export queue to deliver archives within 24 hours",
+            "pointGain": 8,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "friction",
+            "action": "Provide a direct authenticated self-service export dashboard (<= 3 clicks after sign-in)",
+            "pointGain": 8,
+            "projectedScore": 59,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "format",
+            "action": "Ship documented, consistently structured JSON/CSV schemas for all archive files",
+            "pointGain": 6,
+            "projectedScore": 57,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export inferred preferences, ad segments, and saved AI memories as structured JSON",
+            "pointGain": 5,
+            "projectedScore": 56,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Remove arbitrary lookback caps and export full lifetime transactional/activity history",
+            "pointGain": 4,
+            "projectedScore": 55,
+            "newGradeIfApplied": "C"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Export full account connection graph, device history, and operational timestamps",
+            "pointGain": 3,
+            "projectedScore": 54,
+            "newGradeIfApplied": "D"
+          },
+          {
+            "dimension": "format",
+            "action": "Expose an OAuth Data Portability API or DTI-aligned direct transfer connector",
+            "pointGain": 3,
+            "projectedScore": 54,
+            "newGradeIfApplied": "D"
+          },
+          {
+            "dimension": "completeness",
+            "action": "Include complete original-fidelity user profile, posts, and uploaded files",
+            "pointGain": 3,
+            "projectedScore": 54,
+            "newGradeIfApplied": "D"
+          },
+          {
+            "dimension": "format",
+            "action": "Add granular category or date-range selection to avoid monolithic archive downloads",
+            "pointGain": 2,
+            "projectedScore": 53,
+            "newGradeIfApplied": "D"
+          },
+          {
+            "dimension": "format",
+            "action": "Bundle a README / data dictionary documenting archive files and column schemas",
+            "pointGain": 2,
+            "projectedScore": 53,
+            "newGradeIfApplied": "D"
+          },
+          {
+            "dimension": "governance",
+            "action": "Unify subsidiary sub-brand data into the main account export without hidden cutoffs",
+            "pointGain": 2,
+            "projectedScore": 53,
+            "newGradeIfApplied": "D"
+          }
+        ],
+        "pathToAGap": 34
+      },
+      "overallRank": 166,
+      "verticalRank": 26,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -52749,7 +55197,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 160,
+      "overallRank": 167,
       "verticalRank": 14,
       "verticalTotal": 15
     },
@@ -53109,7 +55557,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 161,
+      "overallRank": 168,
       "verticalRank": 10,
       "verticalTotal": 20
     },
@@ -53460,7 +55908,7 @@
         ],
         "pathToAGap": 34
       },
-      "overallRank": 162,
+      "overallRank": 169,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -53829,7 +56277,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 163,
+      "overallRank": 170,
       "verticalRank": 14,
       "verticalTotal": 25
     },
@@ -54191,7 +56639,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 164,
+      "overallRank": 171,
       "verticalRank": 19,
       "verticalTotal": 25
     },
@@ -54553,7 +57001,7 @@
         ],
         "pathToAGap": 35
       },
-      "overallRank": 165,
+      "overallRank": 172,
       "verticalRank": 20,
       "verticalTotal": 25
     },
@@ -54913,7 +57361,7 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 166,
+      "overallRank": 173,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -55276,7 +57724,7 @@
         ],
         "pathToAGap": 36
       },
-      "overallRank": 167,
+      "overallRank": 174,
       "verticalRank": 21,
       "verticalTotal": 21
     },
@@ -55634,7 +58082,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 168,
+      "overallRank": 175,
       "verticalRank": 11,
       "verticalTotal": 20
     },
@@ -56002,7 +58450,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 169,
+      "overallRank": 176,
       "verticalRank": 12,
       "verticalTotal": 20
     },
@@ -56370,7 +58818,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 170,
+      "overallRank": 177,
       "verticalRank": 13,
       "verticalTotal": 20
     },
@@ -56729,7 +59177,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 171,
+      "overallRank": 178,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -57086,7 +59534,7 @@
         ],
         "pathToAGap": 38
       },
-      "overallRank": 172,
+      "overallRank": 179,
       "verticalRank": 14,
       "verticalTotal": 20
     },
@@ -57456,7 +59904,7 @@
         ],
         "pathToAGap": 39
       },
-      "overallRank": 173,
+      "overallRank": 180,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -57820,7 +60268,7 @@
         ],
         "pathToAGap": 40
       },
-      "overallRank": 174,
+      "overallRank": 181,
       "verticalRank": 15,
       "verticalTotal": 20
     },
@@ -58178,7 +60626,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 175,
+      "overallRank": 182,
       "verticalRank": 21,
       "verticalTotal": 25
     },
@@ -58548,7 +60996,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 176,
+      "overallRank": 183,
       "verticalRank": 16,
       "verticalTotal": 20
     },
@@ -58917,7 +61365,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 177,
+      "overallRank": 184,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -59275,7 +61723,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 178,
+      "overallRank": 185,
       "verticalRank": 22,
       "verticalTotal": 25
     },
@@ -59644,7 +62092,7 @@
         ],
         "pathToAGap": 41
       },
-      "overallRank": 179,
+      "overallRank": 186,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -59999,9 +62447,9 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 180,
-      "verticalRank": 20,
-      "verticalTotal": 20
+      "overallRank": 187,
+      "verticalRank": 27,
+      "verticalTotal": 27
     },
     {
       "record": {
@@ -60369,7 +62817,7 @@
         ],
         "pathToAGap": 42
       },
-      "overallRank": 181,
+      "overallRank": 188,
       "verticalRank": 15,
       "verticalTotal": 25
     },
@@ -60744,7 +63192,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 182,
+      "overallRank": 189,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -61123,7 +63571,7 @@
         ],
         "pathToAGap": 43
       },
-      "overallRank": 183,
+      "overallRank": 190,
       "verticalRank": 23,
       "verticalTotal": 25
     },
@@ -61499,7 +63947,7 @@
         ],
         "pathToAGap": 45
       },
-      "overallRank": 184,
+      "overallRank": 191,
       "verticalRank": 16,
       "verticalTotal": 25
     },
@@ -61875,7 +64323,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 185,
+      "overallRank": 192,
       "verticalRank": 17,
       "verticalTotal": 25
     },
@@ -62252,7 +64700,7 @@
         ],
         "pathToAGap": 46
       },
-      "overallRank": 186,
+      "overallRank": 193,
       "verticalRank": 18,
       "verticalTotal": 25
     },
@@ -62626,7 +65074,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 187,
+      "overallRank": 194,
       "verticalRank": 17,
       "verticalTotal": 20
     },
@@ -62984,7 +65432,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 188,
+      "overallRank": 195,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -63362,7 +65810,7 @@
         ],
         "pathToAGap": 47
       },
-      "overallRank": 189,
+      "overallRank": 196,
       "verticalRank": 19,
       "verticalTotal": 25
     },
@@ -63748,7 +66196,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 190,
+      "overallRank": 197,
       "verticalRank": 20,
       "verticalTotal": 25
     },
@@ -64135,7 +66583,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 191,
+      "overallRank": 198,
       "verticalRank": 21,
       "verticalTotal": 25
     },
@@ -64525,7 +66973,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 192,
+      "overallRank": 199,
       "verticalRank": 22,
       "verticalTotal": 25
     },
@@ -64911,7 +67359,7 @@
         ],
         "pathToAGap": 49
       },
-      "overallRank": 193,
+      "overallRank": 200,
       "verticalRank": 23,
       "verticalTotal": 25
     },
@@ -65280,7 +67728,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 194,
+      "overallRank": 201,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -65646,7 +68094,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 195,
+      "overallRank": 202,
       "verticalRank": 24,
       "verticalTotal": 25
     },
@@ -66012,7 +68460,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 196,
+      "overallRank": 203,
       "verticalRank": 25,
       "verticalTotal": 25
     },
@@ -66380,7 +68828,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 197,
+      "overallRank": 204,
       "verticalRank": 15,
       "verticalTotal": 15
     },
@@ -66746,7 +69194,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 198,
+      "overallRank": 205,
       "verticalRank": 18,
       "verticalTotal": 20
     },
@@ -67112,7 +69560,7 @@
         ],
         "pathToAGap": 51
       },
-      "overallRank": 199,
+      "overallRank": 206,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -67494,7 +69942,7 @@
         ],
         "pathToAGap": 52
       },
-      "overallRank": 200,
+      "overallRank": 207,
       "verticalRank": 24,
       "verticalTotal": 25
     },
@@ -67868,7 +70316,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 201,
+      "overallRank": 208,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -68256,7 +70704,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 202,
+      "overallRank": 209,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -68638,7 +71086,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 203,
+      "overallRank": 210,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -69017,7 +71465,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 204,
+      "overallRank": 211,
       "verticalRank": 19,
       "verticalTotal": 20
     },
@@ -69395,7 +71843,7 @@
         ],
         "pathToAGap": 54
       },
-      "overallRank": 205,
+      "overallRank": 212,
       "verticalRank": 20,
       "verticalTotal": 20
     },
@@ -69789,7 +72237,7 @@
         ],
         "pathToAGap": 58
       },
-      "overallRank": 206,
+      "overallRank": 213,
       "verticalRank": 25,
       "verticalTotal": 25
     }

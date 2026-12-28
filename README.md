@@ -1,6 +1,6 @@
 # OpenTakeout — US Data Portability Index
 
-An independent, fact-based public ratings index evaluating the real-world CCPA/CPRA data export ("takeout") experience across **200+ major consumer products in the United States**.
+An independent, fact-based public ratings index evaluating the real-world CCPA/CPRA data export ("takeout") experience across the **everyday apps and services used by 95% of the US population** (living index, beyond 200 audited products).
 
 - **Deterministic Grading (`A`–`F` + `0–100`):** Raw JSON records in `data/services/*.json` never store hand-assigned grades. Every letter grade, 5-step rating circle, hard-cap override, and *"Path to an A"* vendor engineering checklist is computed at build time by a pure, unit-tested TypeScript engine (`src/engine/scorer.ts`).
 - **Actionable Utility:** Direct takeout portal deep links, post-login navigation paths, file format inventories, and dark-pattern warnings (`CONFIRMATION_EMAIL_TRAP`, `PDF_FLAT_DUMP`, `CA_RESIDENTS_ONLY`, `GOV_ID_REQUIRED`, etc.).

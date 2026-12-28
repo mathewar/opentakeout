@@ -32,7 +32,7 @@ export function SiteHeader() {
             </span>
             <span className="hidden sm:inline text-[#6e6a62]">|</span>
             <span className="hidden sm:inline text-[#dfdbd2]">
-              Deterministic Fact-Based Ratings · 200+ US Consumer Products
+              Deterministic Fact-Based Ratings · Everyday Apps Used by 95% of the US
             </span>
           </div>
           <div className="flex items-center gap-3 font-mono">

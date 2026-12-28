@@ -1,0 +1,110 @@
+{
+  "slug": "feeld",
+  "name": "Feeld",
+  "parent_company": "Feeld Ltd.",
+  "primary_domain": "feeld.co",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_200",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://feeld.co/about/privacy",
+    "dsar_portal_url": "https://feeld.co/about/california-notice-at-collection"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "feeld.co/about/privacy",
+      "Email privacy@feeld.co or dpo@feeld.co",
+      "Identity Verification"
+    ],
+    "steps_markdown": [
+      "Feeld does not offer a self-service automated Download My Data tool inside the app.",
+      "Send a data access / portability request to **privacy@feeld.co** (or **dpo@feeld.co** / `support@feeld.co`) citing your registered account email.",
+      "Complete account ownership verification and wait up to 30–45 days for manual fulfillment of your personal data export."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "CSV",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "full",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Bio, Desires/Interests, Photos & Chat History",
+        "status": "included",
+        "file_formats": [
+          "JSON",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "Includes sensitive self-declared profile attributes (orientation/desires), uploaded photos, and active chat logs."
+      },
+      {
+        "category_name": "Majestic Membership & Account Connection Metadata",
+        "status": "partial",
+        "file_formats": [
+          "CSV",
+          "JSON"
+        ],
+        "lookback_limit": null,
+        "notes": "Core membership and paired-partner connection metadata; detailed device telemetry is partial."
+      },
+      {
+        "category_name": "Moderation Risk Scores & Discovery Ranking Inferences",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "Internal trust/safety scoring and feed ranking models are excluded from consumer DSAR exports."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": true
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Feeld Privacy Policy (Updated Dec 2026)",
+        "url": "https://feeld.co/about/privacy"
+      },
+      {
+        "title": "Feeld California Notice at Collection",
+        "url": "https://feeld.co/about/california-notice-at-collection"
+      }
+    ]
+  }
+}

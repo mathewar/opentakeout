@@ -1,0 +1,116 @@
+{
+  "slug": "plenty-of-fish",
+  "name": "Plenty of Fish (POF)",
+  "parent_company": "Match Group, Inc.",
+  "primary_domain": "pof.com",
+  "vertical": "social-messaging",
+  "us_rank_tier": "top_100",
+  "ccpa_scope": {
+    "in_scope": true,
+    "qualifying_basis": [
+      "revenue_threshold",
+      "consumer_count_100k"
+    ],
+    "privacy_policy_url": "https://policies.pof.com/privacypolicy/",
+    "dsar_portal_url": "https://help.pof.com/hc/en-us/articles/41808176508443-Your-privacy-rights"
+  },
+  "request_flow": {
+    "intake_mechanism": "manual_email_or_form",
+    "navigation_path": [
+      "help.pof.com -> Your Privacy Rights",
+      "Contact Support Team",
+      "Account Data Access Request"
+    ],
+    "steps_markdown": [
+      "Visit **Plenty of Fish Help Center** (`Your privacy rights`) and submit a manual support ticket requesting a copy of your personal account data.",
+      "Verify your account identity through POF Support (there is no self-service Download My Data button inside POF settings).",
+      "Wait up to 30–45 days for fulfillment; note POF states that messages sent to you by other members are generally not included without legal process."
+    ],
+    "verification_method": "session_and_2fa",
+    "requires_secondary_email_confirmation": false,
+    "confirmation_window_hours": null,
+    "supports_selective_categories": false
+  },
+  "delivery_sla": {
+    "typical_speed_bucket": "slow_8_to_30d",
+    "typical_hours_min": 168,
+    "typical_hours_max": 720,
+    "statutory_max_days_claimed": 45,
+    "download_link_expiry_hours": null
+  },
+  "export_format": {
+    "primary_tier": "dual_undocumented",
+    "container_format": "ZIP",
+    "file_formats": [
+      "JSON",
+      "HTML",
+      "MEDIA_ORIGINAL"
+    ],
+    "has_data_dictionary_readme": false,
+    "has_direct_portability_api": false,
+    "portability_api_docs_url": null
+  },
+  "completeness": {
+    "layer_a_provided_content": "partial",
+    "layer_b_transactional_history": "partial",
+    "layer_c_metadata_graph": "partial",
+    "layer_d_inferred_and_ai": "excluded",
+    "datasets": [
+      {
+        "category_name": "Profile Details, Photos & User-Sent Messages",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "HTML",
+          "MEDIA_ORIGINAL"
+        ],
+        "lookback_limit": null,
+        "notes": "POF Help Center documents that incoming messages from other users and blocked-user records are excluded from standard consumer data exports."
+      },
+      {
+        "category_name": "Subscription & Account Metadata",
+        "status": "partial",
+        "file_formats": [
+          "JSON",
+          "HTML"
+        ],
+        "lookback_limit": null,
+        "notes": "Core account and membership records are provided via manual Support fulfillment."
+      },
+      {
+        "category_name": "Automated Profiling, Match Recommendations & Cross-Brand Discovery",
+        "status": "excluded",
+        "file_formats": [],
+        "lookback_limit": null,
+        "notes": "POF discloses automated profiling and Match Group Expanded Discovery sharing, but ranking models are omitted from downloads."
+      }
+    ]
+  },
+  "governance": {
+    "geographic_parity": "all_us_users",
+    "clear_category_disclosure": true,
+    "covers_all_sub_brands": false
+  },
+  "friction_flags": [
+    "NO_SELECTIVE_EXPORT",
+    "OMITS_INFERRED_DATA"
+  ],
+  "audit_metadata": {
+    "verification_level": "policy_and_docs_verified",
+    "last_verified_date": "2026-12-28",
+    "sources": [
+      {
+        "title": "Plenty of Fish Privacy Policy",
+        "url": "https://policies.pof.com/privacypolicy/"
+      },
+      {
+        "title": "Plenty of Fish Help Center: Your Privacy Rights",
+        "url": "https://help.pof.com/hc/en-us/articles/41808176508443-Your-privacy-rights"
+      },
+      {
+        "title": "Plenty of Fish Help Center: Reporting Guide & Data Copies",
+        "url": "https://help.pof.com/hc/en-us/articles/41687724385691-Reporting-guide"
+      }
+    ]
+  }
+}

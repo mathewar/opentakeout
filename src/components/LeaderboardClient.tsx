@@ -311,13 +311,14 @@ export function LeaderboardClient({
               Independent CCPA / CPRA Portability Ratings
             </p>
             <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#141413] sm:text-4xl">
-              How easily can you take your data out of {summary.totalServices} major US apps?
+              How easily can you take your data out of the apps 95% of Americans use?
             </h1>
             <p className="mt-2.5 text-base leading-relaxed text-[#4a4843]">
               Every company subject to California&apos;s data portability law must provide
-              your data in a &ldquo;readily usable format.&rdquo; OpenTakeout grades individual
-              consumer products deterministically from observable facts—exposing confirmation
-              traps, PDF dumps, and 45-day clock riders.
+              your data in a &ldquo;readily usable format.&rdquo; OpenTakeout is a living
+              index grading individual everyday consumer products deterministically from
+              observable facts—exposing confirmation traps, PDF dumps, and 45-day clock
+              riders.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -348,7 +349,7 @@ export function LeaderboardClient({
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-sm border border-[#dfdbd2] bg-white p-4">
             <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#6e6a62]">
-              Services Indexed
+              Products Indexed
             </div>
             <div className="mt-1.5 flex items-baseline gap-2">
               <span className="font-serif text-3xl font-bold tabular-nums text-[#141413]">
@@ -359,7 +360,7 @@ export function LeaderboardClient({
               </span>
             </div>
             <div className="mt-1 text-xs text-[#6e6a62]">
-              Across 10 CCPA consumer verticals
+              Living index · beyond 200 everyday US apps
             </div>
           </div>
 
