@@ -167,6 +167,7 @@ export default function CompaniesDirectoryPage() {
               <Link
                 key={company.slug}
                 href={`/company/${company.slug}`}
+                prefetch={false}
                 className="flex items-center justify-between gap-2 rounded-sm border border-[#ece8df] bg-[#faf9f6] px-3 py-2 text-xs hover:border-[#0f4c5c] hover:bg-white transition-colors"
               >
                 <div className="min-w-0">

@@ -95,3 +95,52 @@ export function serializeEntriesToCsv(entries: CompiledServiceEntry[]): string {
 
   return `${lines.join("\n")}\n`;
 }
+
+export function serializeCompareItemsToCsv(
+  items: import("@/lib/projections").CompareServiceItem[]
+): string {
+  const lines: string[] = [CSV_HEADERS.join(",")];
+
+  for (const item of items) {
+    const row = [
+      item.overallRank,
+      item.slug,
+      item.name,
+      item.parentCompany,
+      item.primaryDomain,
+      item.vertical,
+      item.verticalRank,
+      item.usRankTier,
+      item.grade,
+      item.compositeScore,
+      item.rawCompositeScore,
+      item.crTier,
+      item.dimensions.format.points,
+      item.dimensions.completeness.points,
+      item.dimensions.friction.points,
+      item.dimensions.speed.points,
+      item.dimensions.governance.points,
+      item.appliedCapCodes.join("|"),
+      item.primaryTier,
+      item.containerFormat,
+      item.fileFormats.join("|"),
+      item.hasDirectPortabilityApi,
+      item.supportsSelectiveCategories,
+      item.intakeMechanism,
+      item.verificationMethod,
+      item.requiresSecondaryEmailConfirmation,
+      formatSpeedBucket(item.typicalSpeedBucket),
+      item.statutoryMaxDays,
+      formatExpiryWindow(item.downloadLinkExpiryHours),
+      item.geographicParity,
+      item.frictionFlags.join("|"),
+      item.verificationLevel,
+      item.lastVerifiedDate,
+      item.dsarPortalUrl ?? "",
+      item.privacyPolicyUrl,
+    ];
+    lines.push(row.map(escapeCsvCell).join(","));
+  }
+
+  return `${lines.join("\n")}\n`;
+}

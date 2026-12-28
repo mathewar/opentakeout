@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { ArrowRight, Scale, X } from "lucide-react";
-import type { CompiledServiceEntry } from "@/schema/score";
+import type { Grade } from "@/schema/score";
 import { GradeBadge } from "./GradeBadge";
 
+export interface CompareTrayItem {
+  slug: string;
+  name: string;
+  grade: Grade;
+}
+
 interface CompareTrayProps {
-  selected: CompiledServiceEntry[];
+  selected: CompareTrayItem[];
   onRemove: (slug: string) => void;
   onClear: () => void;
 }
@@ -14,7 +20,7 @@ interface CompareTrayProps {
 export function CompareTray({ selected, onRemove, onClear }: CompareTrayProps) {
   if (selected.length === 0) return null;
 
-  const compareHref = `/compare?s=${selected.map((s) => s.record.slug).join(",")}`;
+  const compareHref = `/compare?s=${selected.map((s) => s.slug).join(",")}`;
 
   return (
     <div
@@ -30,17 +36,17 @@ export function CompareTray({ selected, onRemove, onClear }: CompareTrayProps) {
           </span>
           {selected.map((entry) => (
             <span
-              key={entry.record.slug}
+              key={entry.slug}
               className="inline-flex items-center gap-1.5 rounded-sm bg-white/10 px-2 py-1 text-xs"
             >
-              <GradeBadge grade={entry.score.grade} size="sm" />
+              <GradeBadge grade={entry.grade} size="sm" />
               <span className="max-w-[130px] truncate font-medium">
-                {entry.record.name}
+                {entry.name}
               </span>
               <button
                 type="button"
-                onClick={() => onRemove(entry.record.slug)}
-                aria-label={`Remove ${entry.record.name} from comparison`}
+                onClick={() => onRemove(entry.slug)}
+                aria-label={`Remove ${entry.name} from comparison`}
                 className="rounded-sm p-0.5 text-[#c5bfb3] hover:bg-white/20 hover:text-white"
               >
                 <X className="h-3 w-3" />

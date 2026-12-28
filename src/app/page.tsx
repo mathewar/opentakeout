@@ -1,11 +1,15 @@
 import { Suspense } from "react";
 import { serviceRepository } from "@/lib/repository";
 import { SITE_CONFIG } from "@/lib/config";
+import { toLeaderboardItem } from "@/lib/projections";
 import { LeaderboardClient } from "@/components/LeaderboardClient";
 
 export default function HomePage() {
-  const services = serviceRepository.getAllServices();
   const verticals = serviceRepository.getVerticals();
+  const verticalMap = new Map(verticals.map((v) => [v.slug, v]));
+  const services = serviceRepository
+    .getAllServices()
+    .map((entry) => toLeaderboardItem(entry, verticalMap));
   const summary = serviceRepository.getEcosystemSummary();
 
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");

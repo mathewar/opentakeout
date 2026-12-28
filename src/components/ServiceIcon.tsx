@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { cn } from "@/lib/cn";
 
 interface ServiceIconProps {
@@ -34,7 +34,11 @@ function normalizeHostClient(domain?: string): string {
   return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(cleaned) ? cleaned : "";
 }
 
-export function ServiceIcon({ name, domain, size = "md" }: ServiceIconProps) {
+export const ServiceIcon = memo(function ServiceIcon({
+  name,
+  domain,
+  size = "md",
+}: ServiceIconProps) {
   const host = normalizeHostClient(domain);
   const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
     host ? "loading" : "failed"
@@ -68,6 +72,7 @@ export function ServiceIcon({ name, domain, size = "md" }: ServiceIconProps) {
       {showImage && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          key={host}
           src={`/api/favicon/${encodeURIComponent(host)}`}
           alt=""
           loading="lazy"
@@ -90,4 +95,4 @@ export function ServiceIcon({ name, domain, size = "md" }: ServiceIconProps) {
       )}
     </span>
   );
-}
+});
