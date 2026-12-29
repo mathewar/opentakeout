@@ -58,6 +58,15 @@ export function SiteHeader() {
               <GitBranch className="h-3 w-3" />
               <span>GitHub (MIT)</span>
             </a>
+            <span className="text-[#6e6a62]">|</span>
+            <a
+              href={SITE_CONFIG.makerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#dfdbd2] hover:text-white transition-colors"
+            >
+              Made by <span className="underline decoration-[#6e6a62] underline-offset-2">{SITE_CONFIG.makerDomain}</span> ↗
+            </a>
           </div>
         </div>
       </div>
