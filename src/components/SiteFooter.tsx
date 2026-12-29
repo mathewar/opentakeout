@@ -21,7 +21,16 @@ export function SiteFooter() {
             letter grade is computed transparently from observable facts in Git.
           </p>
           <p className="mt-3 text-xs text-[#6e6a62]">
-            Informational resource only — not legal advice. Code licensed under{" "}
+            Made by{" "}
+            <a
+              href={SITE_CONFIG.makerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#141413] underline decoration-[#c5bfb3] underline-offset-2 hover:text-[#0f4c5c] hover:decoration-[#0f4c5c]"
+            >
+              {SITE_CONFIG.makerName} ({SITE_CONFIG.makerDomain}) ↗
+            </a>
+            . Informational resource only — not legal advice. Code licensed under{" "}
             <span className="font-mono font-medium text-[#141413]">MIT</span>; benchmark
             dataset published under{" "}
             <span className="font-mono font-medium text-[#141413]">CC-BY-4.0</span>.

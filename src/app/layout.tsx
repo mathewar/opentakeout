@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  authors: [{ name: SITE_CONFIG.makerName, url: SITE_CONFIG.makerUrl }],
+  creator: SITE_CONFIG.makerName,
+  publisher: SITE_CONFIG.makerName,
   openGraph: {
     type: "website",
     siteName: SITE_CONFIG.name,

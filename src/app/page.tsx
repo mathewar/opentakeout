@@ -23,8 +23,8 @@ export default function HomePage() {
     isAccessibleForFree: true,
     creator: {
       "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: baseUrl,
+      name: SITE_CONFIG.makerName,
+      url: SITE_CONFIG.makerUrl,
     },
     keywords: [
       "CCPA",

@@ -3,6 +3,9 @@ export const SITE_CONFIG = {
   subtitle: "US Data Portability Index",
   description:
     "Independent, fact-based ratings evaluating real-world CCPA/CPRA data export ('takeout') experiences across the everyday apps and products used by 95% of the US population.",
+  makerName: "Intus Labs",
+  makerDomain: "intuslabs.com",
+  makerUrl: "https://intuslabs.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://opentakeout.org",
   githubRepoUrl:
     process.env.NEXT_PUBLIC_GITHUB_REPO_URL || "https://github.com/mathewar/opentakeout",
